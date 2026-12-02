@@ -1,0 +1,2955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>AF1605 Macroeconomics Review: AD–AS Model &amp; Policy Dossier</title>
+
+  <!-- Fonts: Briefing Style (Source Serif 4, Plus Jakarta Sans, Geist Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for crisp economic formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Lucide Icons (pinned allowed CDN) -->
+  <script defer src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #e8f0f2;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fcecea;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-tint: #e7f3ed;
+      --warning: #785008;
+      --warning-tint: #f5e6c4;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .masthead {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: 0 var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Dossier bar & pills */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+    }
+    .slide-badge.topic12 {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .slide-badge.ps8 {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 68ch;
+      line-height: 1.4;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 66ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Masthead action row */
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-control);
+    }
+    .btn-secondary:hover { background: var(--surface-container); border-color: var(--outline); }
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-gold:hover { background: var(--tertiary-tint); }
+    .btn-sm {
+      min-height: 38px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.82rem;
+    }
+    .btn[aria-pressed="true"], .btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .export-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Sticky left-hand TOC */
+    .toc-sidebar {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      max-height: calc(100vh - 2.5rem);
+      overflow-y: auto;
+    }
+    .toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding: 0.4rem 0.5rem;
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .toc-link.is-active {
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      font-weight: 700;
+      box-shadow: inset 3px 0 0 var(--primary-container);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .toc-progress-box {
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Mobile TOC bar */
+    .mobile-toc-bar {
+      display: none;
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .mobile-toc-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+    }
+
+    /* Main content sections */
+    .content-flow {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+    section.dossier-section {
+      scroll-margin-top: var(--space-lg);
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 66ch;
+    }
+
+    /* Cards & Grids */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card-tight {
+      padding: var(--space-md);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .callout-band {
+      background: var(--surface-container);
+      border-left: 4px solid var(--primary-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 var(--rounded-lg) var(--rounded-lg) 0;
+    }
+    .callout-band.info {
+      border-left-color: var(--secondary);
+    }
+    .callout-band.positive {
+      border-left-color: var(--positive);
+      background: var(--positive-tint);
+    }
+    .callout-band.warning {
+      border-left-color: var(--tertiary);
+      background: var(--tertiary-tint);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .equal-split {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.75rem;
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Mind Map Styling */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-md);
+    }
+    .branch-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .branch-panel.branch-2 {
+      border-top-color: var(--data-4);
+    }
+    .branch-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .branch-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .node-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .mindmap-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mindmap-node:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .mindmap-node.selected {
+      background: var(--secondary-tint);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--primary-container);
+    }
+    .branch-2 .mindmap-node.selected {
+      background: var(--tertiary-tint);
+      border-color: var(--tertiary);
+    }
+    .mindmap-node-sub {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+    .mindmap-inspector {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .mindmap-inspector-copy {
+      flex: 1 1 360px;
+    }
+
+    /* Controls & Inputs */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .input-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    input[type="number"], select {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      font-family: var(--font-label);
+      font-size: 0.95rem;
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 36px;
+      cursor: pointer;
+    }
+
+    /* SVG Diagram Containers */
+    .svg-frame {
+      width: 100%;
+      min-height: 300px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-caption {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+    }
+
+    /* Multiplier Chain Nodes */
+    .chain-track {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+    }
+    .chain-node {
+      padding: 0.5rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-align: center;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .chain-node.node-hit-dampen {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .chain-node.node-hit-amplify {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+    .chain-arrow {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: 0 2px;
+    }
+    .chain-arrow.arrow-hit-dampen {
+      color: var(--error);
+      background: var(--error-tint);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--rounded);
+      border: 1px dashed var(--error);
+    }
+    .chain-arrow.arrow-hit-amplify {
+      color: var(--positive);
+      background: var(--positive-tint);
+      padding: 0.25rem 0.5rem;
+      border-radius: var(--rounded);
+      border: 1px dashed var(--positive);
+    }
+
+    /* Tables */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.dossier-table th {
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1.5px solid var(--outline);
+      background: var(--surface-container);
+    }
+    table.dossier-table td {
+      padding: 0.6rem 0.85rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tr:last-child td { border-bottom: none; }
+    table.dossier-table td.num, table.dossier-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.dossier-table tr.row-highlight {
+      background: var(--tertiary-tint);
+      font-weight: 600;
+    }
+    table.dossier-table tr.row-highlight-sec {
+      background: var(--secondary-tint);
+      font-weight: 600;
+    }
+    table.dossier-table tr.row-highlight-pos {
+      background: var(--positive-tint);
+      font-weight: 600;
+    }
+
+    /* Collapsible Guided Solutions */
+    details.walkthrough-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    details.walkthrough-box + details.walkthrough-box {
+      margin-top: var(--space-md);
+    }
+    details.walkthrough-box summary {
+      list-style: none;
+      cursor: pointer;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+      background: var(--surface-container-low);
+      min-height: 44px;
+    }
+    details.walkthrough-box summary::-webkit-details-marker { display: none; }
+    details.walkthrough-box summary:hover {
+      background: var(--surface-container);
+    }
+    details.walkthrough-box[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+    }
+    .walkthrough-body {
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .step-list li {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Verification Checks (Quiz) */
+    .check-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .check-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .check-opt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: 0.6rem 0.85rem;
+      background: var(--background);
+      border: 1px solid var(--border-control);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-opt:hover { background: var(--surface-container); border-color: var(--outline); }
+    .check-opt.opt-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive);
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .check-opt.opt-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+    .check-feedback {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+      font-size: 0.92rem;
+    }
+    .check-feedback.visible { display: block; }
+    .check-feedback.fb-correct {
+      background: var(--positive-tint);
+      border-left: 4px solid var(--positive);
+    }
+    .check-feedback.fb-wrong {
+      background: var(--tertiary-tint);
+      border-left: 4px solid var(--tertiary);
+    }
+
+    /* Formula display block */
+    .formula-block {
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      overflow-x: auto;
+      margin: var(--space-sm) 0;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      aside.toc-sidebar { display: none; }
+      .mobile-toc-bar { display: block; }
+      .split-grid, .equal-split, .mindmap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .masthead { padding: var(--space-lg) var(--space-md) var(--space-md); }
+      .page-grid { padding: 0 var(--space-md) var(--space-xl); }
+      .figure-card, .walkthrough-body { padding: var(--space-md); }
+    }
+
+    @media print {
+      aside.toc-sidebar, .mobile-toc-bar, .masthead-actions { display: none !important; }
+      .page-grid { grid-template-columns: 1fr; max-width: 100%; }
+      details.walkthrough-box { break-inside: avoid; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="dossier-bar">
+      <div class="dossier-bar-left">
+        <span class="dossier-pill">AF1605 Dossier</span>
+        <span class="dossier-meta">Introduction to Economics · Topic 12 &amp; Topic 13 · Problem Set 8 &amp; Final Exam Prep</span>
+      </div>
+      <span class="slide-badge">Course-Grounded Interactive Review</span>
+    </div>
+
+    <h1 class="title">Aggregate Demand, Aggregate Supply &amp; Macroeconomic Policy</h1>
+    <p class="standfirst">
+      An interactive review guide bridging Topic 12 (AD spending chain, investment NPV, and monetary transmission), Topic 13 (SRAS/LRAS equilibrium, Identifying the Nature of the Gap, self-correction vs. policy, and inflation dynamics), Problem Set 8, and past final exam AD–AS walkthroughs.
+    </p>
+
+    <div class="masthead-actions">
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="exportOfflineGuide()">
+          <i data-lucide="download" aria-hidden="true"></i>
+          <span>Download Study Guide (.txt)</span>
+        </button>
+        <button type="button" class="btn btn-gold" onclick="exportHtmlSnapshot()">
+          <i data-lucide="file-code" aria-hidden="true"></i>
+          <span>Save Offline HTML</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="printStudyGuide()">
+          <i data-lucide="printer" aria-hidden="true"></i>
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+      <div id="export-status" class="export-status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <!-- MOBILE JUMP NAVIGATION -->
+  <div class="mobile-toc-bar">
+    <label for="mobile-section-select" class="control-label">Jump to Section</label>
+    <select id="mobile-section-select" class="mobile-toc-select" onchange="jumpToSection(this.value)">
+      <option value="#sec-mindmap">00 · Two-Branch Course Mind Map</option>
+      <option value="#sec-ad">01 · Aggregate Demand: Components, Slope &amp; Shifts</option>
+      <option value="#sec-npv">02 · Investment (I) &amp; Multi-Period NPV Rule</option>
+      <option value="#sec-multiplier">03 · Multiplier Chain &amp; Structural Leakages</option>
+      <option value="#sec-monetary">04 · Monetary Policy Interest Rate Transmission</option>
+      <option value="#sec-as">05 · Aggregate Supply: SRAS vs. LRAS</option>
+      <option value="#sec-gap">06 · Identifying the Nature of the Gap</option>
+      <option value="#sec-adjustment">07 · Automatic Self-Correction vs. Policy</option>
+      <option value="#sec-inflation">08 · Demand-Pull vs. Cost-Push Stagflation</option>
+      <option value="#sec-ps8">09 · Problem Set 8 Guided Solutions</option>
+      <option value="#sec-exam">10 · Final Exam AD–AS Walkthroughs</option>
+      <option value="#sec-checks">11 · Interactive Verification Checks</option>
+    </select>
+  </div>
+
+  <!-- MAIN TWO-COLUMN PAGE GRID -->
+  <div class="page-grid">
+
+    <!-- STICKY LEFT-HAND TABLE OF CONTENTS -->
+    <aside class="toc-sidebar" aria-label="Study Guide Navigation">
+      <div class="toc-header">
+        <span class="toc-title">Contents Index</span>
+        <span class="slide-badge" id="toc-saved-indicator">Synced</span>
+      </div>
+      <nav>
+        <ul class="toc-list" id="toc-list">
+          <li><a class="toc-link is-active" href="#sec-mindmap"><span class="toc-num">00</span><span>Course Mind Map</span></a></li>
+          <li><a class="toc-link" href="#sec-ad"><span class="toc-num">01</span><span>AD Components &amp; Slope</span></a></li>
+          <li><a class="toc-link" href="#sec-npv"><span class="toc-num">02</span><span>Investment &amp; NPV Rule</span></a></li>
+          <li><a class="toc-link" href="#sec-multiplier"><span class="toc-num">03</span><span>Multiplier &amp; Leakages</span></a></li>
+          <li><a class="toc-link" href="#sec-monetary"><span class="toc-num">04</span><span>Monetary Transmission</span></a></li>
+          <li><a class="toc-link" href="#sec-as"><span class="toc-num">05</span><span>SRAS vs. LRAS</span></a></li>
+          <li><a class="toc-link" href="#sec-gap"><span class="toc-num">06</span><span>Identifying the Nature of the Gap</span></a></li>
+          <li><a class="toc-link" href="#sec-adjustment"><span class="toc-num">07</span><span>Auto-Adjust vs. Policy</span></a></li>
+          <li><a class="toc-link" href="#sec-inflation"><span class="toc-num">08</span><span>Demand-Pull vs. Cost-Push</span></a></li>
+          <li><a class="toc-link" href="#sec-ps8"><span class="toc-num">09</span><span>Problem Set 8 Solutions</span></a></li>
+          <li><a class="toc-link" href="#sec-exam"><span class="toc-num">10</span><span>Exam AD–AS Walkthroughs</span></a></li>
+          <li><a class="toc-link" href="#sec-checks"><span class="toc-num">11</span><span>Verification Checks</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="toc-progress-box">
+        <div class="progress-label-row">
+          <span>Verification Checks</span>
+          <span id="sidebar-score">0 / 6</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="sidebar-progress-fill"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT FLOW -->
+    <main class="content-flow">
+
+      <!-- SECTION 00: OPENING INTERACTIVE TWO-BRANCH MIND MAP -->
+      <section id="sec-mindmap" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">00 · Architecture</span>
+            <span class="dossier-meta">Interactive Course Mind Map</span>
+          </div>
+          <span class="slide-badge">Topics 12 &amp; 13 Overview</span>
+        </div>
+        <h2 class="section-title">How Topic 12 and Topic 13 Connect</h2>
+        <p class="section-deck">
+          Select any node across the two branches below to preview its core mechanism, course slide reference, and jump directly to the interactive module.
+        </p>
+
+        <div class="mindmap-grid">
+          <!-- Branch 1: Topic 12 -->
+          <div class="branch-panel">
+            <div class="branch-header">
+              <h3 class="branch-title">Branch 1: Topic 12 — Aggregate Demand &amp; Spending Chain</h3>
+              <span class="slide-badge topic12">Topic 12</span>
+            </div>
+            <div class="node-list">
+              <button type="button" class="mindmap-node selected" data-node="ad-comp" onclick="selectMindmapNode('ad-comp', this)">
+                <span>
+                  Components of AD (C, I, G, X, M)
+                  <span class="mindmap-node-sub">AD = C + I + G + X − M · slope vs. shift drivers</span>
+                </span>
+                <span class="index-num">01</span>
+              </button>
+              <button type="button" class="mindmap-node" data-node="inv-npv" onclick="selectMindmapNode('inv-npv', this)">
+                <span>
+                  Investment NPV Decision Rule
+                  <span class="mindmap-node-sub">Discounting future inflows at rate r · invest if NPV ≥ 0</span>
+                </span>
+                <span class="index-num">02</span>
+              </button>
+              <button type="button" class="mindmap-node" data-node="mult-chain" onclick="selectMindmapNode('mult-chain', this)">
+                <span>
+                  Multiplier Chain Reaction
+                  <span class="mindmap-node-sub">Spillover chain &amp; leakages (taxes, saving, imports)</span>
+                </span>
+                <span class="index-num">03</span>
+              </button>
+              <button type="button" class="mindmap-node" data-node="mon-trans" onclick="selectMindmapNode('mon-trans', this)">
+                <span>
+                  Monetary Policy Interest Rate Transmission
+                  <span class="mindmap-node-sub">Overnight interbank rate → Loanable funds → r → I &amp; AD</span>
+                </span>
+                <span class="index-num">04</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Branch 2: Topic 13 -->
+          <div class="branch-panel branch-2">
+            <div class="branch-header">
+              <h3 class="branch-title">Branch 2: Topic 13 — Aggregate Supply, Equilibrium &amp; Policy</h3>
+              <span class="slide-badge">Topic 13</span>
+            </div>
+            <div class="node-list">
+              <button type="button" class="mindmap-node" data-node="sras-lras" onclick="selectMindmapNode('sras-lras', this)">
+                <span>
+                  SRAS vs. LRAS Curves
+                  <span class="mindmap-node-sub">Upward-sloping sticky-wage SRAS vs. vertical LRAS at Yp</span>
+                </span>
+                <span class="index-num">05</span>
+              </button>
+              <button type="button" class="mindmap-node" data-node="macro-eq" onclick="selectMindmapNode('macro-eq', this)">
+                <span>
+                  Macroeconomic Equilibrium &amp; Identifying the Nature of the Gap
+                  <span class="mindmap-node-sub">Recessionary Gap (Y &lt; Yp) vs. Inflationary Gap (Y &gt; Yp)</span>
+                </span>
+                <span class="index-num">06</span>
+              </button>
+              <button type="button" class="mindmap-node" data-node="auto-policy" onclick="selectMindmapNode('auto-policy', this)">
+                <span>
+                  Automatic Adjustment vs. Discretionary Policy
+                  <span class="mindmap-node-sub">Wage flexibility (SRAS shift) vs. fiscal/monetary AD shift</span>
+                </span>
+                <span class="index-num">07</span>
+              </button>
+              <button type="button" class="mindmap-node" data-node="infl-dyn" onclick="selectMindmapNode('infl-dyn', this)">
+                <span>
+                  Inflation Dynamics: Demand-Pull vs. Cost-Push
+                  <span class="mindmap-node-sub">Continuous AD spiral vs. stagflation &amp; policy dilemma</span>
+                </span>
+                <span class="index-num">08</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="mindmap-inspector" id="mindmap-inspector">
+          <div class="mindmap-inspector-copy">
+            <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+              <span class="slide-badge topic12" id="mm-badge">AF1605_Topic12_Class.pdf · Sec 01, 04, 06</span>
+            </div>
+            <h3 class="card-title" id="mm-title">Components of Aggregate Demand (C, I, G, X, M)</h3>
+            <p id="mm-desc">
+              Aggregate Demand measures the quantity of real output demanded at each price level: AD = C + I + G + X − M. Changes in the domestic price level cause movements along the downward-sloping AD curve; changes in expectations, policy, or foreign exchange rates shift the entire curve.
+            </p>
+          </div>
+          <a id="mm-jump" href="#sec-ad" class="btn btn-primary btn-sm">Jump to Section 01</a>
+        </div>
+      </section>
+
+      <!-- SECTION 01: AGGREGATE DEMAND COMPONENTS, SLOPE & SHIFTS -->
+      <section id="sec-ad" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">01 · Topic 12</span>
+            <span class="dossier-meta">Aggregate Demand Foundation</span>
+          </div>
+          <span class="slide-badge topic12">AF1605_Topic12_Class.pdf · Sec 01, 04, 06</span>
+        </div>
+        <h2 class="section-title">Aggregate Demand: Components, Slope &amp; Shifts</h2>
+        <p class="section-deck">
+          Aggregate demand (AD) is the relationship between the quantity of real output demanded and the general price level, holding other factors constant.
+        </p>
+
+        <div class="formula-block">
+          $$\text{AD} = C + I + G + X - M$$
+        </div>
+
+        <div class="card-grid" style="margin-top: var(--space-md);">
+          <div class="figure-card figure-card-tight">
+            <span class="index-num">C · CONSUMPTION</span>
+            <h3 class="card-title">Household Spending</h3>
+            <p>Driven positively by disposable income ($Y_d \uparrow \implies C \uparrow$), household wealth, and expected future income.</p>
+          </div>
+          <div class="figure-card figure-card-tight">
+            <span class="index-num">I · INVESTMENT</span>
+            <h3 class="card-title">Capital Goods &amp; Inventories</h3>
+            <p>Firm purchases of new capital equipment and inventory changes, evaluated using Net Present Value ($\text{NPV} \ge 0$).</p>
+          </div>
+          <div class="figure-card figure-card-tight">
+            <span class="index-num">G · GOVERNMENT</span>
+            <h3 class="card-title">Public Expenditure</h3>
+            <p>Government purchases of goods and services — the direct fiscal policy lever alongside tax changes ($T$).</p>
+          </div>
+          <div class="figure-card figure-card-tight">
+            <span class="index-num">X − M · NET EXPORTS</span>
+            <h3 class="card-title">Exports Minus Imports</h3>
+            <p>Exports ($X \uparrow$) add to domestic AD. Imports ($M$) are subtracted because they are foreign-produced goods already counted inside $C$, $I$, or $G$.</p>
+          </div>
+        </div>
+
+        <div class="callout-band warning" style="margin-top: var(--space-lg);">
+          <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+            <span class="slide-badge">AF1605_Topic12_Class.pdf · Sec 04</span>
+          </div>
+          <strong>Critical Import Nuance (Often Tested on Exams):</strong>
+          An increase in imports decreases aggregate demand for domestically produced goods <em>only when</em> there is a shift away from domestic production toward imports. If households buy extra imports (e.g., stocking up ahead of an expected tariff) while spending on domestic goods remains unchanged, the increase in $C$ or $I$ equals the increase in $M$, leaving $\text{AD}$ unchanged.
+        </div>
+
+        <div class="figure-card" style="margin-top: var(--space-lg);">
+          <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+            <span class="slide-badge topic12">AF1605_Topic12_Class.pdf · Sec 06</span>
+            <span class="dossier-meta">Interactive Slope vs. Shift Comparison</span>
+          </div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary btn-sm active" id="btn-ad-slope" onclick="setAdMode('slope')">Why AD Slopes Down (Movements Along)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-ad-shift" onclick="setAdMode('shift')">What Shifts the AD Curve</button>
+          </div>
+          <div id="ad-mode-content"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 02: INVESTMENT & NPV DECISION RULE -->
+      <section id="sec-npv" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">02 · Topic 12</span>
+            <span class="dossier-meta">Cost–Benefit Analysis Over Time</span>
+          </div>
+          <span class="slide-badge topic12">AF1605_Topic12_Class.pdf · Sec 02</span>
+          <span class="slide-badge ps8">PS8 Q3(a) · Slides 14–15</span>
+        </div>
+        <h2 class="section-title">Investment Decision (I) &amp; the Multi-Period NPV Rule</h2>
+        <p class="section-deck">
+          Firms compare upfront capital costs paid today ($C_0$) against the discounted present value of future net income streams ($R_t$). A project is undertaken only if its Net Present Value is zero or positive.
+        </p>
+
+        <div class="formula-block">
+          $$\text{NPV} = \sum_{t=1}^{T} \frac{R_t}{(1 + r)^t} - C_0 \qquad \text{Decision Rule: Undertake project if } \text{NPV} \ge 0$$
+        </div>
+
+        <div class="split-grid" style="margin-top: var(--space-lg);">
+          <div class="figure-card">
+            <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+              <span class="slide-badge ps8">Interactive Lab · PS8 Q3(a) Parameters</span>
+            </div>
+            <h3 class="card-title">Parcel-Sorting System NPV Simulator</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Upfront cost $C_0 = \$1.95\text{M}$, Year 1 net inflow $R_1 = \$1.00\text{M}$, Year 2 net inflow $R_2 = \$1.10\text{M}$. Adjust the interest rate $r$ or load the Problem Set 8 scenarios.
+            </p>
+
+            <div class="btn-row" style="margin: var(--space-md) 0;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setNpvPreset(4)">Load r = 4% (PS8 i)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setNpvPreset(6)">Load r = 6% (PS8 ii)</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="setNpvPreset(5.04)">Breakeven (~5.04%)</button>
+            </div>
+
+            <div class="input-row">
+              <div class="control-group" style="flex: 1 1 200px;">
+                <label for="npv-rate-slider" class="control-label">Interest Rate r (%)</label>
+                <input type="range" id="npv-rate-slider" min="1" max="12" step="0.1" value="4.0" oninput="syncNpvFromSlider(this.value)">
+              </div>
+              <div class="control-group" style="width: 120px;">
+                <label for="npv-rate-input" class="control-label">Exact r (%)</label>
+                <input type="number" id="npv-rate-input" min="0" max="25" step="0.1" value="4.0" oninput="syncNpvFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="card-grid" style="margin-top: var(--space-md);">
+              <div class="aside-box">
+                <div class="kpi-label">Present Value of Inflows</div>
+                <div class="kpi-value" id="npv-pv-out">$1.979M</div>
+                <div class="dossier-meta" id="npv-pv-breakdown" style="margin-top: var(--space-xs);">$0.962M + $1.017M</div>
+              </div>
+              <div class="aside-box">
+                <div class="kpi-label">Net Present Value (NPV)</div>
+                <div class="kpi-value" id="npv-val-out">+$0.029M</div>
+                <div id="npv-decision-badge" class="slide-badge ps8" style="margin-top: var(--space-xs);">Undertake Project (NPV ≥ 0)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-frame" style="min-height: 320px;">
+            <div class="kpi-label">NPV Sensitivity Curve Across Interest Rates</div>
+            <svg id="npv-svg" viewBox="0 0 420 260" role="img" aria-label="NPV as a function of interest rate r">
+              <!-- Gridlines & zero line -->
+              <line x1="50" y1="30" x2="395" y2="30" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <line x1="50" y1="135" x2="395" y2="135" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="50" y1="220" x2="395" y2="220" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <text x="12" y="34" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">+$0.15M</text>
+              <text x="12" y="139" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface)" font-weight="600">$0.00M</text>
+              <text x="12" y="224" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">-$0.15M</text>
+
+              <!-- X axis labels -->
+              <text x="50" y="245" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">1%</text>
+              <text x="144" y="245" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">4%</text>
+              <text x="206" y="245" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">6%</text>
+              <text x="300" y="245" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">9%</text>
+              <text x="382" y="245" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">12%</text>
+
+              <!-- Curve path populated by JS -->
+              <path id="npv-curve-path" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round"/>
+              <!-- Current marker -->
+              <line id="npv-drop-line" x1="144" y1="135" x2="144" y2="115" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle id="npv-marker" cx="144" cy="115" r="6" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text id="npv-marker-label" x="154" y="108" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">r = 4.0%</text>
+            </svg>
+            <div class="svg-caption">
+              Economic intuition: $r$ is both the discount rate and the opportunity cost of funds. Higher $r$ lowers PV while $C_0$ stays fixed, pushing marginal projects below zero so aggregate investment ($I$) falls.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: MULTIPLIER SPENDING CHAIN & STRUCTURAL LEAKAGES -->
+      <section id="sec-multiplier" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">03 · Topic 12</span>
+            <span class="dossier-meta">Spillover &amp; Expenditure Multiplier</span>
+          </div>
+          <span class="slide-badge topic12">AF1605_Topic12_Class.pdf · Sec 05</span>
+          <span class="slide-badge ps8">PS8 Q3(b) · Slides 16–17</span>
+        </div>
+        <h2 class="section-title">The Multiplier Spending Chain &amp; Structural Leakages</h2>
+        <p class="section-deck">
+          An initial rise in autonomous spending ($G$, $I$, or $X$) generates income in related sectors, triggering successive rounds of household consumption. Because of leakages at each step, every round is smaller than the previous one, yet the total expansion in AD exceeds the initial injection.
+        </p>
+
+        <div class="figure-card">
+          <div class="dossier-bar-left" style="margin-bottom: var(--space-sm);">
+            <span class="slide-badge ps8">Interactive Chain Tracer · PS8 Q3(b)</span>
+          </div>
+          <p style="font-size: 0.94rem;">
+            Select one of the three structural changes from Problem Set 8 Q3(b) to see <strong>which specific link</strong> in the spending chain is directly hit and whether the multiplier becomes smaller or larger.
+          </p>
+
+          <div class="btn-row" style="margin: var(--space-md) 0;">
+            <button type="button" class="btn btn-secondary btn-sm active" id="btn-mult-base" onclick="setMultiplierScenario('base')">Baseline Spending Chain</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-mult-tax" onclick="setMultiplierScenario('tax')">1. Income Tax Rate ↑</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-mult-imp" onclick="setMultiplierScenario('imp')">2. Import Spending Share ↑</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-mult-mpc" onclick="setMultiplierScenario('mpc')">3. Marginal Propensity to Consume (b) ↑</button>
+          </div>
+
+          <div class="chain-track" aria-label="Multiplier transmission sequence">
+            <span class="chain-node" id="cn-g">G ↑</span>
+            <span class="chain-arrow" id="ca-g-ad">→</span>
+            <span class="chain-node" id="cn-ad1">AD ↑</span>
+            <span class="chain-arrow" id="ca-ad-y">→</span>
+            <span class="chain-node" id="cn-y">Y ↑</span>
+            <span class="chain-arrow" id="ca-y-yd">→</span>
+            <span class="chain-node" id="cn-yd">Disposable Income (Yd) ↑</span>
+            <span class="chain-arrow" id="ca-yd-c">→</span>
+            <span class="chain-node" id="cn-c">C ↑</span>
+            <span class="chain-arrow" id="ca-c-ad">→</span>
+            <span class="chain-node" id="cn-ad2">AD ↑</span>
+            <span class="chain-arrow">→</span>
+            <span class="chain-node">Y ↑ → Yd ↑ → …</span>
+          </div>
+
+          <div id="mult-explanation" class="callout-band info" style="margin-top: var(--space-md);">
+            <strong>Baseline Chain &amp; Diminishing Rounds:</strong>
+            Higher $G$ increases aggregate demand ($\text{AD} \uparrow$), which raises real output and factor income ($Y \uparrow$). Households receive more disposable income ($Y_d \uparrow$) and spend part of it on consumption ($C \uparrow$), boosting $\text{AD}$ again. Along the chain, each round shrinks because part of income leaks into <strong>taxes</strong>, <strong>saving</strong>, and <strong>imports</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: MONETARY POLICY INTEREST RATE TRANSMISSION -->
+      <section id="sec-monetary" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">04 · Topic 12</span>
+            <span class="dossier-meta">Interest Rate Transmission Mechanism</span>
+          </div>
+          <span class="slide-badge topic12">AF1605_Topic11_Class &amp; Topic12 · Monetary Policy</span>
+          <span class="slide-badge ps8">PS8 Q3(c)</span>
+        </div>
+        <h2 class="section-title">How Central Bank Rate Cuts Reach Aggregate Demand</h2>
+        <p class="section-deck">
+          Central banks conduct monetary policy by targeting the overnight interbank loan rate (e.g., the federal funds rate), shifting the supply of loanable funds and lowering the real interest rate across the economy.
+        </p>
+
+        <div class="split-grid">
+          <div class="figure-card">
+            <h3 class="card-title">Step-by-Step Transmission Channel</h3>
+            <div class="btn-row" style="margin: var(--space-sm) 0 var(--space-md);">
+              <button type="button" class="btn btn-secondary btn-sm active" id="btn-lf-eq" onclick="setMonetaryMode('initial')">Before Rate Cut</button>
+              <button type="button" class="btn btn-primary btn-sm" id="btn-lf-cut" onclick="setMonetaryMode('cut')">Central Bank Cuts Overnight Rate</button>
+            </div>
+            <ul class="step-list">
+              <li>
+                <span class="index-num">01</span>
+                <span><strong>Overnight Interbank Market:</strong> Central bank lowers the overnight interbank interest rate, reducing banks' short-term funding costs and expanding lending capacity.</span>
+              </li>
+              <li>
+                <span class="index-num">02</span>
+                <span><strong>General Loanable Funds Market:</strong> Supply of loanable funds shifts rightward ($S_{\text{LF}} \to S'_{\text{LF}}$), creating excess supply at the old rate and driving the equilibrium real interest rate down ($r \downarrow$).</span>
+              </li>
+              <li>
+                <span class="index-num">03</span>
+                <span><strong>NPV &amp; Borrowing Decisions:</strong> Lower $r$ raises the present value of future project cash flows ($\text{NPV} \uparrow$), making more investment projects viable ($I \uparrow$), while cheaper credit boosts interest-sensitive consumption ($C \uparrow$).</span>
+              </li>
+              <li>
+                <span class="index-num">04</span>
+                <span><strong>AD Curve Shifts Right:</strong> Higher $I$ and $C$ shift $\text{AD}$ rightward, amplified by the multiplier spending chain ($\text{AD} \uparrow \to Y \uparrow \to Y_d \uparrow \to C \uparrow \dots$).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="svg-frame" style="min-height: 320px;">
+            <div class="kpi-label">General Loanable Funds Market</div>
+            <svg id="lf-svg" viewBox="0 0 400 265" role="img" aria-label="Supply and demand in the general loanable funds market">
+              <!-- Axes -->
+              <line x1="55" y1="25" x2="55" y2="225" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="55" y1="225" x2="365" y2="225" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="12" y="34" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Real r</text>
+              <text x="275" y="248" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Loanable Funds</text>
+
+              <!-- Demand curve (downward) -->
+              <line x1="85" y1="50" x2="325" y2="205" stroke="var(--data-1)" stroke-width="3"/>
+              <text x="328" y="208" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-1)">D_LF</text>
+
+              <!-- Initial Supply curve (upward) -->
+              <line x1="90" y1="200" x2="295" y2="50" stroke="var(--data-context)" stroke-width="2.2" id="lf-s0"/>
+              <text x="298" y="54" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface-variant)" id="lf-s0-lbl">S_LF</text>
+
+              <!-- Shifted Supply curve (hidden initially) -->
+              <line x1="150" y1="205" x2="345" y2="62" stroke="var(--data-3)" stroke-width="3" id="lf-s1" opacity="0"/>
+              <text x="348" y="66" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-3)" id="lf-s1-lbl" opacity="0">S'_LF</text>
+
+              <!-- Initial equilibrium (194, 122) -->
+              <line x1="55" y1="122" x2="194" y2="122" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <line x1="194" y1="122" x2="194" y2="225" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <circle cx="194" cy="122" r="5" fill="var(--data-1)"/>
+              <text x="28" y="126" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">r₀</text>
+              <text x="187" y="242" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Q₀</text>
+
+              <!-- New equilibrium (225, 142) -->
+              <g id="lf-new-eq" opacity="0">
+                <line x1="55" y1="142" x2="225" y2="142" stroke="var(--data-3)" stroke-dasharray="3 3"/>
+                <line x1="225" y1="142" x2="225" y2="225" stroke="var(--data-3)" stroke-dasharray="3 3"/>
+                <circle cx="225" cy="142" r="5.5" fill="var(--data-3)"/>
+                <text x="28" y="147" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-3)">r₁</text>
+                <text x="220" y="242" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-3)">Q₁</text>
+                <path d="M 218 100 L 258 100" stroke="var(--data-3)" stroke-width="2" marker-end="none"/>
+                <text x="208" y="92" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-3)">Supply shifts right</text>
+              </g>
+            </svg>
+            <div class="svg-caption" id="lf-caption">
+              Initial equilibrium at real interest rate $r_0$ and quantity $Q_0$. Click "Central Bank Cuts Overnight Rate" to trace the shift.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: AGGREGATE SUPPLY (SRAS VS LRAS) -->
+      <section id="sec-as" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">05 · Topic 13</span>
+            <span class="dossier-meta">Short-Run &amp; Long-Run Supply</span>
+          </div>
+          <span class="slide-badge">AF1605_Topic13_Class.pdf · Slides 4–9</span>
+        </div>
+        <h2 class="section-title">Aggregate Supply: Sticky Wages (SRAS) vs. Potential Output (LRAS)</h2>
+        <p class="section-deck">
+          Supply behavior splits cleanly by time horizon: in the short run, pre-negotiated wage contracts stay fixed so higher output prices raise profit margins; in the long run, input prices adjust fully so output anchors at Potential GDP ($Y_p$).
+        </p>
+
+        <div class="equal-split">
+          <div class="figure-card">
+            <span class="index-num">SRAS · UPWARD-SLOPING</span>
+            <h3 class="card-title">Short-Run Aggregate Supply</h3>
+            <p><strong>Why upward-sloping:</strong> Wages and some other input prices are <em>sticky</em> along a given SRAS curve because they are set by pre-negotiated contracts. When the price level ($P$) rises while input prices stay fixed, firms earn higher profit per unit and supply more real output.</p>
+            <p><strong>What shifts SRAS:</strong></p>
+            <ul>
+              <li>Changes in nominal wages (driven by unemployment, labor shortages, or expected inflation).</li>
+              <li>Changes in energy or key input prices (e.g., an oil price shock shifts SRAS left).</li>
+              <li>Permanent increases in Potential GDP ($Y_p$) shift <em>both</em> SRAS and LRAS rightward.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <span class="index-num">LRAS · VERTICAL AT Yp</span>
+            <h3 class="card-title">Long-Run Aggregate Supply (Potential Output)</h3>
+            <p><strong>Why vertical:</strong> In the long run, all wages and input prices adjust completely to match the output price level. Real output returns to Potential GDP ($Y_p$) — the full-employment output level — regardless of the price level $P$.</p>
+            <p><strong>What shifts LRAS:</strong> Only permanent changes in productive capacity shift the vertical LRAS line rightward:</p>
+            <ul>
+              <li>Permanent increases in productive resources (labor force, capital stock).</li>
+              <li>Improvements in technology and total factor productivity.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: IDENTIFYING THE NATURE OF THE GAP -->
+      <section id="sec-gap" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">06 · Topic 13</span>
+            <span class="dossier-meta">Diagnostic Tool</span>
+          </div>
+          <span class="slide-badge">AF1605_Topic13_Class.pdf · Slides 11–13</span>
+        </div>
+        <h2 class="section-title">Identifying the Nature of the Gap</h2>
+        <p class="section-deck">
+          Short-run macroeconomic equilibrium occurs where AD intersects SRAS, which need not equal Potential GDP ($Y_p$). Use this diagnostic tool to compare the three possible short-run positions.
+        </p>
+
+        <div class="split-grid">
+          <div class="figure-card">
+            <h3 class="card-title">Select Macroeconomic Regime</h3>
+            <div class="btn-row" style="margin: var(--space-sm) 0 var(--space-md);">
+              <button type="button" class="btn btn-secondary btn-sm active" id="btn-gap-rec" onclick="setGapState('recessionary')">Recessionary Gap (Y &lt; Yp)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gap-full" onclick="setGapState('full')">Full Employment (Y = Yp)</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-gap-inf" onclick="setGapState('inflationary')">Inflationary Gap (Y &gt; Yp)</button>
+            </div>
+
+            <div class="aside-box" id="gap-diagnosis-box">
+              <div class="kpi-label" id="gap-kicker">Diagnosis · Topic 13 Running Example</div>
+              <div class="kpi-value" id="gap-headline">Recessionary Gap: $15.5T &lt; $16.0T</div>
+              <p id="gap-detail" style="margin-top: var(--space-sm);">
+                Short-run equilibrium output ($15.5 trillion) is below Potential GDP ($16.0 trillion). Signs include a high unemployment rate, excess supply of labor and inputs, and often a low inflation rate.
+              </p>
+              <div class="callout-band info" style="margin-top: var(--space-sm);" id="gap-mechanism">
+                <strong>Labor Market Pressure:</strong> Excess supply of workers puts downward pressure on wages in the long run, or invites expansionary fiscal/monetary policy to lift AD.
+              </div>
+            </div>
+          </div>
+
+          <div class="svg-frame" style="min-height: 320px;">
+            <div class="kpi-label">Short-Run Equilibrium vs. Potential Output (LRAS)</div>
+            <svg id="gap-svg" viewBox="0 0 420 275" role="img" aria-label="AD SRAS LRAS diagram illustrating Identifying the Nature of the Gap">
+              <!-- Axes -->
+              <line x1="55" y1="20" x2="55" y2="230" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="55" y1="230" x2="390" y2="230" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="15" y="30" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Price P</text>
+              <text x="305" y="262" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Real GDP (Y)</text>
+
+              <!-- LRAS vertical at x=220 -->
+              <line x1="220" y1="25" x2="220" y2="230" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="206" y="18" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">LRAS</text>
+              <text x="208" y="246" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">Yp=$16T</text>
+
+              <!-- AD curve -->
+              <line x1="105" y1="55" x2="335" y2="205" stroke="var(--data-1)" stroke-width="3"/>
+              <text x="338" y="209" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-1)">AD</text>
+
+              <!-- SRAS curve (moves based on selection) -->
+              <line id="gap-sras-line" x1="85" y1="165" x2="285" y2="45" stroke="var(--data-4)" stroke-width="3"/>
+              <text id="gap-sras-label" x="288" y="49" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-4)">AS₁</text>
+
+              <!-- Gap highlight bracket -->
+              <line id="gap-bracket" x1="175" y1="215" x2="220" y2="215" stroke="var(--data-2)" stroke-width="4"/>
+
+              <!-- Intersection point -->
+              <line id="gap-dash-y" x1="175" y1="101" x2="175" y2="230" stroke="var(--data-2)" stroke-dasharray="3 3"/>
+              <line id="gap-dash-p" x1="55" y1="101" x2="175" y2="101" stroke="var(--data-2)" stroke-dasharray="3 3"/>
+              <circle id="gap-dot" cx="175" cy="101" r="6" fill="var(--data-2)" stroke="var(--on-surface)" stroke-width="1.5"/>
+              <text id="gap-y-lbl" x="148" y="246" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">Y=$15.5T</text>
+              <text id="gap-p-lbl" x="25" y="105" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">P₁</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07: AUTOMATIC SELF-CORRECTION VS DISCRETIONARY POLICY -->
+      <section id="sec-adjustment" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">07 · Topic 13</span>
+            <span class="dossier-meta">Closing the Output Gap</span>
+          </div>
+          <span class="slide-badge">AF1605_Topic13_Class.pdf · Slides 15–19</span>
+        </div>
+        <h2 class="section-title">Automatic Long-Run Adjustment vs. Discretionary Policy</h2>
+        <p class="section-deck">
+          Both automatic wage adjustment and discretionary macroeconomic policy return real output to Potential GDP ($Y_p$), but they shift different curves and push the general price level in opposite directions.
+        </p>
+
+        <div class="split-grid">
+          <div class="figure-card">
+            <h3 class="card-title">Interactive Gap-Closing Simulator</h3>
+            <div class="control-group" style="margin-bottom: var(--space-md);">
+              <span class="control-label">1 · Choose Starting Output Gap</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm active" id="btn-adj-rec" onclick="setAdjustmentGap('recessionary')">Recessionary Gap (Y &lt; Yp)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-adj-inf" onclick="setAdjustmentGap('inflationary')">Inflationary Gap (Y &gt; Yp)</button>
+              </div>
+            </div>
+
+            <div class="control-group" style="margin-bottom: var(--space-md);">
+              <span class="control-label">2 · Choose Adjustment Path</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-secondary btn-sm active" id="btn-path-init" onclick="setAdjustmentPath('initial')">Initial Short-Run</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-path-auto" onclick="setAdjustmentPath('auto')">Automatic Self-Correction</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-path-policy" onclick="setAdjustmentPath('policy')">Discretionary Policy</button>
+              </div>
+            </div>
+
+            <div class="aside-box" id="adj-narrative">
+              <div class="kpi-label" id="adj-kicker">Starting State · Recessionary Gap</div>
+              <p id="adj-text">
+                The economy is producing below Potential GDP ($Y_1 &lt; Y_p$) at the intersection of $\text{AD}_0$ and $\text{SRAS}_1$. Unemployment is above the natural rate. Choose either Automatic Self-Correction or Discretionary Policy to see how the three curves reunite at $Y_p$.
+              </p>
+            </div>
+          </div>
+
+          <div class="svg-frame" style="min-height: 320px;">
+            <div class="kpi-label">Three-Curve Convergence at Long-Run Equilibrium</div>
+            <svg id="adj-svg" viewBox="0 0 420 275" role="img" aria-label="Automatic adjustment versus policy shift on AD-SRAS-LRAS diagram">
+              <line x1="55" y1="20" x2="55" y2="230" stroke="var(--outline)" stroke-width="1.5"/>
+              <line x1="55" y1="230" x2="390" y2="230" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="15" y="30" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Price P</text>
+              <text x="305" y="262" font-family="Geist Mono, monospace" font-size="11" fill="var(--on-surface)">Real GDP (Y)</text>
+
+              <!-- LRAS -->
+              <line x1="220" y1="25" x2="220" y2="230" stroke="var(--outline)" stroke-width="2.5"/>
+              <text x="206" y="18" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-surface)">LRAS</text>
+              <text x="213" y="246" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--on-surface)">Yp</text>
+
+              <!-- Context / Initial AD & SRAS -->
+              <line id="adj-ad-base" x1="105" y1="55" x2="335" y2="205" stroke="var(--data-1)" stroke-width="2.5"/>
+              <text id="adj-ad-base-lbl" x="338" y="209" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-1)">AD₀</text>
+
+              <line id="adj-sras-base" x1="85" y1="165" x2="285" y2="45" stroke="var(--data-4)" stroke-width="2.5"/>
+              <text id="adj-sras-base-lbl" x="288" y="49" font-family="Geist Mono, monospace" font-size="10" fill="var(--data-4)">SRAS₁</text>
+
+              <!-- Shifted curve -->
+              <line id="adj-shifted-line" x1="0" y1="0" x2="0" y2="0" stroke="var(--data-3)" stroke-width="3" opacity="0"/>
+              <text id="adj-shifted-lbl" x="0" y="0" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--data-3)" opacity="0"></text>
+
+              <!-- Initial & Target Points -->
+              <circle id="adj-dot-init" cx="175" cy="101" r="5" fill="var(--data-2)"/>
+              <line id="adj-dash-p0" x1="55" y1="101" x2="175" y2="101" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+              <text id="adj-p0-lbl" x="28" y="105" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">P₁</text>
+
+              <g id="adj-target-group" opacity="0">
+                <line id="adj-dash-p1" x1="55" y1="130" x2="220" y2="130" stroke="var(--data-3)" stroke-dasharray="3 3"/>
+                <circle id="adj-dot-target" cx="220" cy="130" r="6" fill="var(--data-3)" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <text id="adj-p1-lbl" x="24" y="134" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--data-3)">P*</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="data-table-wrap" style="margin-top: var(--space-lg);">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>Initial Gap</th>
+                <th>Adjustment Mechanism</th>
+                <th>Curve Shifted</th>
+                <th>Output Effect</th>
+                <th>Price Level Effect</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Recessionary Gap</strong><br><span class="dossier-meta">Y &lt; Yp</span></td>
+                <td>Automatic Adjustment<br><span class="dossier-meta">Excess labor supply → wages fall</span></td>
+                <td>SRAS shifts <strong>Right</strong></td>
+                <td>Y rises to Yp</td>
+                <td><strong>P falls</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Recessionary Gap</strong><br><span class="dossier-meta">Y &lt; Yp</span></td>
+                <td>Expansionary Policy<br><span class="dossier-meta">G ↑, T ↓, or r ↓</span></td>
+                <td>AD shifts <strong>Right</strong></td>
+                <td>Y rises to Yp (faster)</td>
+                <td><strong>P rises</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Inflationary Gap</strong><br><span class="dossier-meta">Y &gt; Yp</span></td>
+                <td>Automatic Adjustment<br><span class="dossier-meta">Labor shortage → wages rise</span></td>
+                <td>SRAS shifts <strong>Left</strong></td>
+                <td>Y falls to Yp</td>
+                <td><strong>P rises</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Inflationary Gap</strong><br><span class="dossier-meta">Y &gt; Yp</span></td>
+                <td>Contractionary Policy<br><span class="dossier-meta">G ↓, T ↑, or r ↑</span></td>
+                <td>AD shifts <strong>Left</strong></td>
+                <td>Y falls to Yp (faster)</td>
+                <td><strong>P falls</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 08: INFLATION DYNAMICS (DEMAND-PULL VS COST-PUSH) -->
+      <section id="sec-inflation" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">08 · Topic 13</span>
+            <span class="dossier-meta">Demand-Pull vs. Cost-Push Stagflation</span>
+          </div>
+          <span class="slide-badge">AF1605_Topic13_Class.pdf · Slides 20–22</span>
+        </div>
+        <h2 class="section-title">Inflation Dynamics &amp; the Central Bank Policy Dilemma</h2>
+        <p class="section-deck">
+          Persistent inflation can originate from either the demand side (continuous AD expansion) or the supply side (rising input/energy costs). Supply-driven cost-push inflation creates stagflation and forces policymakers into a painful trade-off.
+        </p>
+
+        <div class="figure-card">
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary btn-sm active" id="btn-inf-dp" onclick="setInflationMode('demand-pull')">Demand-Pull Inflation Spiral</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-inf-cp" onclick="setInflationMode('cost-push')">Cost-Push Inflation (Stagflation)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-inf-dilemma" onclick="setInflationMode('dilemma')">Central Bank Policy Dilemma</button>
+          </div>
+
+          <div id="inflation-explorer-body"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 09: PROBLEM SET 8 GUIDED SOLUTIONS -->
+      <section id="sec-ps8" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">09 · Problem Set 8</span>
+            <span class="dossier-meta">Guided Solutions &amp; Step-by-Step Reasonings</span>
+          </div>
+          <span class="slide-badge ps8">AF1605 Problem Set 8 · Question 3</span>
+        </div>
+        <h2 class="section-title">Problem Set 8: Quantitative &amp; Policy Walkthroughs</h2>
+        <p class="section-deck">
+          Complete guided solutions and analytical walkthroughs for Problem Set 8 Question 3 (Investment NPV, Multiplier Chain &amp; Leakages, and Monetary Policy Transmission).
+        </p>
+
+        <details class="walkthrough-box" open>
+          <summary>
+            <span>PS8 Q3(a) · Parcel-Sorting System Capital Investment &amp; NPV Sensitivity</span>
+            <span class="slide-badge ps8">Slides 14–15 · Guided Solution</span>
+          </summary>
+          <div class="walkthrough-body">
+            <p><strong>Problem Setup:</strong> A firm considers buying an automated parcel-sorting system for $C_0 = \$1.95\text{ million}$. It generates net cash inflows of $\$1.00\text{M}$ at Year 1 and $\$1.10\text{M}$ at Year 2, with no further income afterwards. The firm invests if $\text{NPV} \ge 0$.</p>
+            <ul class="step-list">
+              <li>
+                <span class="index-num">(i)</span>
+                <div>
+                  <strong>At interest rate $r = 4\%$:</strong><br>
+                  $$\text{PV} = \frac{1.00}{1.04} + \frac{1.10}{(1.04)^2} = 0.9615 + 1.0170 = \$1.979\text{ million}$$
+                  $$\text{NPV} = 1.979 - 1.95 = +\$0.029\text{ million} \quad (> 0)$$
+                  <strong>Decision:</strong> Undertake the project, since $\text{NPV} \ge 0$.
+                </div>
+              </li>
+              <li>
+                <span class="index-num">(ii)</span>
+                <div>
+                  <strong>At interest rate $r = 6\%$:</strong><br>
+                  $$\text{PV} = \frac{1.00}{1.06} + \frac{1.10}{(1.06)^2} = 0.9434 + 0.9790 = \$1.922\text{ million}$$
+                  $$\text{NPV} = 1.922 - 1.95 = -\$0.028\text{ million} \quad (< 0)$$
+                  <strong>Decision:</strong> Reject the project. Yes, the investment decision changes!
+                </div>
+              </li>
+              <li>
+                <span class="index-num">(iii)</span>
+                <div>
+                  <strong>Economic Intuition:</strong> The interest rate $r$ serves as the discount rate and opportunity cost of funds. A higher $r$ reduces the present value of future revenues without changing upfront capital costs, pushing marginal projects into negative NPV. Economy-wide, fewer projects satisfy $\text{NPV} \ge 0$, so aggregate investment expenditure ($I$) falls.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="walkthrough-box">
+          <summary>
+            <span>PS8 Q3(b) · Multiplier Transmission Sequence &amp; Structural Leakages</span>
+            <span class="slide-badge ps8">Slides 16–17 · Step-by-Step Reasoning</span>
+          </summary>
+          <div class="walkthrough-body">
+            <ul class="step-list">
+              <li>
+                <span class="index-num">(i)</span>
+                <div>
+                  <strong>Transmission Sequence:</strong><br>
+                  $G \uparrow \implies \text{AD} \uparrow \implies Y \uparrow \implies Y_d \uparrow \implies C \uparrow \implies \text{AD} \uparrow \implies Y \uparrow \implies Y_d \uparrow \implies C \uparrow \dots$<br>
+                  Each round induces further consumption spending, so the cumulative shift in $\text{AD}$ (and output $Y$) is larger than the initial increase in $G$, though successive rounds diminish because of taxes, saving, and imports.
+                </div>
+              </li>
+              <li>
+                <span class="index-num">(ii-1)</span>
+                <div>
+                  <strong>Increase in the Income Tax Rate:</strong> Directly affects the <strong>$Y \to Y_d$</strong> link. Higher income tax takes a larger slice of total income, leaving a smaller increase in disposable income per dollar of output. Transmission becomes <strong>weaker</strong>, so the multiplier effect is <strong>smaller</strong>.
+                </div>
+              </li>
+              <li>
+                <span class="index-num">(ii-2)</span>
+                <div>
+                  <strong>Increase in Import Share of Consumption:</strong> Directly affects the <strong>$C \to \text{AD}$</strong> link. A larger fraction of higher consumption leaks out to foreign-produced goods ($M \uparrow$), so domestic aggregate demand increases by less. Transmission becomes <strong>weaker</strong>, so the multiplier effect is <strong>smaller</strong>.
+                </div>
+              </li>
+              <li>
+                <span class="index-num">(ii-3)</span>
+                <div>
+                  <strong>Increase in Marginal Propensity to Consume (b):</strong> Directly affects the <strong>$Y_d \to C$</strong> link. Households spend a larger share (and save less) out of each additional dollar of disposable income, generating larger consumption rounds. Transmission becomes <strong>stronger</strong>, so the multiplier effect is <strong>larger</strong>.
+                </div>
+              </li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="walkthrough-box">
+          <summary>
+            <span>PS8 Q3(c) · Overnight Interbank Rate Reduction → Loanable Funds → AD</span>
+            <span class="slide-badge ps8">Analytical Walkthrough</span>
+          </summary>
+          <div class="walkthrough-body">
+            <ul class="step-list">
+              <li>
+                <span class="index-num">01</span>
+                <div><strong>Overnight Interbank Market:</strong> When the central bank lowers the overnight interbank loan rate (e.g., federal funds rate), commercial banks face lower short-term funding costs and greater liquidity to extend loans.</div>
+              </li>
+              <li>
+                <span class="index-num">02</span>
+                <div><strong>General Loanable Funds Market:</strong> Banks increase the supply of loanable funds (supply curve shifts rightward), creating an excess supply of funds at the prevailing rate and putting downward pressure on the general equilibrium real interest rate ($r \downarrow$).</div>
+              </li>
+              <li>
+                <span class="index-num">03</span>
+                <div><strong>Aggregate Demand Impact:</strong> A lower real interest rate reduces borrowing costs and raises the NPV of capital investment projects ($I \uparrow$), while also encouraging interest-sensitive household consumption ($C \uparrow$). Consequently, the $\text{AD}$ curve shifts rightward, amplified by the multiplier spending chain.</div>
+              </li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 10: FINAL EXAM AD-AS WALKTHROUGHS -->
+      <section id="sec-exam" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">10 · Exam Review</span>
+            <span class="dossier-meta">Past Final Exam AD–AS Questions</span>
+          </div>
+          <span class="slide-badge">Exam 222 · Exam 232 / 241 · Exam 251</span>
+        </div>
+        <h2 class="section-title">Final Exam AD–AS Walkthroughs</h2>
+        <p class="section-deck">
+          Step-by-step analytical walkthroughs of authentic AF1605 final exam AD–AS schedule and conceptual problems.
+        </p>
+
+        <div class="equal-split">
+          <!-- Country P (Exam 232 / 241) -->
+          <div class="figure-card">
+            <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+              <span class="slide-badge">Exam 232 / 241 · Country P</span>
+            </div>
+            <h3 class="card-title">Country P Schedule ($Y_p = \$400\text{ billion}$)</h3>
+            <div class="data-table-wrap" style="margin: var(--space-sm) 0 var(--space-md);">
+              <table class="dossier-table">
+                <thead>
+                  <tr>
+                    <th class="num">Price Level</th>
+                    <th class="num">AD ($B)</th>
+                    <th class="num">AS ($B)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="num">94</td><td class="num">600</td><td class="num">300</td></tr>
+                  <tr><td class="num">96</td><td class="num">550</td><td class="num">350</td></tr>
+                  <tr class="row-highlight-sec"><td class="num">98</td><td class="num">500</td><td class="num">400 ← Policy</td></tr>
+                  <tr class="row-highlight"><td class="num">100</td><td class="num">450</td><td class="num">450 ← SR Eq</td></tr>
+                  <tr class="row-highlight-pos"><td class="num">102</td><td class="num">400 ← Auto</td><td class="num">480</td></tr>
+                  <tr><td class="num">104</td><td class="num">350</td><td class="num">500</td></tr>
+                  <tr><td class="num">106</td><td class="num">300</td><td class="num">510</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="step-list">
+              <li><span class="index-num">(i)</span><span><strong>Identifying the Nature of the Gap:</strong> Short-run equilibrium is where $\text{AD} = \text{AS} = \$450\text{B}$ at $P = 100$. Since $\$450\text{B} &gt; Y_p = \$400\text{B}$, Country P has an <strong>Inflationary Gap</strong>.</span></li>
+              <li><span class="index-num">(ii)</span><span><strong>Automatic Adjustment:</strong> Labor shortages raise wages/input prices, shifting $\text{SRAS}$ leftward until output equals $Y_p = \$400\text{B}$ along the existing $\text{AD}$ curve. Reading $\text{AD} = 400$, the new price level is <strong>$P = 102$</strong> ($Y = \$400\text{B}$).</span></li>
+              <li><span class="index-num">(iii)</span><span><strong>Contractionary Fiscal Policy:</strong> Before AS responds, cutting $G$ or raising $T$ shifts $\text{AD}$ leftward to intersect the existing $\text{SRAS}$ at $Y_p = \$400\text{B}$. Reading $\text{AS} = 400$, the new price level is <strong>$P = 98$</strong> ($Y = \$400\text{B}$).</span></li>
+            </ul>
+          </div>
+
+          <!-- Country M (Exam 222) -->
+          <div class="figure-card">
+            <div class="dossier-bar-left" style="margin-bottom: var(--space-xs);">
+              <span class="slide-badge topic12">Exam 222 · Country M</span>
+            </div>
+            <h3 class="card-title">Country M Schedule ($Y_p = \$300\text{ billion}$)</h3>
+            <div class="data-table-wrap" style="margin: var(--space-sm) 0 var(--space-md);">
+              <table class="dossier-table">
+                <thead>
+                  <tr>
+                    <th class="num">Price Level</th>
+                    <th class="num">AD ($B)</th>
+                    <th class="num">AS ($B)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="num">94</td><td class="num">350</td><td class="num">240</td></tr>
+                  <tr><td class="num">96</td><td class="num">320</td><td class="num">255</td></tr>
+                  <tr class="row-highlight-pos"><td class="num">98</td><td class="num">300 ← Auto</td><td class="num">270</td></tr>
+                  <tr class="row-highlight"><td class="num">100</td><td class="num">280</td><td class="num">280 ← SR Eq</td></tr>
+                  <tr><td class="num">102</td><td class="num">260</td><td class="num">290</td></tr>
+                  <tr class="row-highlight-sec"><td class="num">104</td><td class="num">240</td><td class="num">300 ← Policy</td></tr>
+                  <tr><td class="num">106</td><td class="num">220</td><td class="num">315</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="step-list">
+              <li><span class="index-num">(i)</span><span><strong>Identifying the Nature of the Gap:</strong> Short-run equilibrium is where $\text{AD} = \text{AS} = \$280\text{B}$ at $P = 100$. Since $\$280\text{B} &lt; Y_p = \$300\text{B}$, Country M has a <strong>Recessionary Gap</strong>.</span></li>
+              <li><span class="index-num">(ii)</span><span><strong>Automatic Adjustment:</strong> Excess labor supply drives wages/input prices down, shifting $\text{SRAS}$ rightward until output returns to $Y_p = \$300\text{B}$ along $\text{AD}$. Reading $\text{AD} = 300$, the new price level is <strong>$P = 98$</strong> ($Y = \$300\text{B}$).</span></li>
+              <li><span class="index-num">(iii)</span><span><strong>Expansionary Monetary Policy:</strong> Lowering the overnight interbank rate boosts loanable funds supply, reducing $r$, raising $I$ and $C$, and shifting $\text{AD}$ rightward to intersect current $\text{SRAS}$ at $Y_p = \$300\text{B}$. Reading $\text{AS} = 300$, the new price level is <strong>$P = 104$</strong> ($Y = \$300\text{B}$).</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="walkthrough-box" style="margin-top: var(--space-lg);" open>
+          <summary>
+            <span>Exam 251 · Imports for Future Use &amp; Expected Import Tariffs</span>
+            <span class="slide-badge">Analytical Walkthrough</span>
+          </summary>
+          <div class="walkthrough-body">
+            <p><strong>Exam Prompt:</strong> If imports for future use increase because people worry that a possible future rise in import taxes will raise the prices of these goods, while spending on other goods and services remains unchanged, how will this affect the economy's aggregate demand and equilibrium output?</p>
+            <div class="callout-band positive">
+              <strong>Step-by-Step Reasoning:</strong>
+              <ol style="margin: var(--space-xs) 0 0; padding-left: 1.25rem;">
+                <li>The additional imported goods purchased for future use increase <strong>imports ($M \uparrow$)</strong>, and simultaneously increase <strong>consumption ($C \uparrow$)</strong> or <strong>investment / inventory accumulation ($I \uparrow$)</strong> by the exact same dollar amount.</li>
+                <li>Because spending on other domestically produced goods and services remains unchanged, there is <em>no substitution away from domestic output</em>.</li>
+                <li>In $\text{AD} = C + I + G + X - M$, the equal increases in $(C\text{ or }I)$ and $M$ cancel out completely. Therefore, <strong>Aggregate Demand ($\text{AD}$) is unchanged</strong> and <strong>equilibrium output ($Y$) is unchanged</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- SECTION 11: INTERACTIVE VERIFICATION CHECKS -->
+      <section id="sec-checks" class="dossier-section">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">11 · Self-Check</span>
+            <span class="dossier-meta">Interactive Verification Checks</span>
+          </div>
+          <span class="slide-badge ps8">Progress Saved Automatically</span>
+        </div>
+        <h2 class="section-title">Verification Checks</h2>
+        <p class="section-deck">
+          Test your command of Topic 12, Topic 13, Problem Set 8, and exam AD–AS reasoning. Your verification check history is persisted automatically across sessions.
+        </p>
+
+        <div class="masthead-actions" style="margin-top: 0; margin-bottom: var(--space-lg); border-top: none; padding-top: 0;">
+          <div class="kpi-label" style="margin: 0;">Completed Correctly: <strong id="quiz-score-banner">0 of 6</strong></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-checks" onclick="resetVerificationChecks(this)">Reset Verification Checks</button>
+        </div>
+
+        <div id="checks-container" style="display: flex; flex-direction: column; gap: var(--space-lg);"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       DATA DEFINITIONS (Using backtick template literals for safe apostrophes)
+       ========================================================================= */
+
+    const MINDMAP_DATA = {
+      'ad-comp': {
+        badge: `AF1605_Topic12_Class.pdf · Sec 01, 04, 06`,
+        title: `Components of Aggregate Demand (C, I, G, X, M)`,
+        desc: `Aggregate Demand measures real output demanded at each price level: AD = C + I + G + X − M. A change in the domestic price level causes a movement along AD (via wealth, interest rate, and net export channels), whereas expectations, policy, or exchange rates shift the entire AD curve.`,
+        href: `#sec-ad`,
+        btn: `Jump to Section 01`,
+        cls: `topic12`
+      },
+      'inv-npv': {
+        badge: `AF1605_Topic12_Class.pdf · Sec 02 & PS8 Q3(a)`,
+        title: `Investment NPV Decision Rule`,
+        desc: `Firms discount future net cash inflows R_t at the interest rate r and subtract upfront capital cost C_0. They undertake the project if NPV ≥ 0. Higher interest rates lower PV without changing C_0, reducing aggregate investment expenditure (I).`,
+        href: `#sec-npv`,
+        btn: `Jump to Section 02`,
+        cls: `topic12`
+      },
+      'mult-chain': {
+        badge: `AF1605_Topic12_Class.pdf · Sec 05 & PS8 Q3(b)`,
+        title: `Multiplier Chain Reaction & Structural Leakages`,
+        desc: `An initial change in G, I, or X triggers an ongoing spending chain: AD ↑ → Y ↑ → Yd ↑ → C ↑ → AD ↑ → Y ↑ ... Rounds diminish along the chain because income leaks into taxes, saving, and imports.`,
+        href: `#sec-multiplier`,
+        btn: `Jump to Section 03`,
+        cls: `topic12`
+      },
+      'mon-trans': {
+        badge: `AF1605_Topic12_Class.pdf · Monetary Policy & PS8 Q3(c)`,
+        title: `Monetary Policy Interest Rate Transmission`,
+        desc: `Cutting the overnight interbank loan rate lowers banks' funding costs, shifting the supply of loanable funds rightward, reducing the real interest rate r, raising project NPVs, boosting I and C, and shifting AD rightward.`,
+        href: `#sec-monetary`,
+        btn: `Jump to Section 04`,
+        cls: `topic12`
+      },
+      'sras-lras': {
+        badge: `AF1605_Topic13_Class.pdf · Slides 4–9`,
+        title: `Short-Run AS (Sticky Wages) vs. Long-Run AS (Potential GDP)`,
+        desc: `SRAS slopes upward because pre-negotiated wages and input contracts are sticky in the short run. LRAS is vertical at Potential GDP (Yp) and shifts right only with permanent gains in productive resources or technology.`,
+        href: `#sec-as`,
+        btn: `Jump to Section 05`,
+        cls: ``
+      },
+      'macro-eq': {
+        badge: `AF1605_Topic13_Class.pdf · Slides 11–13`,
+        title: `Macroeconomic Equilibrium & Identifying the Nature of the Gap`,
+        desc: `Short-run equilibrium (AD = SRAS) can sit below Yp (Recessionary Gap with high unemployment) or above Yp (Inflationary Gap with unsustainable overtime and labor shortages).`,
+        href: `#sec-gap`,
+        btn: `Jump to Section 06`,
+        cls: ``
+      },
+      'auto-policy': {
+        badge: `AF1605_Topic13_Class.pdf · Slides 15–19`,
+        title: `Automatic Adjustment vs. Discretionary Policy Stabilization`,
+        desc: `Both return real output to Yp, but automatic wage flexibility shifts SRAS (pushing P down in recessions and up in booms), whereas fiscal/monetary policy shifts AD (pushing P up in recessions and down in booms).`,
+        href: `#sec-adjustment`,
+        btn: `Jump to Section 07`,
+        cls: ``
+      },
+      'infl-dyn': {
+        badge: `AF1605_Topic13_Class.pdf · Slides 20–22`,
+        title: `Demand-Pull Inflation vs. Cost-Push Stagflation`,
+        desc: `Continuous AD rightward shifts drive a demand-pull inflation spiral (P ↑ repeatedly as wages chase output above Yp). Adverse input-price shocks shift SRAS left, causing stagflation (Y ↓ and P ↑) and a policy dilemma.`,
+        href: `#sec-inflation`,
+        btn: `Jump to Section 08`,
+        cls: ``
+      }
+    };
+
+    const CHECK_QUESTIONS = [
+      {
+        id: `q1`,
+        tag: `PS8 Q3(a) · NPV Rule`,
+        prompt: `For the parcel-sorting system (C₀ = $1.95M, Y1 = $1.00M, Y2 = $1.10M), why does raising the interest rate from 4% to 6% flip the firm's decision from Undertake to Reject?`,
+        options: [
+          `Higher r increases the upfront capital cost C_0 paid today.`,
+          `Higher r reduces the present value of Year 1 and Year 2 inflows without changing upfront cost C_0, turning NPV negative (-$0.028M).`,
+          `Higher r lowers Year 1 and Year 2 nominal cash inflows before discounting.`,
+          `At r = 6%, the firm compares accounting depreciation instead of cash inflows.`
+        ],
+        correct: 1,
+        reasoning: `At r = 4%, PV = $1.979M so NPV = +$0.029M (≥ 0, undertake). At r = 6%, heavier discounting lowers PV to $1.922M while C_0 remains $1.95M, yielding NPV = -$0.028M (< 0, reject).`
+      },
+      {
+        id: `q2`,
+        tag: `PS8 Q3(b) · Multiplier Chain`,
+        prompt: `Suppose households start spending a larger proportion of their consumption expenditure on imported goods. Which specific link in the multiplier spending chain is directly weakened?`,
+        options: [
+          `Y → Yd (Income to Disposable Income)`,
+          `Yd → C (Disposable Income to Consumption)`,
+          `C → AD (Consumption to Aggregate Demand)`,
+          `G → AD (Government Expenditure to Aggregate Demand)`
+        ],
+        correct: 2,
+        reasoning: `In AD = C + I + G + X − M, when a larger share of consumption C goes toward foreign-produced goods, imports M rise simultaneously, so less of C translates into domestic AD. This directly weakens the C → AD link and makes the multiplier smaller.`
+      },
+      {
+        id: `q3`,
+        tag: `PS8 Q3(c) · Monetary Transmission`,
+        prompt: `When the central bank lowers the overnight interbank loan rate, what happens first in the general loanable funds market?`,
+        options: [
+          `The demand for loanable funds shifts leftward, raising the real interest rate.`,
+          `The supply of loanable funds shifts rightward, lowering the equilibrium real interest rate r.`,
+          `The LRAS curve shifts rightward immediately, lowering the general price level.`,
+          `Government tax rates fall automatically, increasing disposable income Yd.`
+        ],
+        correct: 1,
+        reasoning: `Lower overnight interbank rates reduce banks' funding costs and expand lending capacity, shifting the supply of loanable funds rightward. Excess supply drives down the real interest rate r, stimulating I and C and shifting AD rightward.`
+      },
+      {
+        id: `q4`,
+        tag: `Topic 13 · Identifying the Nature of the Gap`,
+        prompt: `In Country M (Exam 222), short-run equilibrium occurs at P = 100 and Y = $280B while Potential GDP is Yp = $300B. Compare the price level outcome of Automatic Adjustment versus Expansionary Monetary Policy.`,
+        options: [
+          `Both return Y to $300B, but Automatic Adjustment lowers P (to 98) whereas Expansionary Monetary Policy raises P (to 104).`,
+          `Both return Y to $300B and both raise P to 104.`,
+          `Automatic Adjustment shifts AD rightward to P = 104, whereas Monetary Policy shifts SRAS rightward to P = 98.`,
+          `Neither can restore Yp = $300B without permanently increasing technology.`
+        ],
+        correct: 0,
+        reasoning: `Country M starts in a Recessionary Gap ($280B < $300B). Under automatic adjustment, excess labor supply lowers wages and shifts SRAS right along AD to P = 98. Under expansionary monetary policy, AD shifts right along current SRAS to P = 104.`
+      },
+      {
+        id: `q5`,
+        tag: `Topic 13 · Stagflation Dilemma`,
+        prompt: `Suppose a sharp spike in global energy prices shifts SRAS leftward, creating cost-push inflation (stagflation). Why does the central bank face a policy dilemma?`,
+        options: [
+          `Because expansionary policy shifts LRAS leftward while contractionary policy shifts LRAS rightward.`,
+          `Because lowering interest rates (AD →) rescues output Y at the cost of even higher inflation P, whereas raising interest rates (AD ←) cools inflation P at the cost of a deeper drop in output Y.`,
+          `Because monetary policy can only affect C and cannot affect I.`,
+          `Because wages immediately fall whenever energy prices rise.`
+        ],
+        correct: 1,
+        reasoning: `A leftward SRAS shift simultaneously pushes P up and Y down. Any AD-side policy moves P and Y in the same direction, so the central bank cannot cure both higher inflation and lower output with AD policy alone.`
+      },
+      {
+        id: `q6`,
+        tag: `Exam 251 · Imports for Future Use`,
+        prompt: `Households increase purchases of imported goods for future use out of fear of future tariffs, while spending on all domestic goods and services remains unchanged. What happens to AD and equilibrium output?`,
+        options: [
+          `AD falls and equilibrium output falls because M increases.`,
+          `AD rises and equilibrium output rises because C increases.`,
+          `Both AD and equilibrium output remain unchanged because the rise in C (or I) is exactly offset by the rise in M.`,
+          `SRAS shifts rightward because inventories increase.`
+        ],
+        correct: 2,
+        reasoning: `Per Topic 12 Sec 04, imports reduce AD only when spending shifts away from domestic production. When domestic spending is unchanged, the extra imported purchases raise both C (or I) and M equally, canceling out in AD = C + I + G + X − M.`
+      }
+    ];
+
+    /* =========================================================================
+       STATE MANAGEMENT (Persisted via window.notebookAppApi)
+       ========================================================================= */
+    const appState = {
+      selectedNode: 'ad-comp',
+      adMode: 'slope',
+      npvRate: 4.0,
+      multScenario: 'base',
+      monetaryMode: 'initial',
+      gapState: 'recessionary',
+      adjGap: 'recessionary',
+      adjPath: 'initial',
+      infMode: 'demand-pull',
+      answers: {}
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+          const ind = document.getElementById('toc-saved-indicator');
+          if (ind) ind.textContent = 'Saved';
+        }
+      } catch (err) {
+        // Silent fallback in standalone preview
+      }
+    }
+
+    async function loadSavedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            Object.assign(appState, saved);
+          }
+        }
+      } catch (err) {
+        // Proceed with defaults
+      }
+    }
+
+    /* =========================================================================
+       NAVIGATION & MIND MAP HANDLERS
+       ========================================================================= */
+    function jumpToSection(selector) {
+      if (!selector) return;
+      const target = document.querySelector(selector);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function selectMindmapNode(nodeId, btnEl) {
+      const info = MINDMAP_DATA[nodeId];
+      if (!info) return;
+      appState.selectedNode = nodeId;
+
+      document.querySelectorAll('.mindmap-node').forEach(function (b) {
+        b.classList.remove('selected');
+      });
+      if (btnEl) {
+        btnEl.classList.add('selected');
+      } else {
+        const match = document.querySelector(`.mindmap-node[data-node="${nodeId}"]`);
+        if (match) match.classList.add('selected');
+      }
+
+      const badgeEl = document.getElementById('mm-badge');
+      const titleEl = document.getElementById('mm-title');
+      const descEl = document.getElementById('mm-desc');
+      const jumpEl = document.getElementById('mm-jump');
+      if (badgeEl) {
+        badgeEl.textContent = info.badge;
+        badgeEl.className = `slide-badge ${info.cls}`.trim();
+      }
+      if (titleEl) titleEl.textContent = info.title;
+      if (descEl) descEl.textContent = info.desc;
+      if (jumpEl) {
+        jumpEl.setAttribute('href', info.href);
+        jumpEl.textContent = info.btn;
+      }
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 01: AD SLOPE VS SHIFT EXPLORER
+       ========================================================================= */
+    function setAdMode(mode) {
+      appState.adMode = mode;
+      const btnSlope = document.getElementById('btn-ad-slope');
+      const btnShift = document.getElementById('btn-ad-shift');
+      if (btnSlope) btnSlope.classList.toggle('active', mode === 'slope');
+      if (btnShift) btnShift.classList.toggle('active', mode === 'shift');
+
+      const container = document.getElementById('ad-mode-content');
+      if (!container) return;
+
+      if (mode === 'slope') {
+        container.innerHTML = `
+          <div class="card-grid">
+            <div class="aside-box">
+              <span class="index-num">01 · WEALTH / PURCHASING POWER</span>
+              <h4 style="margin: 0.25rem 0;">Price Level &amp; Purchasing Power</h4>
+              <p style="font-size: 0.9rem;">When $P \\uparrow$, the purchasing power of money and nominal wealth held by households falls, reducing real consumption ($C \\downarrow$).</p>
+            </div>
+            <div class="aside-box">
+              <span class="index-num">02 · INTEREST RATE EFFECT</span>
+              <h4 style="margin: 0.25rem 0;">Price Level &amp; Loanable Funds</h4>
+              <p style="font-size: 0.9rem;">When $P \\uparrow$, households need more cash for transactions and save less $\\implies$ supply of loanable funds $\\downarrow \\implies r \\uparrow \\implies$ real $C$ and $I \\downarrow$.</p>
+            </div>
+            <div class="aside-box">
+              <span class="index-num">03 · NET EXPORTS EFFECT</span>
+              <h4 style="margin: 0.25rem 0;">Price Level &amp; Trade Competitiveness</h4>
+              <p style="font-size: 0.9rem;">A higher domestic price level makes home goods relatively costlier than foreign goods $\\implies X \\downarrow$ and $M \\uparrow$ (net exports fall).</p>
+            </div>
+          </div>
+          <p class="dossier-meta" style="margin-top: var(--space-sm);">Result: All three channels produce a movement along the downward-sloping AD curve when P changes.</p>
+        `;
+      } else {
+        container.innerHTML = `
+          <div class="card-grid">
+            <div class="aside-box">
+              <span class="index-num">01 · FUTURE EXPECTATIONS</span>
+              <h4 style="margin: 0.25rem 0;">Expected Income &amp; Profit ↑</h4>
+              <p style="font-size: 0.9rem;">Greater optimism about future household income and business profits raises current $C$ and $I$ $\\implies$ AD shifts rightward.</p>
+            </div>
+            <div class="aside-box">
+              <span class="index-num">02 · MACROECONOMIC POLICY</span>
+              <h4 style="margin: 0.25rem 0;">Fiscal &amp; Monetary Policy</h4>
+              <p style="font-size: 0.9rem;">Expansionary fiscal policy ($G \\uparrow$ or $T \\downarrow$) or expansionary monetary policy ($r \\downarrow$) increases AD $\\implies$ AD shifts rightward.</p>
+            </div>
+            <div class="aside-box">
+              <span class="index-num">03 · WORLD ECONOMY</span>
+              <h4 style="margin: 0.25rem 0;">Exchange Rate &amp; Foreign Demand</h4>
+              <p style="font-size: 0.9rem;">Foreign currency appreciation (domestic currency depreciation) makes exports cheaper and imports costlier $\\implies X \\uparrow, M \\downarrow \\implies$ AD shifts rightward.</p>
+            </div>
+          </div>
+          <p class="dossier-meta" style="margin-top: var(--space-sm);">Result: Anything changing C, I, G, X, or M not caused by a change in P shifts the entire AD curve.</p>
+        `;
+      }
+      renderLatexIn(container);
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 02: NPV INTERACTIVE LAB (DEDICATED DUAL HANDLERS)
+       ========================================================================= */
+    function computeNpv(rPct) {
+      const r = Number(rPct) / 100;
+      const pv1 = 1.0 / (1 + r);
+      const pv2 = 1.1 / Math.pow(1 + r, 2);
+      const pv = pv1 + pv2;
+      const npv = pv - 1.95;
+      return { pv1: pv1, pv2: pv2, pv: pv, npv: npv };
+    }
+
+    function renderNpv(rPct) {
+      const rate = Math.max(0, Math.min(25, Number(rPct) || 0));
+      appState.npvRate = rate;
+      const res = computeNpv(rate);
+
+      const pvOut = document.getElementById('npv-pv-out');
+      const pvBreak = document.getElementById('npv-pv-breakdown');
+      const npvOut = document.getElementById('npv-val-out');
+      const decBadge = document.getElementById('npv-decision-badge');
+
+      if (pvOut) pvOut.textContent = `$${res.pv.toFixed(3)}M`;
+      if (pvBreak) pvBreak.textContent = `$${res.pv1.toFixed(3)}M (Y1) + $${res.pv2.toFixed(3)}M (Y2)`;
+      if (npvOut) {
+        const sign = res.npv >= 0 ? '+' : '-';
+        npvOut.textContent = `${sign}$${Math.abs(res.npv).toFixed(3)}M`;
+      }
+      if (decBadge) {
+        if (res.npv >= -0.0005) {
+          decBadge.textContent = `Undertake Project (NPV ≥ 0)`;
+          decBadge.className = `slide-badge ps8`;
+          decBadge.style.background = '';
+          decBadge.style.color = '';
+        } else {
+          decBadge.textContent = `Reject Project (NPV < 0)`;
+          decBadge.className = `slide-badge`;
+          decBadge.style.background = 'var(--error-tint)';
+          decBadge.style.color = 'var(--error)';
+        }
+      }
+
+      // Draw NPV curve across r = 1% to 12%
+      const pathEl = document.getElementById('npv-curve-path');
+      const markerEl = document.getElementById('npv-marker');
+      const dropEl = document.getElementById('npv-drop-line');
+      const lblEl = document.getElementById('npv-marker-label');
+
+      function mapX(rVal) { return 50 + ((rVal - 1) / 11) * 345; }
+      function mapY(npvVal) { return 135 - (npvVal / 0.15) * 100; }
+
+      if (pathEl) {
+        let d = '';
+        for (let rr = 1; rr <= 12; rr += 0.25) {
+          const val = computeNpv(rr).npv;
+          const x = mapX(rr).toFixed(1);
+          const y = Math.max(20, Math.min(228, mapY(val))).toFixed(1);
+          d += (rr === 1 ? `M ${x} ${y}` : ` L ${x} ${y}`);
+        }
+        pathEl.setAttribute('d', d);
+      }
+
+      const clampedR = Math.max(1, Math.min(12, rate));
+      const mx = mapX(clampedR);
+      const my = Math.max(20, Math.min(228, mapY(res.npv)));
+      if (markerEl) {
+        markerEl.setAttribute('cx', mx.toFixed(1));
+        markerEl.setAttribute('cy', my.toFixed(1));
+      }
+      if (dropEl) {
+        dropEl.setAttribute('x1', mx.toFixed(1));
+        dropEl.setAttribute('x2', mx.toFixed(1));
+        dropEl.setAttribute('y2', my.toFixed(1));
+      }
+      if (lblEl) {
+        lblEl.setAttribute('x', Math.min(325, mx + 8).toFixed(1));
+        lblEl.setAttribute('y', Math.max(25, my - 10).toFixed(1));
+        lblEl.textContent = `r=${rate.toFixed(1)}%`;
+      }
+      persistState();
+    }
+
+    function syncNpvFromSlider(val) {
+      const numInput = document.getElementById('npv-rate-input');
+      if (numInput) numInput.value = val;
+      renderNpv(val);
+    }
+
+    function syncNpvFromNumber(val) {
+      const sliderInput = document.getElementById('npv-rate-slider');
+      const clamped = Math.max(1, Math.min(12, Number(val) || 1));
+      if (sliderInput) sliderInput.value = clamped;
+      renderNpv(val);
+    }
+
+    function setNpvPreset(val) {
+      const sliderInput = document.getElementById('npv-rate-slider');
+      const numInput = document.getElementById('npv-rate-input');
+      if (sliderInput) sliderInput.value = val;
+      if (numInput) numInput.value = val;
+      renderNpv(val);
+    }
+
+    /* =========================================================================
+       SECTION 03: MULTIPLIER CHAIN & LEAKAGES (PS8 Q3b)
+       ========================================================================= */
+    function setMultiplierScenario(mode) {
+      appState.multScenario = mode;
+      const btns = {
+        base: document.getElementById('btn-mult-base'),
+        tax: document.getElementById('btn-mult-tax'),
+        imp: document.getElementById('btn-mult-imp'),
+        mpc: document.getElementById('btn-mult-mpc')
+      };
+      Object.keys(btns).forEach(function (k) {
+        if (btns[k]) btns[k].classList.toggle('active', k === mode);
+      });
+
+      // Reset chain styling
+      document.querySelectorAll('.chain-node').forEach(function (n) {
+        n.classList.remove('node-hit-dampen', 'node-hit-amplify');
+      });
+      document.querySelectorAll('.chain-arrow').forEach(function (a) {
+        a.classList.remove('arrow-hit-dampen', 'arrow-hit-amplify');
+      });
+
+      const exp = document.getElementById('mult-explanation');
+      if (!exp) return;
+
+      if (mode === 'base') {
+        exp.className = 'callout-band info';
+        exp.innerHTML = `<strong>Baseline Chain &amp; Diminishing Rounds:</strong> Higher $G$ increases aggregate demand ($\\text{AD} \\uparrow$), raising real output and factor income ($Y \\uparrow$). Households receive higher disposable income ($Y_d \\uparrow$) and spend a portion on consumption ($C \\uparrow$), lifting $\\text{AD}$ again. Rounds shrink progressively because income leaks into <strong>taxes</strong>, <strong>saving</strong>, and <strong>imports</strong>.`;
+      } else if (mode === 'tax') {
+        const yNode = document.getElementById('cn-y');
+        const ydNode = document.getElementById('cn-yd');
+        const arrow = document.getElementById('ca-y-yd');
+        if (yNode) yNode.classList.add('node-hit-dampen');
+        if (ydNode) ydNode.classList.add('node-hit-dampen');
+        if (arrow) arrow.classList.add('arrow-hit-dampen');
+        exp.className = 'callout-band warning';
+        exp.innerHTML = `<strong>1. Income Tax Rate ↑ → Directly hits (Y → Yd):</strong> Higher income taxes take a larger share of total output $Y$, so disposable income $Y_d$ rises by less per dollar earned. Transmission at this step becomes <strong>weaker</strong>, and the overall multiplier effect becomes <strong>smaller</strong>.`;
+      } else if (mode === 'imp') {
+        const cNode = document.getElementById('cn-c');
+        const adNode = document.getElementById('cn-ad2');
+        const arrow = document.getElementById('ca-c-ad');
+        if (cNode) cNode.classList.add('node-hit-dampen');
+        if (adNode) adNode.classList.add('node-hit-dampen');
+        if (arrow) arrow.classList.add('arrow-hit-dampen');
+        exp.className = 'callout-band warning';
+        exp.innerHTML = `<strong>2. Import Spending Share ↑ → Directly hits (C → AD):</strong> A larger share of household consumption expenditure leaks abroad into imports ($M \\uparrow$), so domestic aggregate demand rises by less in each round. Transmission at this step becomes <strong>weaker</strong>, and the overall multiplier effect becomes <strong>smaller</strong>.`;
+      } else if (mode === 'mpc') {
+        const ydNode = document.getElementById('cn-yd');
+        const cNode = document.getElementById('cn-c');
+        const arrow = document.getElementById('ca-yd-c');
+        if (ydNode) ydNode.classList.add('node-hit-amplify');
+        if (cNode) cNode.classList.add('node-hit-amplify');
+        if (arrow) arrow.classList.add('arrow-hit-amplify');
+        exp.className = 'callout-band positive';
+        exp.innerHTML = `<strong>3. Marginal Propensity to Consume (b) ↑ → Directly hits (Yd → C):</strong> Households spend a higher proportion (and save less) out of each additional dollar of disposable income, creating larger consumption rounds. Transmission at this step becomes <strong>stronger</strong>, and the overall multiplier effect becomes <strong>larger</strong>.`;
+      }
+      renderLatexIn(exp);
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 04: MONETARY POLICY & LOANABLE FUNDS SVG
+       ========================================================================= */
+    function setMonetaryMode(mode) {
+      appState.monetaryMode = mode;
+      const b0 = document.getElementById('btn-lf-eq');
+      const b1 = document.getElementById('btn-lf-cut');
+      if (b0) b0.classList.toggle('active', mode === 'initial');
+      if (b1) b1.classList.toggle('active', mode === 'cut');
+
+      const s1 = document.getElementById('lf-s1');
+      const s1Lbl = document.getElementById('lf-s1-lbl');
+      const newEq = document.getElementById('lf-new-eq');
+      const cap = document.getElementById('lf-caption');
+
+      const show = (mode === 'cut') ? '1' : '0';
+      if (s1) s1.setAttribute('opacity', show);
+      if (s1Lbl) s1Lbl.setAttribute('opacity', show);
+      if (newEq) newEq.setAttribute('opacity', show);
+      if (cap) {
+        cap.textContent = mode === 'cut'
+          ? `Overnight rate cut lowers banks' funding costs → Supply of loanable funds shifts right (S_LF → S'_LF) → real interest rate falls (r₀ → r₁), raising investment NPVs and shifting AD rightward.`
+          : `Initial equilibrium at real interest rate r₀ and quantity Q₀. Click "Central Bank Cuts Overnight Rate" to trace the shift.`;
+      }
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 06: IDENTIFYING THE NATURE OF THE GAP
+       ========================================================================= */
+    function setGapState(state) {
+      appState.gapState = state;
+      const btns = {
+        recessionary: document.getElementById('btn-gap-rec'),
+        full: document.getElementById('btn-gap-full'),
+        inflationary: document.getElementById('btn-gap-inf')
+      };
+      Object.keys(btns).forEach(function (k) {
+        if (btns[k]) btns[k].classList.toggle('active', k === state);
+      });
+
+      const headline = document.getElementById('gap-headline');
+      const detail = document.getElementById('gap-detail');
+      const mech = document.getElementById('gap-mechanism');
+
+      const srasLine = document.getElementById('gap-sras-line');
+      const srasLbl = document.getElementById('gap-sras-label');
+      const bracket = document.getElementById('gap-bracket');
+      const dashY = document.getElementById('gap-dash-y');
+      const dashP = document.getElementById('gap-dash-p');
+      const dot = document.getElementById('gap-dot');
+      const yLbl = document.getElementById('gap-y-lbl');
+      const pLbl = document.getElementById('gap-p-lbl');
+
+      // AD line: (105,55) to (335,205) => slope dy/dx = 150/230 = 0.6522
+      // Point at x=175: y = 55 + 0.6522*(70) = 100.7
+      // Point at x=220: y = 55 + 0.6522*(115) = 130.0
+      // Point at x=265: y = 55 + 0.6522*(160) = 159.3
+      if (state === 'recessionary') {
+        if (headline) headline.textContent = `Recessionary Gap: $15.5T < $16.0T`;
+        if (detail) detail.textContent = `Short-run equilibrium output ($15.5 trillion) is below Potential GDP ($16.0 trillion). Signs include a high unemployment rate, excess supply of labor and inputs, and often a low inflation rate.`;
+        if (mech) mech.innerHTML = `<strong>Labor Market Pressure:</strong> Excess supply of workers puts downward pressure on wages in the long run, or invites expansionary fiscal/monetary policy to lift AD.`;
+        if (srasLine) { srasLine.setAttribute('x1', '85'); srasLine.setAttribute('y1', '165'); srasLine.setAttribute('x2', '285'); srasLine.setAttribute('y2', '45'); }
+        if (srasLbl) { srasLbl.setAttribute('x', '288'); srasLbl.setAttribute('y', '49'); srasLbl.textContent = `AS₁`; }
+        if (bracket) { bracket.setAttribute('x1', '175'); bracket.setAttribute('x2', '220'); bracket.setAttribute('opacity', '1'); }
+        if (dashY) { dashY.setAttribute('x1', '175'); dashY.setAttribute('x2', '175'); dashY.setAttribute('y1', '101'); }
+        if (dashP) { dashP.setAttribute('x2', '175'); dashP.setAttribute('y1', '101'); dashP.setAttribute('y2', '101'); }
+        if (dot) { dot.setAttribute('cx', '175'); dot.setAttribute('cy', '101'); }
+        if (yLbl) { yLbl.setAttribute('x', '142'); yLbl.textContent = `Y=$15.5T`; }
+        if (pLbl) { pLbl.setAttribute('y', '105'); pLbl.textContent = `P₁`; }
+      } else if (state === 'full') {
+        if (headline) headline.textContent = `Full-Employment Equilibrium: $16.0T = $16.0T`;
+        if (detail) detail.textContent = `AD, SRAS (AS*), and LRAS intersect at the exact same point at Potential GDP ($16.0 trillion). Only frictional and structural unemployment exist (natural rate).`;
+        if (mech) mech.innerHTML = `<strong>Equilibrium Stability:</strong> No upward or downward wage pressure exists because the labor market is neither in shortage nor excess supply.`;
+        if (srasLine) { srasLine.setAttribute('x1', '125'); srasLine.setAttribute('y1', '190'); srasLine.setAttribute('x2', '325'); srasLine.setAttribute('y2', '70'); }
+        if (srasLbl) { srasLbl.setAttribute('x', '328'); srasLbl.setAttribute('y', '74'); srasLbl.textContent = `AS*`; }
+        if (bracket) { bracket.setAttribute('opacity', '0'); }
+        if (dashY) { dashY.setAttribute('x1', '220'); dashY.setAttribute('x2', '220'); dashY.setAttribute('y1', '130'); }
+        if (dashP) { dashP.setAttribute('x2', '220'); dashP.setAttribute('y1', '130'); dashP.setAttribute('y2', '130'); }
+        if (dot) { dot.setAttribute('cx', '220'); dot.setAttribute('cy', '130'); }
+        if (yLbl) { yLbl.setAttribute('x', '208'); yLbl.textContent = ``; }
+        if (pLbl) { pLbl.setAttribute('y', '134'); pLbl.textContent = `P*`; }
+      } else {
+        if (headline) headline.textContent = `Inflationary Gap: $16.5T > $16.0T`;
+        if (detail) detail.textContent = `Short-run equilibrium output ($16.5 trillion) exceeds Potential GDP ($16.0 trillion). Possible temporarily through worker overtime and extra machine hours, but unsustainable.`;
+        if (mech) mech.innerHTML = `<strong>Labor Market Pressure:</strong> Labor shortages force firms to raise wages and maintenance costs, generating inflationary pressure unless cooled by contractionary policy.`;
+        if (srasLine) { srasLine.setAttribute('x1', '165'); srasLine.setAttribute('y1', '215'); srasLine.setAttribute('x2', '365'); srasLine.setAttribute('y2', '95'); }
+        if (srasLbl) { srasLbl.setAttribute('x', '368'); srasLbl.setAttribute('y', '99'); srasLbl.textContent = `AS₂`; }
+        if (bracket) { bracket.setAttribute('x1', '220'); bracket.setAttribute('x2', '265'); bracket.setAttribute('opacity', '1'); }
+        if (dashY) { dashY.setAttribute('x1', '265'); dashY.setAttribute('x2', '265'); dashY.setAttribute('y1', '159'); }
+        if (dashP) { dashP.setAttribute('x2', '265'); dashP.setAttribute('y1', '159'); dashP.setAttribute('y2', '159'); }
+        if (dot) { dot.setAttribute('cx', '265'); dot.setAttribute('cy', '159'); }
+        if (yLbl) { yLbl.setAttribute('x', '248'); yLbl.textContent = `Y=$16.5T`; }
+        if (pLbl) { pLbl.setAttribute('y', '163'); pLbl.textContent = `P₂`; }
+      }
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 07: AUTOMATIC SELF-CORRECTION VS POLICY SIMULATOR
+       ========================================================================= */
+    function setAdjustmentGap(gap) {
+      appState.adjGap = gap;
+      renderAdjustment();
+    }
+
+    function setAdjustmentPath(path) {
+      appState.adjPath = path;
+      renderAdjustment();
+    }
+
+    function renderAdjustment() {
+      const gap = appState.adjGap;
+      const path = appState.adjPath;
+
+      document.getElementById('btn-adj-rec')?.classList.toggle('active', gap === 'recessionary');
+      document.getElementById('btn-adj-inf')?.classList.toggle('active', gap === 'inflationary');
+      document.getElementById('btn-path-init')?.classList.toggle('active', path === 'initial');
+      document.getElementById('btn-path-auto')?.classList.toggle('active', path === 'auto');
+      document.getElementById('btn-path-policy')?.classList.toggle('active', path === 'policy');
+
+      const adBase = document.getElementById('adj-ad-base');
+      const adLbl = document.getElementById('adj-ad-base-lbl');
+      const srasBase = document.getElementById('adj-sras-base');
+      const srasLbl = document.getElementById('adj-sras-base-lbl');
+      const shiftedLine = document.getElementById('adj-shifted-line');
+      const shiftedLbl = document.getElementById('adj-shifted-lbl');
+      const dotInit = document.getElementById('adj-dot-init');
+      const dashP0 = document.getElementById('adj-dash-p0');
+      const p0Lbl = document.getElementById('adj-p0-lbl');
+      const targetGroup = document.getElementById('adj-target-group');
+      const dashP1 = document.getElementById('adj-dash-p1');
+      const dotTarget = document.getElementById('adj-dot-target');
+      const p1Lbl = document.getElementById('adj-p1-lbl');
+      const kicker = document.getElementById('adj-kicker');
+      const text = document.getElementById('adj-text');
+
+      if (gap === 'recessionary') {
+        // Initial eq at (175, 101): AD0=(105,55)->(335,205), SRAS1=(85,165)->(285,45)
+        if (adBase) { adBase.setAttribute('x1', '105'); adBase.setAttribute('y1', '55'); adBase.setAttribute('x2', '335'); adBase.setAttribute('y2', '205'); }
+        if (adLbl) { adLbl.setAttribute('x', '338'); adLbl.setAttribute('y', '209'); adLbl.textContent = `AD₀`; }
+        if (srasBase) { srasBase.setAttribute('x1', '85'); srasBase.setAttribute('y1', '165'); srasBase.setAttribute('x2', '285'); srasBase.setAttribute('y2', '45'); }
+        if (srasLbl) { srasLbl.setAttribute('x', '288'); srasLbl.setAttribute('y', '49'); srasLbl.textContent = `SRAS₁`; }
+        if (dotInit) { dotInit.setAttribute('cx', '175'); dotInit.setAttribute('cy', '101'); }
+        if (dashP0) { dashP0.setAttribute('x2', '175'); dashP0.setAttribute('y1', '101'); dashP0.setAttribute('y2', '101'); }
+        if (p0Lbl) { p0Lbl.setAttribute('y', '105'); p0Lbl.textContent = `P₁`; }
+
+        if (path === 'initial') {
+          if (shiftedLine) shiftedLine.setAttribute('opacity', '0');
+          if (shiftedLbl) shiftedLbl.setAttribute('opacity', '0');
+          if (targetGroup) targetGroup.setAttribute('opacity', '0');
+          if (kicker) kicker.textContent = `Starting State · Recessionary Gap (Y < Yp)`;
+          if (text) text.innerHTML = `Output sits below $Y_p$ at the intersection of $\\text{AD}_0$ and $\\text{SRAS}_1$. Excess labor supply exists. Choose Automatic Self-Correction or Discretionary Policy to close the gap.`;
+        } else if (path === 'auto') {
+          // SRAS shifts right to pass through (220, 130) => (125,190)->(325,70)
+          if (shiftedLine) { shiftedLine.setAttribute('x1', '125'); shiftedLine.setAttribute('y1', '190'); shiftedLine.setAttribute('x2', '325'); shiftedLine.setAttribute('y2', '70'); shiftedLine.setAttribute('opacity', '1'); }
+          if (shiftedLbl) { shiftedLbl.setAttribute('x', '328'); shiftedLbl.setAttribute('y', '74'); shiftedLbl.textContent = `SRAS*`; shiftedLbl.setAttribute('opacity', '1'); }
+          if (targetGroup) targetGroup.setAttribute('opacity', '1');
+          if (dashP1) { dashP1.setAttribute('y1', '130'); dashP1.setAttribute('y2', '130'); }
+          if (dotTarget) { dotTarget.setAttribute('cy', '130'); }
+          if (p1Lbl) { p1Lbl.setAttribute('y', '134'); p1Lbl.textContent = `P* ↓`; }
+          if (kicker) kicker.textContent = `Automatic Self-Correction · SRAS Shifts Right`;
+          if (text) text.innerHTML = `Excess supply of labor drives wages and input prices down. $\\text{SRAS}_1$ shifts rightward to $\\text{SRAS}^*$. Output rises back to $Y_p$ and the equilibrium price level <strong>falls</strong> ($P_1 \\to P^*$). Slow in practice because wages are sticky.`;
+        } else {
+          // Expansionary policy: AD shifts right to pass through LRAS & SRAS1 at x=220 => on SRAS1 (85,165)->(285,45), at x=220, y=165 - 0.6*(135) = 84
+          if (shiftedLine) { shiftedLine.setAttribute('x1', '130'); shiftedLine.setAttribute('y1', '25'); shiftedLine.setAttribute('x2', '360'); shiftedLine.setAttribute('y2', '175'); shiftedLine.setAttribute('opacity', '1'); }
+          if (shiftedLbl) { shiftedLbl.setAttribute('x', '362'); shiftedLbl.setAttribute('y', '179'); shiftedLbl.textContent = `AD₁`; shiftedLbl.setAttribute('opacity', '1'); }
+          if (targetGroup) targetGroup.setAttribute('opacity', '1');
+          if (dashP1) { dashP1.setAttribute('y1', '84'); dashP1.setAttribute('y2', '84'); }
+          if (dotTarget) { dotTarget.setAttribute('cy', '84'); }
+          if (p1Lbl) { p1Lbl.setAttribute('y', '88'); p1Lbl.textContent = `P* ↑`; }
+          if (kicker) kicker.textContent = `Expansionary Fiscal / Monetary Policy · AD Shifts Right`;
+          if (text) text.innerHTML = `Government raises $G$ or cuts $T$, or the central bank lowers interest rate $r$. $\\text{AD}_0$ shifts rightward to $\\text{AD}_1$, restoring $Y_p$ faster—but the equilibrium price level <strong>rises</strong> ($P_1 \\to P^*$).`;
+        }
+      } else {
+        // Inflationary gap: Initial eq at (265, 159) or let's make AD0=(105,55)->(335,205) and SRAS2=(165,215)->(365,95) => x=265, y=159
+        // Better: put AD0 higher so P is visually clear: AD0=(130,25)->(360,175), SRAS2=(165,215)->(365,95): at x=265, AD=25+0.652*(135)=113? Wait: let's solve 25+0.652(x-130) = 215-0.6(x-165):
+        // At x=265: AD = 25 + 88 = 113; SRAS2 = 215 - 60 = 155. Let's make SRAS2=(140,190)->(340,70): at x=265, y=190-75=115! Close! Let's use exact: SRAS2=(140,188)->(340,68) gives at x=265 y=113.
+        if (adBase) { adBase.setAttribute('x1', '130'); adBase.setAttribute('y1', '25'); adBase.setAttribute('x2', '360'); adBase.setAttribute('y2', '175'); }
+        if (adLbl) { adLbl.setAttribute('x', '362'); adLbl.setAttribute('y', '179'); adLbl.textContent = `AD₀`; }
+        if (srasBase) { srasBase.setAttribute('x1', '140'); srasBase.setAttribute('y1', '188'); srasBase.setAttribute('x2', '340'); srasBase.setAttribute('y2', '68'); }
+        if (srasLbl) { srasLbl.setAttribute('x', '342'); srasLbl.setAttribute('y', '72'); srasLbl.textContent = `SRAS₂`; }
+        if (dotInit) { dotInit.setAttribute('cx', '265'); dotInit.setAttribute('cy', '113'); }
+        if (dashP0) { dashP0.setAttribute('x2', '265'); dashP0.setAttribute('y1', '113'); dashP0.setAttribute('y2', '113'); }
+        if (p0Lbl) { p0Lbl.setAttribute('y', '117'); p0Lbl.textContent = `P₂`; }
+
+        if (path === 'initial') {
+          if (shiftedLine) shiftedLine.setAttribute('opacity', '0');
+          if (shiftedLbl) shiftedLbl.setAttribute('opacity', '0');
+          if (targetGroup) targetGroup.setAttribute('opacity', '0');
+          if (kicker) kicker.textContent = `Starting State · Inflationary Gap (Y > Yp)`;
+          if (text) text.innerHTML = `Output sits above $Y_p$ at the intersection of $\\text{AD}_0$ and $\\text{SRAS}_2$. Labor shortages and overtime create upward pressure on wages. Choose Automatic Self-Correction or Contractionary Policy.`;
+        } else if (path === 'auto') {
+          // SRAS shifts left to meet AD0 at x=220: AD0 at x=220 is 25 + 0.652*90 = 83.7 => ~84
+          if (shiftedLine) { shiftedLine.setAttribute('x1', '85'); shiftedLine.setAttribute('y1', '165'); shiftedLine.setAttribute('x2', '285'); shiftedLine.setAttribute('y2', '45'); shiftedLine.setAttribute('opacity', '1'); }
+          if (shiftedLbl) { shiftedLbl.setAttribute('x', '288'); shiftedLbl.setAttribute('y', '49'); shiftedLbl.textContent = `SRAS*`; shiftedLbl.setAttribute('opacity', '1'); }
+          if (targetGroup) targetGroup.setAttribute('opacity', '1');
+          if (dashP1) { dashP1.setAttribute('y1', '84'); dashP1.setAttribute('y2', '84'); }
+          if (dotTarget) { dotTarget.setAttribute('cy', '84'); }
+          if (p1Lbl) { p1Lbl.setAttribute('y', '88'); p1Lbl.textContent = `P* ↑`; }
+          if (kicker) kicker.textContent = `Automatic Self-Correction · SRAS Shifts Left`;
+          if (text) text.innerHTML = `Labor shortages force firms to raise wages and input prices. $\\text{SRAS}_2$ shifts leftward to $\\text{SRAS}^*$. Output falls back to $Y_p$, and the price level <strong>rises</strong> ($P_2 \\to P^*$).`;
+        } else {
+          // Contractionary policy: AD shifts left to meet SRAS2 at x=220 => SRAS2 at x=220 is 188 - 0.6*80 = 140
+          if (shiftedLine) { shiftedLine.setAttribute('x1', '105'); shiftedLine.setAttribute('y1', '65'); shiftedLine.setAttribute('x2', '335'); shiftedLine.setAttribute('y2', '215'); shiftedLine.setAttribute('opacity', '1'); }
+          if (shiftedLbl) { shiftedLbl.setAttribute('x', '338'); shiftedLbl.setAttribute('y', '219'); shiftedLbl.textContent = `AD₁`; shiftedLbl.setAttribute('opacity', '1'); }
+          if (targetGroup) targetGroup.setAttribute('opacity', '1');
+          if (dashP1) { dashP1.setAttribute('y1', '140'); dashP1.setAttribute('y2', '140'); }
+          if (dotTarget) { dotTarget.setAttribute('cy', '140'); }
+          if (p1Lbl) { p1Lbl.setAttribute('y', '144'); p1Lbl.textContent = `P* ↓`; }
+          if (kicker) kicker.textContent = `Contractionary Fiscal / Monetary Policy · AD Shifts Left`;
+          if (text) text.innerHTML = `Government cuts $G$ or raises $T$, or the central bank raises interest rate $r$. $\\text{AD}_0$ shifts leftward to $\\text{AD}_1$, cooling output back to $Y_p$ while the price level <strong>falls</strong> ($P_2 \\to P^*$).`;
+        }
+      }
+
+      const container = document.getElementById('adj-narrative');
+      if (container) renderLatexIn(container);
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 08: INFLATION DYNAMICS EXPLORER
+       ========================================================================= */
+    function setInflationMode(mode) {
+      appState.infMode = mode;
+      document.getElementById('btn-inf-dp')?.classList.toggle('active', mode === 'demand-pull');
+      document.getElementById('btn-inf-cp')?.classList.toggle('active', mode === 'cost-push');
+      document.getElementById('btn-inf-dilemma')?.classList.toggle('active', mode === 'dilemma');
+
+      const body = document.getElementById('inflation-explorer-body');
+      if (!body) return;
+
+      if (mode === 'demand-pull') {
+        body.innerHTML = `
+          <div class="split-grid">
+            <div>
+              <span class="index-num">DEMAND-PULL INFLATION</span>
+              <h3 class="card-title">Originates from Continuous AD Increases</h3>
+              <ul class="step-list" style="margin-top: var(--space-sm);">
+                <li><span class="index-num">01</span><span><strong>Initial Shock (AD →):</strong> Rapid expansion in $C, I, G,$ or $X$ shifts $\\text{AD}$ rightward. In the short run, both $P$ and $Y$ rise, creating an inflationary gap ($Y &gt; Y_p$).</span></li>
+                <li><span class="index-num">02</span><span><strong>Wage Catch-Up (SRAS ←):</strong> Because $Y &gt; Y_p$, labor shortages force wages and input prices up, shifting $\\text{SRAS}$ leftward. Output returns toward $Y_p$, while $P$ rises even further.</span></li>
+                <li><span class="index-num">03</span><span><strong>Inflation Spiral:</strong> If $\\text{AD}$ keeps increasing continuously, output repeatedly jumps above $Y_p$ and wages keep chasing prices upward—producing sustained demand-pull inflation.</span></li>
+              </ul>
+            </div>
+            <div class="svg-frame" style="min-height: 260px;">
+              <div class="kpi-label">Demand-Pull Spiral (AD → then SRAS ←)</div>
+              <svg viewBox="0 0 380 230" role="img" aria-label="Demand-pull inflation diagram">
+                <line x1="45" y1="15" x2="45" y2="200" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="45" y1="200" x2="350" y2="200" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="175" y1="20" x2="175" y2="200" stroke="var(--outline)" stroke-width="2"/>
+                <text x="160" y="15" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">LRAS</text>
+                <line x1="90" y1="75" x2="265" y2="180" stroke="var(--data-context)" stroke-width="2"/>
+                <text x="268" y="184" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">AD₀</text>
+                <line x1="120" y1="40" x2="295" y2="145" stroke="var(--data-1)" stroke-width="3"/>
+                <text x="298" y="149" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-1)">AD₁</text>
+                <line x1="95" y1="175" x2="275" y2="75" stroke="var(--data-context)" stroke-width="2"/>
+                <text x="278" y="79" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">SRAS₀</text>
+                <line x1="70" y1="140" x2="250" y2="40" stroke="var(--data-4)" stroke-width="3"/>
+                <text x="253" y="44" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-4)">SRAS₁</text>
+                <circle cx="175" cy="126" r="4" fill="var(--on-surface-variant)"/>
+                <circle cx="204" cy="91" r="4.5" fill="var(--data-2)"/>
+                <circle cx="175" cy="73" r="5" fill="var(--data-4)"/>
+                <text x="18" y="129" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">P₀</text>
+                <text x="18" y="95" font-family="Geist Mono, monospace" font-size="10" fill="var(--tertiary)">P₁</text>
+                <text x="18" y="76" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--data-4)">P₂</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      } else if (mode === 'cost-push') {
+        body.innerHTML = `
+          <div class="split-grid">
+            <div>
+              <span class="index-num">COST-PUSH INFLATION (STAGFLATION)</span>
+              <h3 class="card-title">Originates from Adverse Supply Shocks</h3>
+              <ul class="step-list" style="margin-top: var(--space-sm);">
+                <li><span class="index-num">01</span><span><strong>Cost Shock (SRAS ←):</strong> A sharp increase in energy/oil prices or nominal wages raises production costs at every price level, shifting $\\text{SRAS}$ leftward.</span></li>
+                <li><span class="index-num">02</span><span><strong>Stagflation Outcome:</strong> Real GDP <strong>falls</strong> below Potential GDP ($Y &lt; Y_p$, stagnation / recessionary gap) at the exact same time the price level <strong>rises</strong> ($P \\uparrow$, inflation).</span></li>
+              </ul>
+            </div>
+            <div class="svg-frame" style="min-height: 260px;">
+              <div class="kpi-label">Cost-Push Stagflation (SRAS ← along fixed AD)</div>
+              <svg viewBox="0 0 380 230" role="img" aria-label="Cost-push stagflation diagram">
+                <line x1="45" y1="15" x2="45" y2="200" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="45" y1="200" x2="350" y2="200" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="185" y1="20" x2="185" y2="200" stroke="var(--outline)" stroke-width="2"/>
+                <text x="170" y="15" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--on-surface)">LRAS</text>
+                <line x1="90" y1="55" x2="290" y2="175" stroke="var(--data-1)" stroke-width="3"/>
+                <text x="294" y="179" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-1)">AD₀</text>
+                <line x1="95" y1="175" x2="275" y2="65" stroke="var(--data-context)" stroke-width="2"/>
+                <text x="278" y="69" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">SRAS₀</text>
+                <line x1="65" y1="135" x2="245" y2="25" stroke="var(--data-4)" stroke-width="3"/>
+                <text x="248" y="29" font-family="Geist Mono, monospace" font-size="10" font-weight="600" fill="var(--data-4)">SRAS₁</text>
+                <circle cx="185" cy="112" r="4.5" fill="var(--on-surface-variant)"/>
+                <circle cx="151" cy="91" r="5.5" fill="var(--data-4)"/>
+                <text x="15" y="116" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">P₀</text>
+                <text x="15" y="94" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--data-4)">P₁ ↑</text>
+                <text x="135" y="216" font-family="Geist Mono, monospace" font-size="10" font-weight="700" fill="var(--data-4)">Y₁ ↓</text>
+                <text x="180" y="216" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface)">Yp</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <div class="equal-split">
+            <div class="callout-band warning">
+              <span class="index-num">OPTION A · EXPANSIONARY POLICY (AD →)</span>
+              <h4 style="margin: 0.25rem 0;">Accommodate to Restore Employment</h4>
+              <p style="font-size: 0.92rem;">Cutting interest rates ($r \\downarrow$) or raising $G$ shifts $\\text{AD}$ rightward, pulling output back up toward $Y_p$ and reducing unemployment—<strong>but it pushes the price level even higher</strong>, worsening inflation.</p>
+            </div>
+            <div class="callout-band info">
+              <span class="index-num">OPTION B · CONTRACTIONARY POLICY (AD ←)</span>
+              <h4 style="margin: 0.25rem 0;">Tighten to Control Inflation</h4>
+              <p style="font-size: 0.92rem;">Raising interest rates ($r \\uparrow$) or cutting $G$ shifts $\\text{AD}$ leftward, restraining inflation—<strong>but it pushes output $Y$ even further below $Y_p$</strong>, deepening the recession and raising unemployment.</p>
+            </div>
+          </div>
+          <p class="dossier-meta" style="margin-top: var(--space-md);">Core Takeaway: Because AD policy moves P and Y in the same direction, demand-management tools face an unavoidable trade-off during cost-push stagflation.</p>
+        `;
+      }
+      renderLatexIn(body);
+      persistState();
+    }
+
+    /* =========================================================================
+       SECTION 11: INTERACTIVE VERIFICATION CHECKS
+       ========================================================================= */
+    function renderVerificationChecks() {
+      const container = document.getElementById('checks-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      CHECK_QUESTIONS.forEach(function (q, qIdx) {
+        const chosen = appState.answers[q.id];
+        const card = document.createElement('div');
+        card.className = 'check-card';
+
+        const header = document.createElement('div');
+        header.className = 'dossier-bar-left';
+        header.style.marginBottom = 'var(--space-xs)';
+        header.innerHTML = `<span class="index-num">CHECK 0${qIdx + 1}</span><span class="slide-badge">${q.tag}</span>`;
+        card.appendChild(header);
+
+        const promptEl = document.createElement('p');
+        promptEl.style.fontWeight = '600';
+        promptEl.textContent = q.prompt;
+        card.appendChild(promptEl);
+
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'check-options';
+
+        q.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'check-opt';
+          if (chosen !== undefined) {
+            if (optIdx === q.correct) btn.classList.add('opt-correct');
+            else if (optIdx === chosen && chosen !== q.correct) btn.classList.add('opt-wrong');
+          }
+          btn.textContent = optText;
+          btn.onclick = function () { answerCheck(q.id, optIdx); };
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+
+        const fb = document.createElement('div');
+        fb.className = 'check-feedback';
+        if (chosen !== undefined) {
+          fb.classList.add('visible', chosen === q.correct ? 'fb-correct' : 'fb-wrong');
+          fb.innerHTML = `<strong>${chosen === q.correct ? 'Verified Correct:' : 'Guided Reasoning:'}</strong> ${q.reasoning}`;
+        }
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+
+      updateScoreDisplays();
+      renderLatexIn(container);
+    }
+
+    function answerCheck(qId, optIdx) {
+      appState.answers[qId] = optIdx;
+      renderVerificationChecks();
+      persistState();
+    }
+
+    function resetVerificationChecks(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to confirm reset';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Verification Checks';
+      }
+      appState.answers = {};
+      renderVerificationChecks();
+      persistState();
+    }
+
+    function updateScoreDisplays() {
+      let correctCount = 0;
+      CHECK_QUESTIONS.forEach(function (q) {
+        if (appState.answers[q.id] === q.correct) correctCount += 1;
+      });
+      const total = CHECK_QUESTIONS.length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      const banner = document.getElementById('quiz-score-banner');
+      const sbScore = document.getElementById('sidebar-score');
+      const sbFill = document.getElementById('sidebar-progress-fill');
+      if (banner) banner.textContent = `${correctCount} of ${total}`;
+      if (sbScore) sbScore.textContent = `${correctCount} / ${total}`;
+      if (sbFill) sbFill.style.width = `${pct}%`;
+    }
+
+    /* =========================================================================
+       DOWNLOAD / OFFLINE EXPORT HANDLERS
+       ========================================================================= */
+    function buildPlainTextGuide() {
+      return [
+        `AF1605 INTRODUCTION TO ECONOMICS — TOPIC 12 & TOPIC 13 STUDY GUIDE`,
+        `====================================================================`,
+        ``,
+        `TOPIC 12: AGGREGATE DEMAND & THE SPENDING CHAIN`,
+        `1. AD = C + I + G + X - M`,
+        `   - Downward slope (movements along): Wealth/purchasing power effect, Interest rate effect, Net exports effect.`,
+        `   - Shifts: Expectations about future income/profits, Fiscal (G, T) & Monetary (r) policy, Foreign exchange rates.`,
+        `   - Import nuance: Imports lower AD ONLY when spending shifts away from domestic goods.`,
+        `2. Investment (I) & NPV Rule:`,
+        `   - NPV = Sum [R_t / (1 + r)^t] - C_0; Undertake if NPV >= 0.`,
+        `   - PS8 Q3(a): C_0 = $1.95M, Y1 = $1.00M, Y2 = $1.10M. At r = 4%: PV = $1.979M, NPV = +$0.029M (Undertake). At r = 6%: PV = $1.922M, NPV = -$0.028M (Reject).`,
+        `3. Multiplier Spending Chain & Leakages:`,
+        `   - G ↑ -> AD ↑ -> Y ↑ -> Yd ↑ -> C ↑ -> AD ↑ -> Y ↑ ... (diminishes due to taxes, saving, imports).`,
+        `   - PS8 Q3(b): Income tax ↑ hits (Y -> Yd, smaller); Import share ↑ hits (C -> AD, smaller); MPC (b) ↑ hits (Yd -> C, larger).`,
+        `4. Monetary Policy Transmission (PS8 Q3c):`,
+        `   - Overnight interbank rate ↓ -> Supply of loanable funds shifts right -> real r ↓ -> Project NPVs ↑ -> I ↑ & C ↑ -> AD shifts right.`,
+        ``,
+        `TOPIC 13: AGGREGATE SUPPLY, EQUILIBRIUM & POLICY`,
+        `1. SRAS (upward-sloping due to sticky pre-negotiated wages/input contracts) vs. LRAS (vertical at Potential GDP Yp).`,
+        `2. Identifying the Nature of the Gap:`,
+        `   - Recessionary Gap (Y < Yp): Excess labor supply -> Automatic adjustment shifts SRAS right (P falls) OR Expansionary policy shifts AD right (P rises).`,
+        `   - Inflationary Gap (Y > Yp): Labor shortages -> Automatic adjustment shifts SRAS left (P rises) OR Contractionary policy shifts AD left (P falls).`,
+        `3. Inflation Dynamics:`,
+        `   - Demand-Pull: Continuous AD rightward shifts trigger wage catch-up (SRAS left) and an inflation spiral.`,
+        `   - Cost-Push (Stagflation): Adverse input shock shifts SRAS left (Y ↓ and P ↑), creating a central bank policy dilemma.`,
+        ``,
+        `EXAM AD-AS WALKTHROUGH SUMMARY`,
+        `- Country P (Yp = $400B): Short-run eq P=100, Y=$450B (Inflationary Gap). Auto adjustment -> P=102, Y=$400B. Contractionary fiscal policy -> P=98, Y=$400B.`,
+        `- Country M (Yp = $300B): Short-run eq P=100, Y=$280B (Recessionary Gap). Auto adjustment -> P=98, Y=$300B. Expansionary monetary policy -> P=104, Y=$300B.`,
+        `- Anticipated Import Tariffs (Exam 251): Imports for future use with unchanged domestic spending leave AD and Y unchanged.`
+      ].join(`\n`);
+    }
+
+    function exportOfflineGuide() {
+      const content = buildPlainTextGuide();
+      const status = document.getElementById('export-status');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'AF1605_Topic12_13_Study_Guide.txt'
+        });
+        if (status) status.textContent = `Exported AF1605_Topic12_13_Study_Guide.txt`;
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'AF1605_Topic12_13_Study_Guide.txt';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        if (status) status.textContent = `Downloaded AF1605_Topic12_13_Study_Guide.txt`;
+      }
+    }
+
+    function exportHtmlSnapshot() {
+      const status = document.getElementById('export-status');
+      try {
+        const htmlStr = `<!DOCTYPE html>\n` + document.documentElement.outerHTML;
+        const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'AF1605_Macroeconomics_Review_Guide.html';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+        if (status) status.textContent = `HTML snapshot download triggered (use Download Study Guide .txt or Print/PDF if sandbox restricts HTML downloads).`;
+      } catch (e) {
+        if (status) status.textContent = `Use "Download Study Guide (.txt)" or "Print / Save PDF" for offline saving.`;
+      }
+    }
+
+    function printStudyGuide() {
+      const status = document.getElementById('export-status');
+      if (status) status.textContent = `Opening print / Save as PDF dialog...`;
+      window.print();
+    }
+
+    /* =========================================================================
+       SCROLL-SPY FOR STICKY TOC & KATEX HELPER
+       ========================================================================= */
+    function setupScrollSpy() {
+      const sections = document.querySelectorAll('section.dossier-section');
+      const tocLinks = document.querySelectorAll('.toc-link');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach(function (lnk) {
+              lnk.classList.toggle('is-active', lnk.getAttribute('href') === `#${id}`);
+            });
+          }
+        });
+      }, { rootMargin: '-18% 0px -70% 0px', threshold: 0.01 });
+
+      sections.forEach(function (sec) { observer.observe(sec); });
+    }
+
+    function renderLatexIn(el) {
+      if (typeof window.renderMathInElement === 'function' && el) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZATION
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', async function () {
+      await loadSavedState();
+
+      // Hydrate UI from loaded state
+      selectMindmapNode(appState.selectedNode || 'ad-comp');
+      setAdMode(appState.adMode || 'slope');
+      setNpvPreset(appState.npvRate !== undefined ? appState.npvRate : 4.0);
+      setMultiplierScenario(appState.multScenario || 'base');
+      setMonetaryMode(appState.monetaryMode || 'initial');
+      setGapState(appState.gapState || 'recessionary');
+      renderAdjustment();
+      setInflationMode(appState.infMode || 'demand-pull');
+      renderVerificationChecks();
+      setupScrollSpy();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      renderLatexIn(document.body);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>

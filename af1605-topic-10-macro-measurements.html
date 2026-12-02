@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Topic 10: Basic Macroeconomic Concepts &amp; Measurements — AF1605 Review Dossier</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-soft: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #eaf1f3;
+      --tertiary: #785008;
+      --tertiary-tint: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b4a;
+      --positive-tint: #e8f3ee;
+      --warning: #8a5a00;
+      --warning-tint: #fbf2de;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.6rem);
+      --headline-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Shell Layout with Persistent Left TOC */
+    .dossier-shell {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      gap: var(--space-xl);
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      align-items: start;
+    }
+    .dossier-shell * { min-width: 0; }
+
+    /* Persistent Left TOC */
+    .toc-sidebar {
+      position: sticky;
+      top: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .toc-header {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .toc-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      display: block;
+    }
+    .toc-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface);
+    }
+    .toc-progress {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .toc-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .progress-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .toc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border-left: 2px solid transparent;
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .toc-link.active {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      font-weight: 600;
+      border-left-color: var(--secondary);
+    }
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .toc-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+    }
+
+    /* Mobile Jump Bar */
+    .mobile-toc-bar {
+      display: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .mobile-toc-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .mobile-toc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .mobile-pill {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-decoration: none;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: 0.375rem 0.625rem;
+      border-radius: var(--rounded);
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Main Column */
+    .dossier-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .slide-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: var(--tertiary-tint);
+      color: var(--tertiary);
+      padding: 0.18rem 0.5rem;
+      border-radius: var(--rounded);
+      letter-spacing: 0.03em;
+    }
+    .slide-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.14;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.05rem, 1rem + 0.35vw, 1.22rem);
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 66ch;
+      line-height: 1.45;
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Cards & Panels */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .callout-highlight {
+      background: var(--secondary-tint);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .callout-warning {
+      background: var(--warning-tint);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Index Badges */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    /* Formulas */
+    .formula-box {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+      overflow-x: auto;
+    }
+    .mono-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--rounded);
+      padding: 0.625rem 1rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--border-soft);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+    .btn-reviewed {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Mind Map */
+    .mindmap-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .mindmap-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: var(--space-md);
+    }
+    .mindmap-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .pillar-node {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .pillar-node:hover {
+      background: var(--secondary-tint);
+      transform: translateY(-2px);
+    }
+    .pillar-node-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+    .pillar-node-desc {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0;
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.92rem;
+    }
+    table.dossier-table thead th {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+    table.dossier-table thead th.num,
+    table.dossier-table tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    table.dossier-table tbody td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr.total-row td {
+      font-weight: 700;
+      border-top: var(--section-rule);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+    }
+
+    /* Interactive Tabs & Selectors */
+    .selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .year-btn {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      padding: 0.625rem 0.9rem;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .year-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .year-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .year-btn-sub {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+
+    /* Filter pills */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .filter-pill {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      min-height: 40px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-soft);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Interactive Classifier & Explorer */
+    .interactive-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-md);
+      align-items: center;
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .interactive-row:last-child { border-bottom: none; }
+    .reveal-box {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+    }
+
+    /* Q5a Walkthrough Steps */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .step-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .step-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-xs);
+    }
+    .step-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .result-badge {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Practice Check Form */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .text-input {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      padding: 0.5rem 0.65rem;
+      min-height: 44px;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      width: 100%;
+    }
+    .check-feedback {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      min-height: 1.1em;
+    }
+    .check-ok { color: var(--positive); font-weight: 600; }
+    .check-err { color: var(--error); font-weight: 600; }
+
+    /* Q5b Conceptual Cards */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .concept-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .concept-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+    }
+    .concept-answer {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Status toast inline */
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--positive);
+      margin-top: var(--space-xs);
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .dossier-shell {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+      }
+      .toc-sidebar { display: none; }
+      .mobile-toc-bar { display: block; }
+    }
+    @media (max-width: 640px) {
+      .dossier-shell {
+        padding: var(--space-md) var(--space-sm) var(--space-2xl);
+      }
+      .figure-card, .mindmap-wrap, .step-card, .concept-card {
+        padding: var(--space-md);
+      }
+      .interactive-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / Offline PDF */
+    @media print {
+      .toc-sidebar, .mobile-toc-bar, .no-print { display: none !important; }
+      .dossier-shell { display: block; max-width: 100%; padding: 0; }
+      .figure-card, .step-card, .concept-card { break-inside: avoid; }
+      body { background: var(--surface-container-low); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dossier-shell">
+    <!-- Persistent Left-Hand Table of Contents -->
+    <aside class="toc-sidebar" aria-label="Topic 10 Navigation">
+      <div class="toc-header">
+        <span class="toc-kicker">AF1605 Review Dossier</span>
+        <h2 class="toc-title">Topic 10: Macroeconomics</h2>
+      </div>
+
+      <div class="toc-progress">
+        <div class="toc-progress-row">
+          <span>Study Checkpoints</span>
+          <span id="progress-count" class="mono-num">0 / 12</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="toc-nav" id="toc-nav">
+        <a href="#mind-map" class="toc-link active" data-target="mind-map"><span class="toc-num">00</span><span>Topic 10 Mind Map</span></a>
+        <a href="#sec-gdp" class="toc-link" data-target="sec-gdp"><span class="toc-num">01</span><span>GDP &amp; Three Approaches</span></a>
+        <a href="#sec-growth" class="toc-link" data-target="sec-growth"><span class="toc-num">02</span><span>Economic Growth</span></a>
+        <a href="#sec-inflation" class="toc-link" data-target="sec-inflation"><span class="toc-num">03</span><span>Inflation: Deflator vs. CPI</span></a>
+        <a href="#sec-unemployment" class="toc-link" data-target="sec-unemployment"><span class="toc-num">04</span><span>Unemployment &amp; Labor</span></a>
+        <a href="#sec-seasonal" class="toc-link" data-target="sec-seasonal"><span class="toc-num">05</span><span>Seasonal Adjustment &amp; Periods</span></a>
+        <a href="#sec-q5a" class="toc-link" data-target="sec-q5a"><span class="toc-num">06</span><span>Q5(a) Multi-Year Exam Studio</span></a>
+        <a href="#sec-q5b" class="toc-link" data-target="sec-q5b"><span class="toc-num">07</span><span>Q5(b) Conceptual Reasoning</span></a>
+      </nav>
+
+      <div class="toc-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="exportStudyDossier()">Export Offline Study Dossier</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="printStudyGuide()">Print / Save as PDF</button>
+        <div id="export-status" class="inline-status" aria-live="polite"></div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="dossier-main">
+      <!-- Mobile Jump Navigation -->
+      <div class="mobile-toc-bar no-print">
+        <span class="mobile-toc-label">Jump to Section &amp; Offline Export</span>
+        <div class="mobile-toc-pills">
+          <a href="#mind-map" class="mobile-pill">00 Mind Map</a>
+          <a href="#sec-gdp" class="mobile-pill">01 GDP</a>
+          <a href="#sec-growth" class="mobile-pill">02 Growth</a>
+          <a href="#sec-inflation" class="mobile-pill">03 Inflation</a>
+          <a href="#sec-unemployment" class="mobile-pill">04 Labor</a>
+          <a href="#sec-seasonal" class="mobile-pill">05 Seasonal</a>
+          <a href="#sec-q5a" class="mobile-pill">06 Q5(a) Exams</a>
+          <a href="#sec-q5b" class="mobile-pill">07 Q5(b) Concepts</a>
+          <button type="button" class="btn btn-primary btn-sm" onclick="exportStudyDossier()">Export (.txt)</button>
+        </div>
+      </div>
+
+      <!-- Opening Masthead -->
+      <header>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Topic 10 Briefing</span>
+            <span class="dossier-meta">AF1605 Introduction to Economics · Interactive Review</span>
+          </div>
+          <span class="dossier-meta">7 Past Exam Papers Integrated</span>
+        </div>
+        <h1 class="title">Basic Macroeconomic Concepts and Measurements</h1>
+        <p class="standfirst">
+          Master national income accounting, real vs. nominal output, GDP deflator vs. CPI baskets, labor indicators, seasonal adjustments, and every Question 5(a) &amp; 5(b) exam mechanics across seven semesters.
+        </p>
+      </header>
+
+      <!-- Opening Visual Mind Map -->
+      <section id="mind-map" aria-labelledby="heading-mindmap">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Architecture</span>
+            <span class="dossier-meta">Topic 10 · Opening Visual Mind Map</span>
+          </div>
+          <span class="slide-badge">AF1605_Topic10_Class.pdf · Roadmap</span>
+        </div>
+        <h2 id="heading-mindmap" class="section-heading">Five Core Pillars of Topic 10</h2>
+        <p class="prose-muted">
+          Topic 10 organizes macroeconomics around how aggregate output is measured, how it grows over time, how price changes are separated from real quantities, how labor participation is tracked, and how time periods are fairly compared. Select any pillar below to jump directly to its core mechanics.
+        </p>
+
+        <div class="mindmap-wrap">
+          <svg class="mindmap-svg" viewBox="0 0 920 220" role="img" aria-label="Visual Mind Map of Topic 10 Five Core Pillars">
+            <!-- Connecting branches -->
+            <path d="M 460 58 L 460 92" stroke="var(--outline)" stroke-width="2" fill="none" />
+            <path d="M 92 92 L 828 92" stroke="var(--outline)" stroke-width="2" fill="none" />
+            <path d="M 92 92 L 92 122" stroke="var(--secondary)" stroke-width="2" fill="none" />
+            <path d="M 276 92 L 276 122" stroke="var(--secondary)" stroke-width="2" fill="none" />
+            <path d="M 460 92 L 460 122" stroke="var(--secondary)" stroke-width="2" fill="none" />
+            <path d="M 644 92 L 644 122" stroke="var(--secondary)" stroke-width="2" fill="none" />
+            <path d="M 828 92 L 828 122" stroke="var(--secondary)" stroke-width="2" fill="none" />
+
+            <!-- Root Node -->
+            <rect x="275" y="10" width="370" height="48" rx="6" fill="var(--primary)" />
+            <text x="460" y="31" text-anchor="middle" fill="var(--on-primary)" font-family="Source Serif 4, serif" font-size="16" font-weight="600">Topic 10: Macroeconomic Measurements</text>
+            <text x="460" y="48" text-anchor="middle" fill="var(--primary-container)" font-family="Geist Mono, monospace" font-size="11">HOUSEHOLDS · FIRMS · GOVERNMENT</text>
+
+            <!-- Pillar 1 -->
+            <rect x="12" y="122" width="160" height="84" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+            <rect x="12" y="122" width="160" height="22" rx="4" fill="var(--primary-container)" />
+            <text x="92" y="137" text-anchor="middle" fill="var(--on-primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">01 · GDP</text>
+            <text x="92" y="162" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Output = Exp = Inc</text>
+            <text x="92" y="180" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10.5">C + I + G + X − M</text>
+            <text x="92" y="196" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">GDP vs. GNP</text>
+
+            <!-- Pillar 2 -->
+            <rect x="196" y="122" width="160" height="84" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+            <rect x="196" y="122" width="160" height="22" rx="4" fill="var(--surface-container-high)" />
+            <text x="276" y="137" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">02 · GROWTH</text>
+            <text x="276" y="162" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Real GDP Growth</text>
+            <text x="276" y="180" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10.5">Base-Year Prices</text>
+            <text x="276" y="196" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">%Δy − %Δpop</text>
+
+            <!-- Pillar 3 -->
+            <rect x="380" y="122" width="160" height="84" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+            <rect x="380" y="122" width="160" height="22" rx="4" fill="var(--surface-container-high)" />
+            <text x="460" y="137" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">03 · INFLATION</text>
+            <text x="460" y="162" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Deflator vs. CPI</text>
+            <text x="460" y="180" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10.5">(Nom / Real) × 100</text>
+            <text x="460" y="196" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">Fixed Basket CPI</text>
+
+            <!-- Pillar 4 -->
+            <rect x="564" y="122" width="160" height="84" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+            <rect x="564" y="122" width="160" height="22" rx="4" fill="var(--surface-container-high)" />
+            <text x="644" y="137" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">04 · LABOR</text>
+            <text x="644" y="162" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">Unemployment</text>
+            <text x="644" y="180" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10.5">Structural (AI)</text>
+            <text x="644" y="196" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">Discouraged Exit</text>
+
+            <!-- Pillar 5 -->
+            <rect x="748" y="122" width="160" height="84" rx="5" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5" />
+            <rect x="748" y="122" width="160" height="22" rx="4" fill="var(--surface-container-high)" />
+            <text x="828" y="137" text-anchor="middle" fill="var(--on-surface)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">05 · TIMING</text>
+            <text x="828" y="162" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600">YoY vs. SA QoQ</text>
+            <text x="828" y="180" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Geist Mono, monospace" font-size="10.5">Seasonal Patterns</text>
+            <text x="828" y="196" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10">Coverage Window</text>
+          </svg>
+
+          <div class="mindmap-pillars">
+            <a href="#sec-gdp" class="pillar-node">
+              <span class="index-num">01</span>
+              <span class="pillar-node-title">Gross Domestic Product</span>
+              <span class="pillar-node-desc">Value-added within domestic borders; Output, Expenditure (C, I, G, X, M), and Income equivalence.</span>
+            </a>
+            <a href="#sec-growth" class="pillar-node">
+              <span class="index-num">02</span>
+              <span class="pillar-node-title">Economic Growth</span>
+              <span class="pillar-node-desc">Real GDP removes price swings; per-capita identity links output growth and population change.</span>
+            </a>
+            <a href="#sec-inflation" class="pillar-node">
+              <span class="index-num">03</span>
+              <span class="pillar-node-title">Inflation Indices</span>
+              <span class="pillar-node-desc">GDP Deflator tracks domestic output prices; CPI tracks a fixed household consumption basket.</span>
+            </a>
+            <a href="#sec-unemployment" class="pillar-node">
+              <span class="index-num">04</span>
+              <span class="pillar-node-title">Unemployment &amp; Labor</span>
+              <span class="pillar-node-desc">AI-driven structural skill mismatch and discouraged workers leaving the labor force.</span>
+            </a>
+            <a href="#sec-seasonal" class="pillar-node">
+              <span class="index-num">05</span>
+              <span class="pillar-node-title">Seasonal Adjustment</span>
+              <span class="pillar-node-desc">Fair month-on-month comparisons via SA versus annual Year-on-Year benchmarks.</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: GDP & Three Approaches -->
+      <section id="sec-gdp" aria-labelledby="heading-gdp">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 01</span>
+            <span class="dossier-meta">National Income Accounting</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-checkpoint="pillar-1" onclick="toggleCheckpoint('pillar-1', this)">Check off Pillar 01</button>
+        </div>
+
+        <div class="slide-badge-row">
+          <span class="slide-badge">Topic 10 · Circular Flow Model</span>
+          <span class="slide-badge">Topic 10 · GDP Four Criteria</span>
+          <span class="slide-badge">Topic 10 · Output, Expenditure &amp; Income</span>
+          <span class="slide-badge">Topic 10 · GDP vs. GNP</span>
+        </div>
+
+        <h2 id="heading-gdp" class="section-heading">Gross Domestic Product (GDP) &amp; the Circular Flow</h2>
+        <p class="prose">
+          Macroeconomics studies the aggregate economy driven by three agents: <strong>Households</strong> (own factors of production, receive income, consume goods and services), <strong>Firms</strong> (employ factors, produce and sell output, earn revenue and profit), and <strong>Government</strong> (collects taxes, provides public goods and services, makes transfers, and conducts macroeconomic policy).
+        </p>
+
+        <div class="two-col-grid">
+          <div class="figure-card">
+            <h3 class="subhead">Circular Flow of Real &amp; Money Streams</h3>
+            <svg viewBox="0 0 480 260" style="width: 100%; height: auto;" role="img" aria-label="Circular flow model between households and firms">
+              <!-- Outer Money Flow -->
+              <rect x="28" y="24" width="424" height="212" rx="18" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="6 4" />
+              <!-- Inner Real Flow -->
+              <rect x="66" y="58" width="348" height="144" rx="12" fill="none" stroke="var(--secondary)" stroke-width="2.5" />
+
+              <!-- Households & Firms boxes -->
+              <rect x="165" y="6" width="150" height="36" rx="4" fill="var(--primary)" />
+              <text x="240" y="29" text-anchor="middle" fill="var(--on-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">HOUSEHOLDS</text>
+
+              <rect x="165" y="218" width="150" height="36" rx="4" fill="var(--primary)" />
+              <text x="240" y="241" text-anchor="middle" fill="var(--on-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700">FIRMS</text>
+
+              <!-- Markets labels -->
+              <rect x="6" y="102" width="118" height="54" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text x="65" y="123" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600">FACTOR MARKET</text>
+              <text x="65" y="139" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Inputs vs. Income</text>
+
+              <rect x="356" y="102" width="118" height="54" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+              <text x="415" y="123" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600">GOODS MARKET</text>
+              <text x="415" y="139" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Output vs. Spending</text>
+
+              <!-- Legend pills inside -->
+              <text x="240" y="114" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">INNER RING: REAL FLOW</text>
+              <text x="240" y="130" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Factors (L, K) &amp; Final Goods/Services</text>
+              <text x="240" y="156" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">OUTER RING: MONEY FLOW</text>
+              <text x="240" y="172" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Factor Income = Firm Revenue = Expenditure</text>
+            </svg>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="subhead">Four Defining Boundaries of GDP</h3>
+            <p class="prose-muted" style="font-size: 0.92rem;">
+              <strong>GDP</strong> is the total market value of production (value-added) within an economy during a given time period:
+            </p>
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+              <div><span class="index-num">01</span> <strong>Market Transactions:</strong> Non-market activities (e.g., family housework) are excluded.</div>
+              <div><span class="index-num">02</span> <strong>Production Only:</strong> Pure financial transfers (gifts, charity, social welfare) buy no current output and are excluded.</div>
+              <div><span class="index-num">03</span> <strong>Within an Economy:</strong> Production outside geographical borders (e.g., imports, working abroad) is excluded.</div>
+              <div><span class="index-num">04</span> <strong>Given Time Period:</strong> Prior-period output (e.g., 2024 production) is excluded from 2025 GDP.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nominal vs Real + Output Approach -->
+        <div class="two-col-grid" style="margin-top: var(--space-lg);">
+          <div class="figure-card">
+            <div class="slide-badge-row"><span class="slide-badge">Topic 10 · Nominal vs. Real GDP</span></div>
+            <h3 class="subhead">Nominal vs. Real GDP</h3>
+            <p class="prose-muted" style="font-size: 0.93rem;">
+              Always sum market values (<strong>P &times; Q</strong>)—never add physical quantities of heterogeneous goods directly.
+            </p>
+            <div class="formula-box">
+              Nominal GDP<sub>t</sub> = &Sigma;<sub>i</sub> (P<sub>i,t</sub> &times; Q<sub>i,t</sub>) &nbsp;&nbsp;[current prices]<br>
+              Real GDP<sub>t</sub> = &Sigma;<sub>i</sub> (P<sub>i,base</sub> &times; Q<sub>i,t</sub>) &nbsp;&nbsp;[fixed base-year prices]
+            </div>
+            <p class="prose-muted" style="font-size: 0.88rem; margin-bottom: 0;">
+              <strong>Note on imported intermediate inputs:</strong> When computing Real GDP with imported inputs (such as imported cotton used for clothing), evaluate the imported input at its <em>base-year price</em> when subtracting from base-year output value.
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <div class="slide-badge-row"><span class="slide-badge">Topic 10 · Output / Value-Added Approach</span></div>
+            <h3 class="subhead">Output Approach: Avoiding Double Counting</h3>
+            <div class="formula-box">
+              Value Added = Value of Output &minus; Value of Intermediate Inputs
+            </div>
+            <div class="table-wrap" style="margin: var(--space-sm) 0 0;">
+              <table class="dossier-table">
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th class="num">Output</th>
+                    <th class="num">Intermediate Input</th>
+                    <th class="num">Value Added</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Wheat</td><td class="num">$80</td><td class="num">$0</td><td class="num">$80</td></tr>
+                  <tr><td>Flour</td><td class="num">$150</td><td class="num">$80</td><td class="num">$70</td></tr>
+                  <tr><td>Bread</td><td class="num">$240</td><td class="num">$150</td><td class="num">$90</td></tr>
+                  <tr class="total-row"><td>Total GDP</td><td class="num">—</td><td class="num">—</td><td class="num">$240</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strict Separation of X and M in Expenditure Approach -->
+        <div class="figure-card" style="margin-top: var(--space-lg); border-top: var(--section-rule);">
+          <div class="slide-badge-row">
+            <span class="slide-badge">Topic 10 · Expenditure Approach (C, I, G, X, M)</span>
+            <span class="slide-badge">Topic 10 · Where Produced &times; Who Buys It</span>
+          </div>
+          <h3 class="subhead">Expenditure Approach: Why X and M Are Tracked Separately</h3>
+          <div class="formula-box">
+            GDP = C + I + G + X &minus; M = (C + I + G + X) &minus; M
+          </div>
+          <div class="callout-highlight" style="margin: var(--space-md) 0;">
+            <strong>Crucial Accounting Principle:</strong> Every domestic spending bucket—<strong>Consumption (C)</strong>, <strong>Investment (I)</strong>, <strong>Government expenditure (G)</strong>, and <strong>Exports (X)</strong>—records total market expenditure <em>including both domestically produced content and imported content</em> (such as imported consumption goods or imported intermediate parts embedded in domestic machinery). Because imports enter C, I, G, or X, <strong>Imports (M)</strong> are subtracted at the end to remove all foreign value added collectively. Consequently, <strong>X and M are distinct economic streams and must be calculated and verified separately</strong> rather than collapsed prematurely.
+          </div>
+
+          <div class="card-grid" style="margin-bottom: var(--space-md);">
+            <div class="aside-box">
+              <span class="index-num">C</span> <strong>Consumption</strong>
+              <p style="font-size: 0.88rem; margin: var(--space-xs) 0 0;">Household spending on nondurables (food), durables (furniture), and services (haircuts)—includes imported consumer goods bought locally.</p>
+            </div>
+            <div class="aside-box">
+              <span class="index-num">I</span> <strong>Gross Investment</strong>
+              <p style="font-size: 0.88rem; margin: var(--space-xs) 0 0;">New capital goods (machines, tools, buildings) + inventory changes. Excludes financial asset trades (stocks/bonds).</p>
+            </div>
+            <div class="aside-box">
+              <span class="index-num">G</span> <strong>Government Purchases</strong>
+              <p style="font-size: 0.88rem; margin: var(--space-xs) 0 0;">Government spending on produced goods and services (valued at cost). Excludes pure transfer payments such as welfare.</p>
+            </div>
+            <div class="aside-box">
+              <span class="index-num">X &amp; M</span> <strong>Exports &amp; Imports</strong>
+              <p style="font-size: 0.88rem; margin: var(--space-xs) 0 0;"><strong>X</strong> counts domestic sales to foreigners (including host-country tourist spending). <strong>M</strong> subtracts all imported final &amp; intermediate items embedded in C, I, G, or X.</p>
+            </div>
+          </div>
+
+          <h4 style="font-family: var(--font-body); font-weight: 700; margin: var(--space-md) 0 var(--space-xs);">Interactive Trace: Where Produced &times; Who Buys It</h4>
+          <p class="prose-muted" style="font-size: 0.88rem;">Select a transaction scenario to inspect how C, I, G, X, and M respond and why net GDP remains exact:</p>
+          <div class="filter-row" id="exp-trace-buttons">
+            <button type="button" class="filter-pill active" onclick="showExpTrace('home-home', this)">1. Home Produced &rarr; Home Buyer</button>
+            <button type="button" class="filter-pill" onclick="showExpTrace('home-foreign', this)">2. Home Produced &rarr; Foreign Buyer</button>
+            <button type="button" class="filter-pill" onclick="showExpTrace('foreign-home', this)">3. Foreign Produced &rarr; Home C / I / G</button>
+            <button type="button" class="filter-pill" onclick="showExpTrace('foreign-reexport', this)">4. Foreign Produced &rarr; Re-exported</button>
+            <button type="button" class="filter-pill" onclick="showExpTrace('imported-input', this)">5. Imported Input &rarr; Home Machine</button>
+          </div>
+          <div id="exp-trace-output" class="aside-box"></div>
+        </div>
+
+        <!-- Income Approach, Output Gap, GDP vs GNP -->
+        <div class="two-col-grid" style="margin-top: var(--space-lg);">
+          <div class="figure-card">
+            <div class="slide-badge-row"><span class="slide-badge">Topic 10 · Income Approach &amp; Output Gap</span></div>
+            <h3 class="subhead">Income Approach &amp; Output Gap</h3>
+            <div class="formula-box">
+              GDP = Wages + Interest + Rent + Profit<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ Depreciation + Indirect Taxes &minus; Indirect Subsidies
+            </div>
+            <p class="prose-muted" style="font-size: 0.9rem;">
+              Because all sales revenue flows to factor owners or bridges factor cost to market price, <strong>Output = Expenditure = Income</strong> in theory.
+            </p>
+            <div class="formula-box">
+              Output Gap = Actual GDP &minus; Potential GDP
+            </div>
+            <p class="prose-muted" style="font-size: 0.88rem; margin-bottom: 0;">
+              <strong>Gap &lt; 0:</strong> Recessionary gap (under-used resources). &nbsp;<strong>Gap &gt; 0:</strong> Inflationary gap (unsustainable over-use of inputs, upward price pressure).
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <div class="slide-badge-row"><span class="slide-badge">Topic 10 · GDP vs. GNP</span></div>
+            <h3 class="subhead">GDP (Territory) vs. GNP (Nationality)</h3>
+            <div class="formula-box">
+              GNP = GDP + Factor Income Earned by Nationals Abroad<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&minus; Factor Income Paid to Foreigners Domestically
+            </div>
+            <div class="table-wrap" style="margin: var(--space-sm) 0 0;">
+              <table class="dossier-table">
+                <thead>
+                  <tr>
+                    <th>Location &amp; Factor Ownership</th>
+                    <th>In GDP?</th>
+                    <th>In GNP?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Produced in A, factors owned by A</td><td class="mono-num">Yes</td><td class="mono-num">Yes</td></tr>
+                  <tr><td>Produced abroad, factors owned by A</td><td class="mono-num">No</td><td class="mono-num">Yes</td></tr>
+                  <tr><td>Produced in A, factors owned by foreigners</td><td class="mono-num">Yes</td><td class="mono-num">No</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Economic Growth -->
+      <section id="sec-growth" aria-labelledby="heading-growth">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 02</span>
+            <span class="dossier-meta">Real Output &amp; Living Standards</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-checkpoint="pillar-2" onclick="toggleCheckpoint('pillar-2', this)">Check off Pillar 02</button>
+        </div>
+
+        <div class="slide-badge-row">
+          <span class="slide-badge">Topic 10 · Real GDP Growth Rate</span>
+          <span class="slide-badge">Topic 10 · GDP per Capita</span>
+        </div>
+
+        <h2 id="heading-growth" class="section-heading">Economic Growth &amp; the Per-Capita Identity</h2>
+        <div class="two-col-grid">
+          <div class="figure-card">
+            <h3 class="subhead">Why Real GDP Beats Nominal GDP</h3>
+            <div class="formula-box">
+              Real GDP Growth<sub>t</sub> = [ (&Sigma; P<sub>i,base</sub> &times; Q<sub>i,t</sub>) / (&Sigma; P<sub>i,base</sub> &times; Q<sub>i,t-1</sub>) &minus; 1 ] &times; 100%
+            </div>
+            <p class="prose-muted" style="font-size: 0.92rem; margin-bottom: 0;">
+              Society&rsquo;s material standard of living depends on the <strong>physical quantities</strong> of goods and services available to enjoy, not higher price tags. By holding prices fixed at the base year, Real GDP isolates genuine production growth from pure price inflation.
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="subhead">Real GDP per Capita &amp; Catch-Up Growth</h3>
+            <div class="formula-box">
+              GDP per capita = Real GDP / Population<br>
+              % &Delta; Real GDP per capita &approx; % &Delta; Real GDP &minus; % &Delta; Population
+            </div>
+            <p class="prose-muted" style="font-size: 0.92rem; margin-bottom: 0;">
+              Developing economies can often grow faster than mature advanced economies through (1) <strong>direct adoption of existing advanced technology</strong> (rapid productivity catch-up) and (2) <strong>greater room to expand education/human capital and physical capital</strong> per worker.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Inflation: GDP Deflator vs. CPI -->
+      <section id="sec-inflation" aria-labelledby="heading-inflation">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 03</span>
+            <span class="dossier-meta">Measuring the General Price Level</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-checkpoint="pillar-3" onclick="toggleCheckpoint('pillar-3', this)">Check off Pillar 03</button>
+        </div>
+
+        <div class="slide-badge-row">
+          <span class="slide-badge">Topic 10 · Slide 7: GDP Deflator</span>
+          <span class="slide-badge">Topic 10 · Slide 11: CPI vs. Deflator</span>
+        </div>
+
+        <h2 id="heading-inflation" class="section-heading">Inflation: GDP Deflator vs. Consumer Price Index (CPI)</h2>
+        <p class="prose">
+          <strong>Inflation</strong> is a persistent increase in the economy&rsquo;s general price level, reducing the purchasing power of money. Topic 10 contrasts two distinct price indices whose divergence frequently appears in exam questions.
+        </p>
+
+        <div class="two-col-grid">
+          <div class="figure-card">
+            <h3 class="subhead">GDP Deflator (Output Basket)</h3>
+            <div class="formula-box">
+              Deflator<sub>t</sub> = (Nominal GDP<sub>t</sub> / Real GDP<sub>t</sub>) &times; 100<br>
+              Inflation<sub>t</sub> = (Deflator<sub>t</sub> &minus; Deflator<sub>t-1</sub>) / Deflator<sub>t-1</sub> &times; 100%
+            </div>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: 1.2rem; font-size: 0.92rem; color: var(--on-surface-variant);">
+              <li>Normalized to <strong>100</strong> in the base year (not a percentage).</li>
+              <li>Uses <strong>current-year production quantities</strong> (Q<sub>t</sub>).</li>
+              <li>Includes domestically produced <strong>capital goods (I)</strong> and <strong>exports (X)</strong>.</li>
+              <li><strong>Excludes imports (M)</strong> completely.</li>
+            </ul>
+            <div class="formula-box" style="margin-top: var(--space-sm);">
+              % &Delta; Nominal GDP &approx; % &Delta; Real GDP + Inflation (GDP Deflator)
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="subhead">Consumer Price Index (Fixed Household Basket)</h3>
+            <div class="formula-box">
+              CPI<sub>t</sub> = (Cost of Base-Year Consumption Basket at P<sub>t</sub> / Cost at P<sub>base</sub>) &times; 100<br>
+              CPI Inflation<sub>t</sub> = (CPI<sub>t</sub> &minus; CPI<sub>t-1</sub>) / CPI<sub>t-1</sub> &times; 100%
+            </div>
+            <ul style="margin: var(--space-sm) 0 0; padding-left: 1.2rem; font-size: 0.92rem; color: var(--on-surface-variant);">
+              <li>Holds <strong>base-year consumption quantities</strong> fixed (Q<sub>base</sub>).</li>
+              <li>Includes <strong>imported consumer goods</strong> bought by domestic households.</li>
+              <li><strong>Excludes</strong> capital goods (machines), intermediate inputs (cotton/parts), and exported goods!</li>
+              <li>Watch exam shares: if 25% of local food is exported, only <strong>75%</strong> belongs in the domestic CPI basket!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Worked Slide 7 Example -->
+        <div class="figure-card" style="margin-top: var(--space-lg);">
+          <div class="slide-badge-row"><span class="slide-badge">Topic 10 · Slide 7 Worked Example</span></div>
+          <h3 class="subhead">Two-Product Illustration (Goods X and Y)</h3>
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Period</th>
+                  <th class="num">Price X</th>
+                  <th class="num">Qty X</th>
+                  <th class="num">Price Y</th>
+                  <th class="num">Qty Y</th>
+                  <th class="num">Nominal GDP</th>
+                  <th class="num">Real GDP (Base P)</th>
+                  <th class="num">GDP Deflator</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Base Period</strong></td>
+                  <td class="num">$5</td><td class="num">20</td>
+                  <td class="num">$8</td><td class="num">15</td>
+                  <td class="num">$220</td><td class="num">$220</td><td class="num">100.0</td>
+                </tr>
+                <tr>
+                  <td><strong>Period 1</strong></td>
+                  <td class="num">$6</td><td class="num">25</td>
+                  <td class="num">$10</td><td class="num">20</td>
+                  <td class="num">$350</td><td class="num">$285</td><td class="num">122.8</td>
+                </tr>
+                <tr>
+                  <td><strong>Period 2</strong></td>
+                  <td class="num">$7</td><td class="num">26</td>
+                  <td class="num">$11</td><td class="num">23</td>
+                  <td class="num">$435</td><td class="num">$314</td><td class="num">138.5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="prose-muted" style="font-size: 0.9rem; margin-bottom: 0;">
+            Check Period 1 Real GDP = <span class="mono-num">$5&times;25 + $8&times;20 = $285</span>; Deflator<sub>1</sub> = <span class="mono-num">(350 / 285) &times; 100 = 122.8</span>. Inflation from Period 1 to Period 2 = <span class="mono-num">(138.5 &minus; 122.8) / 122.8 &times; 100% = 12.8%</span>.
+          </p>
+        </div>
+
+        <!-- Interactive Slide 11 Self-Check Classifier -->
+        <div class="figure-card" style="margin-top: var(--space-lg);">
+          <div class="slide-badge-row"><span class="slide-badge">Topic 10 · Slide 11 Self-Check</span></div>
+          <h3 class="subhead">Interactive Classifier: In CPI, GDP Deflator, Both, or Neither?</h3>
+          <p class="prose-muted" style="font-size: 0.9rem;">Click any item below to reveal its exact inclusion status and rationale:</p>
+          <div id="classifier-list"></div>
+        </div>
+      </section>
+
+      <!-- Section 4: Unemployment & Labor -->
+      <section id="sec-unemployment" aria-labelledby="heading-unemployment">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 04</span>
+            <span class="dossier-meta">Labor Market Indicators</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-checkpoint="pillar-4" onclick="toggleCheckpoint('pillar-4', this)">Check off Pillar 04</button>
+        </div>
+
+        <div class="slide-badge-row">
+          <span class="slide-badge">Topic 10 · Unemployment &amp; Labor Force</span>
+        </div>
+
+        <h2 id="heading-unemployment" class="section-heading">Unemployment, Structural Shifts &amp; Discouraged Workers</h2>
+        <div class="two-col-grid">
+          <div class="figure-card">
+            <h3 class="subhead">Labor Force Mechanics</h3>
+            <div class="formula-box">
+              Labor Force = Employed + Unemployed (actively seeking)<br>
+              LFPR = (Labor Force / Working-Age Population) &times; 100%<br>
+              Unemployment Rate = (Unemployed / Labor Force) &times; 100%
+            </div>
+            <p class="prose-muted" style="font-size: 0.92rem; margin-bottom: 0;">
+              <strong>Discouraged Worker Effect:</strong> When long-term unemployed workers grow pessimistic and stop actively looking for work, they exit the labor force. Consequently, both the <strong>unemployed population</strong> and the <strong>labor force participation rate (LFPR)</strong> decrease.
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="subhead">AI Replacement &amp; Structural Unemployment</h3>
+            <p class="prose-muted" style="font-size: 0.92rem;">
+              When artificial intelligence tools replace routine office jobs, workers lose positions not because of temporary job-search friction or short-run cyclical recessions, but because of a lasting <strong>skill mismatch</strong> between displaced workers and evolving technological requirements.
+            </p>
+            <div class="callout-highlight" style="padding: var(--space-sm) var(--space-md); font-size: 0.9rem;">
+              <strong>Classification:</strong> <strong>Structural Unemployment</strong> — driven by technological displacement and skill mismatch.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Comparison Periods & Seasonal Adjustment -->
+      <section id="sec-seasonal" aria-labelledby="heading-seasonal">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 05</span>
+            <span class="dossier-meta">Time-Series Comparisons</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" data-checkpoint="pillar-5" onclick="toggleCheckpoint('pillar-5', this)">Check off Pillar 05</button>
+        </div>
+
+        <div class="slide-badge-row">
+          <span class="slide-badge">Topic 10 · Seasonal Pattern &amp; Adjustment</span>
+        </div>
+
+        <h2 id="heading-seasonal" class="section-heading">Comparison Periods, Seasonal Adjustment &amp; YoY vs. QoQ</h2>
+        <div class="two-col-grid">
+          <div class="figure-card">
+            <h3 class="subhead">Seasonal Adjustment (SA) vs. Year-on-Year (YoY)</h3>
+            <p class="prose-muted" style="font-size: 0.92rem;">
+              Economic activity follows predictable seasonal cycles across months and quarters (e.g., Lunar New Year retail surges in January/February followed by quieter March sales).
+            </p>
+            <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.9rem; color: var(--on-surface-variant);">
+              <li><strong>Raw MoM / QoQ traps:</strong> Comparing raw March retail sales to raw February confuses normal seasonal drops with an economic crash. <strong>Seasonal adjustment (SA)</strong> strips out recurring calendar effects for a fair sequential comparison.</li>
+              <li><strong>SA vs. YoY tradeoff:</strong> SA QoQ/MoM captures the <em>latest turning points</em> quickly, though users depend on statistical adjustment models. <strong>YoY</strong> compares the same month/quarter one year apart (same seasonal phase, no SA needed), so it is naturally larger in magnitude than single-quarter QoQ growth, yet slower to spot recent momentum shifts.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="subhead">Three Attributes of Any Headline Growth Stat</h3>
+            <p class="prose-muted" style="font-size: 0.92rem;">Exam releases frequently ask you to dissect a statistical headline into three exact parts:</p>
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm); font-size: 0.92rem;">
+              <div><span class="index-num">01</span> <strong>Data Coverage Period:</strong> Which quarter/month is being measured (e.g., 2025 Q3, or Jan 2025).</div>
+              <div><span class="index-num">02</span> <strong>Comparison Period:</strong> What baseline it is compared against (e.g., 2024 Q3, or Jan 2024).</div>
+              <div><span class="index-num">03</span> <strong>Type of Change:</strong> Real vs. nominal, and YoY vs. SA QoQ/MoM (e.g., Year-on-Year real GDP growth rate).</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Question 5(a) Multi-Year Exam Studio -->
+      <section id="sec-q5a" aria-labelledby="heading-q5a">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 06</span>
+            <span class="dossier-meta">Seven-Semester Quantitative Practice</span>
+          </div>
+          <span class="slide-badge">AF1605 Past Exam Papers · 221–252</span>
+        </div>
+
+        <h2 id="heading-q5a" class="section-heading">Question 5(a) Multi-Year Exam Studio</h2>
+        <p class="prose">
+          Select any semester below to inspect the exact problem statement, production/import schedule, interactive self-test verifier, and complete step-by-step guided solution—including Nominal &amp; Real GDP, GDP Deflator, CPI basket math, and separate verification of <strong>C, I, G, X, and M</strong>.
+        </p>
+
+        <!-- Year Selector Buttons -->
+        <div class="selector-bar" role="tablist" aria-label="Select Past Exam Semester">
+          <button type="button" class="year-btn active" data-year="252" onclick="selectExamYear('252')">
+            <span>Exam 252</span>
+            <span class="year-btn-sub">2025/26 S2 · 2×2 Matrix &amp; Parts</span>
+          </button>
+          <button type="button" class="year-btn" data-year="251" onclick="selectExamYear('251')">
+            <span>Exam 251</span>
+            <span class="year-btn-sub">2025/26 S1 · Cotton Input</span>
+          </button>
+          <button type="button" class="year-btn" data-year="242" onclick="selectExamYear('242')">
+            <span>Exam 242</span>
+            <span class="year-btn-sub">2024/25 S2 · 25% Machines X</span>
+          </button>
+          <button type="button" class="year-btn" data-year="232" onclick="selectExamYear('232')">
+            <span>Exam 232</span>
+            <span class="year-btn-sub">2023/24 S2 · 25% Food X</span>
+          </button>
+          <button type="button" class="year-btn" data-year="231" onclick="selectExamYear('231')">
+            <span>Exam 231</span>
+            <span class="year-btn-sub">2023/24 S1 · 1/3 Machines X</span>
+          </button>
+          <button type="button" class="year-btn" data-year="222" onclick="selectExamYear('222')">
+            <span>Exam 222</span>
+            <span class="year-btn-sub">2022/23 S2 · 50% Food X</span>
+          </button>
+          <button type="button" class="year-btn" data-year="221" onclick="selectExamYear('221')">
+            <span>Exam 221</span>
+            <span class="year-btn-sub">2022/23 S1 · 50% Machines X</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Exam Container -->
+        <div id="q5a-container"></div>
+      </section>
+
+      <!-- Section 7: Question 5(b) Conceptual Reasoning Lab -->
+      <section id="sec-q5b" aria-labelledby="heading-q5b">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 07</span>
+            <span class="dossier-meta">Qualitative &amp; Identity Analysis</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllQ5b()">Expand / Collapse All Reasoning</button>
+        </div>
+
+        <h2 id="heading-q5b" class="section-heading">Question 5(b) Conceptual Reasoning Lab</h2>
+        <p class="prose">
+          Question 5(b) tests economic intuition across unrelated short scenarios: territorial GDP vs. national GNP, the real per-capita growth identity, seasonal adjustment traps, AI structural unemployment, and cross-border tourism substitution. Filter by concept below.
+        </p>
+
+        <div class="filter-row" id="q5b-filters">
+          <button type="button" class="filter-pill active" onclick="filterQ5b('all', this)">All Concepts</button>
+          <button type="button" class="filter-pill" onclick="filterQ5b('gdp-gnp', this)">GDP vs. GNP</button>
+          <button type="button" class="filter-pill" onclick="filterQ5b('per-capita', this)">Per Capita Identity</button>
+          <button type="button" class="filter-pill" onclick="filterQ5b('seasonal', this)">Seasonal Adjustment &amp; Periods</button>
+          <button type="button" class="filter-pill" onclick="filterQ5b('labor', this)">AI &amp; Labor Force</button>
+          <button type="button" class="filter-pill" onclick="filterQ5b('trade-cpi', this)">Shenzhen Hotels, CPI &amp; Growth</button>
+        </div>
+
+        <div id="q5b-list" class="concept-grid"></div>
+      </section>
+
+      <footer class="dossier-footer">
+        <strong>Sources &amp; Grounding:</strong> Built strictly from AF1605 Introduction to Economics Topic 10 Lecture Slides (<em>AF1605_Topic10_Class.pdf</em>) and Past Examination Papers across Semesters 221, 222, 231, 232, 242, 251, and 252 (School of Accounting and Finance, The Hong Kong Polytechnic University). All figures, definitions, and guided walkthroughs are verified for consistent self-study.
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: Expenditure Trace Scenarios
+    // =========================================================================
+    const EXP_TRACES = {
+      'home-home': {
+        title: `1. Produced in Home Country → Bought by Home Buyer (Consumption / Capital / Government)`,
+        buckets: `Recorded in C, I, or G only. (X = 0, M = 0)`,
+        why: `No cross-border flow occurs. Domestic value added enters C, I, or G directly and contributes dollar-for-dollar to GDP.`
+      },
+      'home-foreign': {
+        title: `2. Produced in Home Country → Sold to Foreign Country`,
+        buckets: `Recorded in X only. (C, I, G, M unchanged)`,
+        why: `Foreign buyers purchase domestic output (including foreign tourists buying hotel nights or meals inside the home country). It appears only in Exports (X) and adds to GDP.`
+      },
+      'foreign-home': {
+        title: `3. Produced in Foreign Country → Bought in Home Country as C, I, or G`,
+        buckets: `Recorded in BOTH (C, I, or G) AND M.`,
+        why: `Imports are never recorded in M alone! When households buy imported food (e.g., Country K buying Country J's food), spending rises in C and is simultaneously subtracted via M. Net effect on domestic GDP = +Food − Food = 0.`
+      },
+      'foreign-reexport': {
+        title: `4. Produced in Foreign Country → Imported, then Re-exported Abroad`,
+        buckets: `Recorded in BOTH X AND M.`,
+        why: `Re-exports enter the domestic economy as M and leave as X. Subtracting M from X leaves only any domestic trade/handling margin (value added locally) in GDP.`
+      },
+      'imported-input': {
+        title: `5. Imported Intermediate Input Used to Make a Domestic Capital Good (Exam 251 & 252 Part 2)`,
+        buckets: `Full market price of the machine enters I (or X if exported); the imported input enters M.`,
+        why: `In Country T (Exam 252), $5b of imported parts are built into $25b of domestic machines. Investment I records the full $25b market value of machines, while M records the $5b of imported parts. Thus I − M = $25b − $5b = $20b domestic value added!`
+      }
+    };
+
+    // =========================================================================
+    // DATA: Slide 11 CPI vs GDP Deflator Classifier
+    // =========================================================================
+    const CLASSIFIER_ITEMS = [
+      {
+        id: `clf-apples`,
+        item: `1. Imported apples bought locally by households`,
+        cpi: `YES`,
+        deflator: `NO`,
+        reason: `Consumed by domestic households (so inside CPI), but produced abroad rather than domestically (so excluded from GDP Deflator).`
+      },
+      {
+        id: `clf-machines`,
+        item: `2. Machines produced locally and sold to domestic firms`,
+        cpi: `NO`,
+        deflator: `YES`,
+        reason: `Capital investment (I), not household consumption (excluded from CPI), while produced within the domestic economy (included in GDP Deflator).`
+      },
+      {
+        id: `clf-veg`,
+        item: `3. Local vegetables produced domestically and exported abroad`,
+        cpi: `NO`,
+        deflator: `YES`,
+        reason: `Produced domestically (included in GDP Deflator via X), but consumed by foreign households rather than local households (excluded from CPI).`
+      },
+      {
+        id: `clf-pork`,
+        item: `4. Pork produced locally and bought locally by households`,
+        cpi: `YES`,
+        deflator: `YES`,
+        reason: `Both produced inside the domestic economy (in GDP Deflator) and consumed by local households (in CPI).`
+      },
+      {
+        id: `clf-cotton`,
+        item: `5. Imported cotton used as an intermediate input for clothing (Exam 251)`,
+        cpi: `NO`,
+        deflator: `NO`,
+        reason: `Cotton is neither a final consumer good bought by households (not directly in CPI) nor domestic production (excluded from GDP Deflator; its cost is netted out of domestic clothing value added).`
+      }
+    ];
+
+    // =========================================================================
+    // DATA: Question 5(a) Multi-Year Exam Studio (All 7 Semesters)
+    // =========================================================================
+    const EXAM_DATA = {
+      '252': {
+        code: `252`,
+        label: `Exam 252 (2025/26 Semester 2)`,
+        summary: `Two distinct problem formats: (1) a 2×2 Price × Quantity Valuation Matrix for Country S, and (2) Aggregate Values with imported intermediate parts for Country T.`,
+        hasTwoParts: true,
+        part1: {
+          title: `Part 1 — Country S: 2×2 Valuation Matrix Model`,
+          prompt: `The value of output in Country S, evaluated in various combinations of prices and quantities of each commodity in different years, is given below (for example, nominal GDP in 2025 is $9,000 billion). Using 2024 as the base year, calculate the growth rate (in percentage) of nominal GDP and real GDP, and the inflation rate based on the GDP deflator for Country S. Round answers with more than 1 decimal place to 1 decimal place.`,
+          matrixHeaders: [`Price Basis`, `Quantities in 2024`, `Quantities in 2025`],
+          matrixRows: [
+            [`Prices in 2024 (Base Year)`, `$8,000 billion`, `$8,600 billion`],
+            [`Prices in 2025`, `$8,400 billion`, `$9,000 billion`]
+          ],
+          practiceChecks: [
+            { id: `p1-nom`, label: `Nominal GDP Growth (%)`, expected: 12.5, unit: `%` },
+            { id: `p1-real`, label: `Real GDP Growth (%)`, expected: 7.5, unit: `%` },
+            { id: `p1-inf`, label: `GDP Deflator Inflation (%)`, expected: 4.7, unit: `%` }
+          ],
+          steps: [
+            {
+              title: `Step 1: Nominal GDP & Growth Rate`,
+              badge: `12.5%`,
+              body: `Nominal GDP values current quantities at current prices:<br>
+              • Nominal GDP (2024) = P<sub>2024</sub> × Q<sub>2024</sub> = <span class="mono-num">$8,000b</span><br>
+              • Nominal GDP (2025) = P<sub>2025</sub> × Q<sub>2025</sub> = <span class="mono-num">$9,000b</span><br>
+              • Nominal GDP Growth Rate = <span class="mono-num">(9,000 − 8,000) / 8,000 × 100% = 1,000 / 8,000 × 100% = <strong>12.5%</strong></span>`
+            },
+            {
+              title: `Step 2: Real GDP & Growth Rate (Base Year = 2024)`,
+              badge: `7.5%`,
+              body: `Real GDP holds prices fixed at the 2024 base year:<br>
+              • Real GDP (2024) = P<sub>2024</sub> × Q<sub>2024</sub> = <span class="mono-num">$8,000b</span><br>
+              • Real GDP (2025) = P<sub>2024</sub> × Q<sub>2025</sub> = <span class="mono-num">$8,600b</span><br>
+              • Real GDP Growth Rate = <span class="mono-num">(8,600 − 8,000) / 8,000 × 100% = 600 / 8,000 × 100% = <strong>7.5%</strong></span>`
+            },
+            {
+              title: `Step 3: GDP Deflator & Inflation Rate`,
+              badge: `4.7%`,
+              body: `GDP Deflator compares current-year Nominal GDP to current-year Real GDP (using Q<sub>2025</sub>, not Q<sub>2024</sub>):<br>
+              • Deflator (2024) = <span class="mono-num">(8,000 / 8,000) × 100 = 100.0</span><br>
+              • Deflator (2025) = <span class="mono-num">(9,000 / 8,600) × 100 = 104.651… ≈ 104.7</span><br>
+              • Inflation Rate (GDP Deflator) = <span class="mono-num">(104.651… − 100) / 100 × 100% = 4.651…% ≈ <strong>4.7%</strong></span><br>
+              <em>Verification Check:</em> <span class="mono-num">%ΔNominal (12.5%) ≈ %ΔReal (7.5%) + Inflation (4.7%) = 12.2%</span>. Note why <span class="mono-num">$8,400b</span> (P<sub>2025</sub> × Q<sub>2024</sub>) is a distractor for the GDP deflator: the deflator holds quantities at current-year production (Q<sub>2025</sub>).`
+            }
+          ]
+        },
+        part2: {
+          title: `Part 2 — Country T: Aggregate Values & Imported Intermediate Parts (2025)`,
+          prompt: `Country T produces clothing and machines and imports food and parts from Country U. All imported parts are used as intermediate input to produce machines in the same year in Country T. The values of clothing and machines produced in 2025 are $80 billion and $25 billion respectively, while the values of imported food and parts are $20 billion and $5 billion respectively. In the same year, Country T exports 25% of the clothing produced to Country U. All clothing and food are for consumption, while the machines are used as capital goods. Goods not exported are purchased within Country T and there is no change in inventory. (No government expenditure is involved.)`,
+          practiceChecks: [
+            { id: `p2-gdp`, label: `Nominal GDP ($b)`, expected: 100, unit: `b` },
+            { id: `p2-c`, label: `C ($b)`, expected: 80, unit: `b` },
+            { id: `p2-i`, label: `I ($b)`, expected: 25, unit: `b` },
+            { id: `p2-g`, label: `G ($b)`, expected: 0, unit: `b` },
+            { id: `p2-x`, label: `X ($b)`, expected: 20, unit: `b` },
+            { id: `p2-m`, label: `M ($b)`, expected: 25, unit: `b` }
+          ],
+          steps: [
+            {
+              title: `Step 1: Nominal GDP of Country T (Output / Value-Added Approach)`,
+              badge: `$100 billion`,
+              body: `Subtract imported intermediate inputs (parts) used inside domestic machine production:<br>
+              • Value added in Clothing = <span class="mono-num">$80b</span><br>
+              • Value added in Machines = <span class="mono-num">$25b (machine output) − $5b (imported parts) = $20b</span><br>
+              • Total Nominal GDP (2025) = <span class="mono-num">$80b + $20b = <strong>$100 billion</strong></span>`
+            },
+            {
+              title: `Step 2: Expenditure Approach Breakdown & Verification Check`,
+              badge: `C + I + G + X − M = $100b`,
+              body: `Each domestic expenditure item includes imported content, which is removed collectively by subtracting M:`,
+              expTable: [
+                { comp: `C (Consumption)`, calc: `Domestic clothing bought locally (75% × $80b = $60b) + Imported food ($20b)`, val: `$80b` },
+                { comp: `I (Investment)`, calc: `All machines produced ($25b capital goods; contains $5b imported parts)`, val: `$25b` },
+                { comp: `G (Government)`, calc: `No government expenditure involved`, val: `$0b` },
+                { comp: `X (Exports)`, calc: `25% of clothing produced exported to Country U (0.25 × $80b)`, val: `$20b` },
+                { comp: `M (Imports)`, calc: `Imported food ($20b) + Imported parts ($5b)`, val: `$25b` },
+                { comp: `GDP Verification`, calc: `C ($80b) + I ($25b) + G ($0b) + X ($20b) − M ($25b)`, val: `$100b`, isTotal: true }
+              ]
+            }
+          ]
+        }
+      },
+
+      '251': {
+        code: `251`,
+        label: `Exam 251 (2025/26 Semester 1)`,
+        summary: `Country K produces clothing and machines, imports food and cotton (imported cotton is an intermediate input for clothing), and exports 25% of machines.`,
+        prompt: `Country K produces clothing and machines and imports food and cotton from Country J. In both years, Country K exports one quarter (25%) of the machines produced to Country J. All imported cotton is used as intermediate input to produce clothing in Country K. All clothing and food are sold for consumption, while the machines are used as capital goods. Goods not exported are purchased within Country K and there are no inventory changes. (No government expenditure is involved.) Use 2023 as the base year. Round final answers to 1 decimal place.`,
+        tableRows: [
+          { cat: `Produced`, item: `Clothing`, p1: `10`, q1: `100`, p2: `10.8`, q2: `106` },
+          { cat: `Produced`, item: `Machines`, p1: `100`, q1: `60`, p2: `104`, q2: `68` },
+          { cat: `Imported`, item: `Food (Consumption)`, p1: `5`, q1: `260`, p2: `5.6`, q2: `280` },
+          { cat: `Imported`, item: `Cotton (Input for Clothing)`, p1: `2`, q1: `100`, p2: `2.1`, q2: `106` }
+        ],
+        years: [`2023`, `2024`],
+        practiceChecks: [
+          { id: `ngdp-g`, label: `Nominal GDP Growth (%)`, expected: 17.6, unit: `%` },
+          { id: `rgdp-g`, label: `Real GDP Growth (%)`, expected: 12.5, unit: `%` },
+          { id: `def-inf`, label: `Deflator Inflation (%)`, expected: 4.5, unit: `%` },
+          { id: `cpi-inf`, label: `CPI Inflation (%)`, expected: 10.3, unit: `%` },
+          { id: `exp-c`, label: `C 2024 ($b)`, expected: 2712.8, unit: `b` },
+          { id: `exp-m`, label: `M 2024 ($b)`, expected: 1790.6, unit: `b` }
+        ],
+        steps: [
+          {
+            title: `(i) Nominal GDP & Real GDP (Base Year = 2023)`,
+            badge: `Nom +17.6% · Real +12.5%`,
+            body: `Because all imported cotton is an intermediate input used to produce clothing, subtract the value of imported cotton from gross domestic output:<br>
+            • <strong>Nominal GDP (2023):</strong> <span class="mono-num">(10 × 100) + (100 × 60) − (2 × 100) = 1,000 + 6,000 − 200 = <strong>$6,800.0b</strong></span><br>
+            • <strong>Nominal GDP (2024):</strong> <span class="mono-num">(10.8 × 106) + (104 × 68) − (2.1 × 106) = 1,144.8 + 7,072 − 222.6 = <strong>$7,994.2b</strong></span><br>
+            • <strong>Nominal GDP Growth (2024):</strong> <span class="mono-num">(7,994.2 − 6,800) / 6,800 × 100% = 17.561…% ≈ <strong>17.6%</strong></span><br><br>
+            • <strong>Real GDP (2023):</strong> Equals Nominal GDP in the base year = <span class="mono-num"><strong>$6,800.0b</strong></span><br>
+            • <strong>Real GDP (2024):</strong> Evaluate both domestic output and the subtracted imported input at 2023 base prices:<br>
+            &nbsp;&nbsp;<span class="mono-num">(10 × 106) + (100 × 68) − (2 × 106) = 1,060 + 6,800 − 212 = <strong>$7,648.0b</strong></span><br>
+            • <strong>Real GDP Growth (2024):</strong> <span class="mono-num">(7,648 − 6,800) / 6,800 × 100% = 12.470…% ≈ <strong>12.5%</strong></span>`
+          },
+          {
+            title: `(ii) Inflation Rate via GDP Deflator (2024 over 2023)`,
+            badge: `4.5%`,
+            body: `• Deflator (2023) = <span class="mono-num">100.0</span><br>
+            • Deflator (2024) = <span class="mono-num">(7,994.2 / 7,648) × 100 = 104.526… ≈ 104.5</span><br>
+            • Inflation Rate (GDP Deflator) = <span class="mono-num">(104.526… − 100) / 100 × 100% ≈ <strong>4.5%</strong></span>`
+          },
+          {
+            title: `(iii) Consumer Price Index (CPI) & CPI Inflation (2024)`,
+            badge: `CPI 110.3 · Infl. 10.3%`,
+            body: `The household consumption basket uses 2023 quantities of consumption goods only (Clothing Q<sub>2023</sub> = 100; Imported Food Q<sub>2023</sub> = 260). Cotton (intermediate input) and machines (capital goods) are excluded:<br>
+            • Basket Cost at 2023 prices = <span class="mono-num">(10 × 100) + (5 × 260) = 1,000 + 1,300 = $2,300b</span><br>
+            • Basket Cost at 2024 prices = <span class="mono-num">(10.8 × 100) + (5.6 × 260) = 1,080 + 1,456 = $2,536b</span><br>
+            • <strong>CPI (2023)</strong> = <span class="mono-num"><strong>100.0</strong></span><br>
+            • <strong>CPI (2024)</strong> = <span class="mono-num">(2,536 / 2,300) × 100 = 110.260… ≈ <strong>110.3</strong></span><br>
+            • <strong>CPI Inflation Rate (2024)</strong> = <span class="mono-num">(110.260… − 100) / 100 × 100% ≈ <strong>10.3%</strong></span>`
+          },
+          {
+            title: `(iv) Expenditure Approach Components in 2024 & Verification Check`,
+            badge: `C + I + G + X − M = $7,994.2b`,
+            body: `C includes imported food and clothing (which embodies imported cotton), while M removes both imported food and imported cotton collectively:`,
+            expTable: [
+              { comp: `C (Consumption)`, calc: `Clothing ($10.8 × 106 = $1,144.8b) + Imported Food ($5.6 × 280 = $1,568.0b)`, val: `$2,712.8b` },
+              { comp: `I (Investment)`, calc: `Domestic Machines (75% × $104 × 68 = 0.75 × $7,072b)`, val: `$5,304.0b` },
+              { comp: `G (Government)`, calc: `No government expenditure involved`, val: `$0.0b` },
+              { comp: `X (Exports)`, calc: `Exported Machines (25% × $104 × 68 = 0.25 × $7,072b)`, val: `$1,768.0b` },
+              { comp: `M (Imports)`, calc: `Imported Food ($5.6 × 280 = $1,568.0b) + Imported Cotton ($2.1 × 106 = $222.6b)`, val: `$1,790.6b` },
+              { comp: `GDP Verification`, calc: `C ($2,712.8b) + I ($5,304.0b) + G ($0b) + X ($1,768.0b) − M ($1,790.6b)`, val: `$7,994.2b`, isTotal: true }
+            ]
+          }
+        ]
+      },
+
+      '242': {
+        code: `242`,
+        label: `Exam 242 (2024/25 Semester 2)`,
+        summary: `Country K produces food and machines, imports clothing (no imported intermediate inputs), and exports 25% of machines.`,
+        prompt: `Country K produces food and machines and imports clothing from Country J. In both years, Country K exports one quarter (25%) of the machines produced to Country J. All clothing and food are sold for consumption, while the machines are used as capital goods. (No government expenditure is involved.) Use 2023 as the base year. Round answers with more than 1 decimal place to 1 decimal place.`,
+        tableRows: [
+          { cat: `Produced`, item: `Food`, p1: `10`, q1: `100`, p2: `11`, q2: `105` },
+          { cat: `Produced`, item: `Machines`, p1: `100`, q1: `40`, p2: `105`, q2: `44` },
+          { cat: `Imported`, item: `Clothing`, p1: `5`, q1: `200`, p2: `5.4`, q2: `215` }
+        ],
+        years: [`2023`, `2024`],
+        practiceChecks: [
+          { id: `ngdp-g`, label: `Nominal GDP Growth (%)`, expected: 15.5, unit: `%` },
+          { id: `rgdp-g`, label: `Real GDP Growth (%)`, expected: 9.0, unit: `%` },
+          { id: `def-inf`, label: `Deflator Inflation (%)`, expected: 6.0, unit: `%` },
+          { id: `cpi-inf`, label: `CPI Inflation (%)`, expected: 9.0, unit: `%` },
+          { id: `exp-c`, label: `C 2024 ($b)`, expected: 2316, unit: `b` },
+          { id: `exp-i`, label: `I 2024 ($b)`, expected: 3465, unit: `b` }
+        ],
+        steps: [
+          {
+            title: `(i) Production Approach Treatment of Imported Clothing`,
+            badge: `Ignored`,
+            body: `Under the production (output) approach, imported clothing should be <strong>ignored</strong>—it was neither produced within Country K nor used as an intermediate input in domestic production.`
+          },
+          {
+            title: `(ii) Nominal GDP & Real GDP (Base Year = 2023)`,
+            badge: `Nom +15.5% · Real +9.0%`,
+            body: `• <strong>Nominal GDP (2023):</strong> <span class="mono-num">(10 × 100) + (100 × 40) = 1,000 + 4,000 = <strong>$5,000b</strong></span><br>
+            • <strong>Nominal GDP (2024):</strong> <span class="mono-num">(11 × 105) + (105 × 44) = 1,155 + 4,620 = <strong>$5,775b</strong></span><br>
+            • <strong>Nominal GDP Growth (2024):</strong> <span class="mono-num">(5,775 − 5,000) / 5,000 × 100% = <strong>15.5%</strong></span><br><br>
+            • <strong>Real GDP (2023):</strong> <span class="mono-num"><strong>$5,000b</strong></span><br>
+            • <strong>Real GDP (2024):</strong> <span class="mono-num">(10 × 105) + (100 × 44) = 1,050 + 4,400 = <strong>$5,450b</strong></span><br>
+            • <strong>Real GDP Growth (2024):</strong> <span class="mono-num">(5,450 − 5,000) / 5,000 × 100% = <strong>9.0%</strong></span>`
+          },
+          {
+            title: `(iii) Inflation Rate via GDP Deflator (2024)`,
+            badge: `6.0%`,
+            body: `• Deflator (2024) = <span class="mono-num">(5,775 / 5,450) × 100 = 105.963… ≈ 106.0</span><br>
+            • Inflation Rate (GDP Deflator) = <span class="mono-num">(105.963… − 100) / 100 × 100% ≈ <strong>6.0%</strong></span>`
+          },
+          {
+            title: `(iv) & (v) CPI Basket Rule, Index & CPI Inflation`,
+            badge: `CPI 109.0 · Infl. 9.0%`,
+            body: `<strong>Basket Rule:</strong> Include <strong>100% of Food</strong> (all sold for domestic consumption) and <strong>100% of Imported Clothing</strong> (all sold for domestic consumption), weighted at 2023 quantities. Machines are capital goods and are excluded.<br>
+            • Basket Cost (2023) = <span class="mono-num">(10 × 100) + (5 × 200) = 1,000 + 1,000 = $2,000b</span><br>
+            • Basket Cost (2024) = <span class="mono-num">(11 × 100) + (5.4 × 200) = 1,100 + 1,080 = $2,180b</span><br>
+            • <strong>CPI (2023)</strong> = <span class="mono-num"><strong>100.0</strong></span>; &nbsp;<strong>CPI (2024)</strong> = <span class="mono-num">(2,180 / 2,000) × 100 = <strong>109.0</strong></span><br>
+            • <strong>CPI Inflation Rate (2024)</strong> = <span class="mono-num">(109.0 − 100) / 100 × 100% = <strong>9.0%</strong></span>`
+          },
+          {
+            title: `(vi) Expenditure Approach Components in 2024 & Verification Check`,
+            badge: `C + I + G + X − M = $5,775b`,
+            body: `Notice how imported clothing enters C and is removed by subtracting M:`,
+            expTable: [
+              { comp: `C (Consumption)`, calc: `Food ($11 × 105 = $1,155b) + Imported Clothing ($5.4 × 215 = $1,161b)`, val: `$2,316b` },
+              { comp: `I (Investment)`, calc: `Domestic Machines (75% × $105 × 44 = 0.75 × $4,620b)`, val: `$3,465b` },
+              { comp: `G (Government)`, calc: `No government expenditure involved`, val: `$0b` },
+              { comp: `X (Exports)`, calc: `Exported Machines (25% × $105 × 44 = 0.25 × $4,620b)`, val: `$1,155b` },
+              { comp: `M (Imports)`, calc: `Imported Clothing ($5.4 × 215)`, val: `$1,161b` },
+              { comp: `GDP Verification`, calc: `C ($2,316b) + I ($3,465b) + G ($0b) + X ($1,155b) − M ($1,161b)`, val: `$5,775b`, isTotal: true }
+            ]
+          }
+        ]
+      },
+
+      '232': {
+        code: `232`,
+        label: `Exam 232 (2023/24 Semester 2)`,
+        summary: `Country K produces food and machines, imports clothing, and exports 25% of food (watch the CPI consumption weight!).`,
+        prompt: `Country K produces food and machines and imports clothing. In both years, Country K exports 25% of the food produced to Country J and imports clothing from Country J. All clothing and food are sold for consumption, while the machines are used as capital goods. (No government expenditure is involved.) All inputs for food and machines are from Country K. Use 2022 as the base year. Round answers with more than 1 decimal place to 1 decimal place.`,
+        tableRows: [
+          { cat: `Produced`, item: `Food (25% Exported)`, p1: `10`, q1: `100`, p2: `10.6`, q2: `104` },
+          { cat: `Produced`, item: `Machines`, p1: `100`, q1: `20`, p2: `102`, q2: `21` },
+          { cat: `Imported`, item: `Clothing`, p1: `5`, q1: `50`, p2: `5.6`, q2: `51` }
+        ],
+        years: [`2022`, `2023`],
+        practiceChecks: [
+          { id: `ngdp-g`, label: `Nominal GDP Growth (%)`, expected: 8.1, unit: `%` },
+          { id: `rgdp-g`, label: `Real GDP Growth (%)`, expected: 4.7, unit: `%` },
+          { id: `def-inf`, label: `Deflator Inflation (%)`, expected: 3.3, unit: `%` },
+          { id: `cpi-inf`, label: `CPI Inflation (%)`, expected: 7.5, unit: `%` },
+          { id: `exp-c`, label: `C 2023 ($b)`, expected: 1112.4, unit: `b` },
+          { id: `exp-x`, label: `X 2023 ($b)`, expected: 275.6, unit: `b` }
+        ],
+        steps: [
+          {
+            title: `(i) Nominal GDP & Real GDP Growth Rates (2023 over 2022)`,
+            badge: `Nom +8.1% · Real +4.7%`,
+            body: `• <strong>Nominal GDP (2022):</strong> <span class="mono-num">(10 × 100) + (100 × 20) = 1,000 + 2,000 = <strong>$3,000.0b</strong></span><br>
+            • <strong>Nominal GDP (2023):</strong> <span class="mono-num">(10.6 × 104) + (102 × 21) = 1,102.4 + 2,142 = <strong>$3,244.4b</strong></span><br>
+            • <strong>Nominal GDP Growth:</strong> <span class="mono-num">(3,244.4 − 3,000) / 3,000 × 100% = 8.146…% ≈ <strong>8.1%</strong></span><br><br>
+            • <strong>Real GDP (2022):</strong> <span class="mono-num"><strong>$3,000.0b</strong></span><br>
+            • <strong>Real GDP (2023):</strong> <span class="mono-num">(10 × 104) + (100 × 21) = 1,040 + 2,100 = <strong>$3,140.0b</strong></span><br>
+            • <strong>Real GDP Growth:</strong> <span class="mono-num">(3,140 − 3,000) / 3,000 × 100% = 4.666…% ≈ <strong>4.7%</strong></span>`
+          },
+          {
+            title: `(ii) Why Real GDP Growth Outperforms Nominal GDP Growth`,
+            badge: `Constant Base Prices`,
+            body: `Material well-being depends on the actual quantities of goods and services available for use, not price changes. Real GDP removes inflation effects by holding prices constant at the base year.`
+          },
+          {
+            title: `(iii) Inflation Rate by GDP Deflator (2023)`,
+            badge: `3.3%`,
+            body: `• Deflator (2023) = <span class="mono-num">(3,244.4 / 3,140) × 100 = 103.324… ≈ 103.3</span><br>
+            • Inflation Rate (GDP Deflator) = <span class="mono-num">(103.324… − 100) / 100 × 100% ≈ <strong>3.3%</strong></span>`
+          },
+          {
+            title: `(iv) CPI Inflation Rate (2023) — Watch Exported Food!`,
+            badge: `CPI 107.5 · Infl. 7.5%`,
+            body: `Because 25% of food is exported, domestic households consume only <strong>75% of food</strong> (<span class="mono-num">0.75 × 100 = 75</span> units in 2022) plus <strong>100% of imported clothing</strong> (<span class="mono-num">50</span> units in 2022):<br>
+            • Basket Cost (2022) = <span class="mono-num">(10 × 75) + (5 × 50) = 750 + 250 = $1,000b</span><br>
+            • Basket Cost (2023) = <span class="mono-num">(10.6 × 75) + (5.6 × 50) = 795 + 280 = $1,075b</span><br>
+            • <strong>CPI (2023)</strong> = <span class="mono-num">(1,075 / 1,000) × 100 = <strong>107.5</strong></span><br>
+            • <strong>CPI Inflation Rate</strong> = <span class="mono-num"><strong>7.5%</strong></span>`
+          },
+          {
+            title: `(v) Expenditure Approach Components in 2023 & Verification Check`,
+            badge: `C + I + G + X − M = $3,244.4b`,
+            body: `All machines remain domestic (I), 25% of food enters X, 75% of food plus imported clothing enters C, and imported clothing is removed via M:`,
+            expTable: [
+              { comp: `C (Consumption)`, calc: `Domestic Food (75% × $10.6 × 104 = $826.8b) + Imported Clothing ($5.6 × 51 = $285.6b)`, val: `$1,112.4b` },
+              { comp: `I (Investment)`, calc: `All Machines ($102 × 21)`, val: `$2,142.0b` },
+              { comp: `G (Government)`, calc: `No government expenditure involved`, val: `$0.0b` },
+              { comp: `X (Exports)`, calc: `Exported Food (25% × $10.6 × 104)`, val: `$275.6b` },
+              { comp: `M (Imports)`, calc: `Imported Clothing ($5.6 × 51)`, val: `$285.6b` },
+              { comp: `GDP Verification`, calc: `C ($1,112.4b) + I ($2,142.0b) + G ($0b) + X ($275.6b) − M ($285.6b)`, val: `$3,244.4b`, isTotal: true }
+            ]
+          }
+        ]
+      },
+
+      '231': {
+        code: `231`,
+        label: `Exam 231 (2023/24 Semester 1)`,
+        summary: `Country K produces food and machines, imports clothing, exports 1/3 of machines, and asks for 2021 expenditure verification!`,
+        prompt: `Country K produces food and machines and imports clothing. In both years, Country K exports one third (1/3) of the machines produced to Country J. All clothing and food are sold for consumption, while the machines are used as capital goods. (No government expenditure is involved.) Use 2021 as the base year. Note: Part (v) asks for the expenditure approach in 2021.`,
+        tableRows: [
+          { cat: `Produced`, item: `Food`, p1: `10`, q1: `200`, p2: `11`, q2: `208` },
+          { cat: `Produced`, item: `Machines (1/3 Exported)`, p1: `100`, q1: `30`, p2: `104`, q2: `33` },
+          { cat: `Imported`, item: `Clothing`, p1: `4`, q1: `250`, p2: `5`, q2: `255` }
+        ],
+        years: [`2021`, `2022`],
+        practiceChecks: [
+          { id: `ngdp-g`, label: `Nominal GDP Growth (%)`, expected: 14.4, unit: `%` },
+          { id: `rgdp-g`, label: `Real GDP Growth (%)`, expected: 7.6, unit: `%` },
+          { id: `def-inf`, label: `Deflator Inflation (%)`, expected: 6.3, unit: `%` },
+          { id: `cpi-inf`, label: `CPI Inflation (%)`, expected: 15.0, unit: `%` },
+          { id: `exp-c`, label: `C 2021 ($b)`, expected: 3000, unit: `b` },
+          { id: `exp-i`, label: `I 2021 ($b)`, expected: 2000, unit: `b` }
+        ],
+        steps: [
+          {
+            title: `(i) Nominal GDP & Real GDP Growth Rates (2022 over 2021)`,
+            badge: `Nom +14.4% · Real +7.6%`,
+            body: `• <strong>Nominal GDP (2021):</strong> <span class="mono-num">(10 × 200) + (100 × 30) = 2,000 + 3,000 = <strong>$5,000b</strong></span><br>
+            • <strong>Nominal GDP (2022):</strong> <span class="mono-num">(11 × 208) + (104 × 33) = 2,288 + 3,432 = <strong>$5,720b</strong></span><br>
+            • <strong>Nominal GDP Growth:</strong> <span class="mono-num">(5,720 − 5,000) / 5,000 × 100% = <strong>14.4%</strong></span><br><br>
+            • <strong>Real GDP (2021):</strong> <span class="mono-num"><strong>$5,000b</strong></span><br>
+            • <strong>Real GDP (2022):</strong> <span class="mono-num">(10 × 208) + (100 × 33) = 2,080 + 3,300 = <strong>$5,380b</strong></span><br>
+            • <strong>Real GDP Growth:</strong> <span class="mono-num">(5,380 − 5,000) / 5,000 × 100% = <strong>7.6%</strong></span>`
+          },
+          {
+            title: `(ii) Inflation Rate via GDP Deflator (2022)`,
+            badge: `6.3%`,
+            body: `• Deflator (2022) = <span class="mono-num">(5,720 / 5,380) × 100 = 106.319… ≈ 106.3</span><br>
+            • Inflation Rate (GDP Deflator) = <span class="mono-num"><strong>6.3%</strong></span>`
+          },
+          {
+            title: `(iii) CPI Index & CPI Inflation (2022 over 2021)`,
+            badge: `CPI 115.0 · Infl. 15.0%`,
+            body: `Basket uses 2021 quantities of Food (200) and Imported Clothing (250):<br>
+            • Basket Cost (2021) = <span class="mono-num">(10 × 200) + (4 × 250) = 2,000 + 1,000 = $3,000b</span><br>
+            • Basket Cost (2022) = <span class="mono-num">(11 × 200) + (5 × 250) = 2,200 + 1,250 = $3,450b</span><br>
+            • <strong>CPI (2021)</strong> = <span class="mono-num"><strong>100.0</strong></span>; &nbsp;<strong>CPI (2022)</strong> = <span class="mono-num">(3,450 / 3,000) × 100 = <strong>115.0</strong></span><br>
+            • <strong>CPI Inflation Rate</strong> = <span class="mono-num"><strong>15.0%</strong></span>`
+          },
+          {
+            title: `(iv) Explaining Why CPI Inflation (15.0%) > Deflator Inflation (6.3%)`,
+            badge: `25% vs. 4% Price Jump`,
+            body: `Imported clothing experienced a <strong>25%</strong> price rise (<span class="mono-num">$4 → $5</span>), far higher than the <strong>4%</strong> price rise in machines (<span class="mono-num">$100 → $104</span>, including exported machines) and 10% for food. Since imported clothing is included in the CPI (and excluded from the GDP deflator) while machines are in the GDP deflator (and excluded from the CPI), CPI inflation is substantially higher.`
+          },
+          {
+            title: `(v) Expenditure Approach Components in 2021 & Verification Check`,
+            badge: `C + I + G + X − M = $5,000b`,
+            body: `Note carefully: this question specifies <strong>2021</strong> at current market prices:`,
+            expTable: [
+              { comp: `C (Consumption)`, calc: `Food ($10 × 200 = $2,000b) + Imported Clothing ($4 × 250 = $1,000b)`, val: `$3,000b` },
+              { comp: `I (Investment)`, calc: `Domestic Machines (2/3 × $100 × 30)`, val: `$2,000b` },
+              { comp: `G (Government)`, calc: `No government expenditure involved`, val: `$0b` },
+              { comp: `X (Exports)`, calc: `Exported Machines (1/3 × $100 × 30)`, val: `$1,000b` },
+              { comp: `M (Imports)`, calc: `Imported Clothing ($4 × 250)`, val: `$1,000b` },
+              { comp: `GDP Verification`, calc: `C ($3,000b) + I ($2,000b) + G ($0b) + X ($1,000b) − M ($1,000b)`, val: `$5,000b`, isTotal: true }
+            ]
+          }
+        ]
+      },
+
+      '222': {
+        code: `222`,
+        label: `Exam 222 (2022/23 Semester 2)`,
+        summary: `Country K produces food and machines, imports clothing, and exports 50% of food (half of food goes to CPI, half to X!).`,
+        prompt: `Country K produces food and machines and imports clothing. In both years, Country K exports half (50%) of the food produced to Country J. All clothing and food are sold for consumption, while the machines are used as capital goods. (No government expenditure is involved.) Use 2021 as the base year. Round final answers to 1 decimal place.`,
+        tableRows: [
+          { cat: `Produced`, item: `Food (50% Exported)`, p1: `5`, q1: `200`, p2: `6`, q2: `205` },
+          { cat: `Produced`, item: `Machines`, p1: `100`, q1: `10`, p2: `105`, q2: `11` },
+          { cat: `Imported`, item: `Clothing`, p1: `10`, q1: `50`, p2: `11`, q2: `53` }
+        ],
+        years: [`2021`, `2022`],
+        practiceChecks: [
+          { id: `ngdp-g`, label: `Nominal GDP Growth (%)`, expected: 19.3, unit: `%` },
+          { id: `rgdp-g`, label: `Real GDP Growth (%)`, expected: 6.3, unit: `%` },
+          { id: `def-inf`, label: `Deflator Inflation (%)`, expected: 12.2, unit: `%` },
+          { id: `cpi-inf`, label: `CPI Inflation (%)`, expected: 15.0, unit: `%` },
+          { id: `exp-c`, label: `C 2022 ($b)`, expected: 1198, unit: `b` },
+          { id: `exp-x`, label: `X 2022 ($b)`, expected: 615, unit: `b` }
+        ],
+        steps: [
+          {
+            title: `(i) Nominal GDP & Real GDP Growth Rates (2022 over 2021)`,
+            badge: `Nom +19.3% · Real +6.3%`,
+            body: `• <strong>Nominal GDP (2021):</strong> <span class="mono-num">(5 × 200) + (100 × 10) = 1,000 + 1,000 = <strong>$2,000b</strong></span><br>
+            • <strong>Nominal GDP (2022):</strong> <span class="mono-num">(6 × 205) + (105 × 11) = 1,230 + 1,155 = <strong>$2,385b</strong></span><br>
+            • <strong>Nominal GDP Growth:</strong> <span class="mono-num">(2,385 − 2,000) / 2,000 × 100% = 19.25% ≈ <strong>19.3%</strong></span><br><br>
+            • <strong>Real GDP (2021):</strong> <span class="mono-num"><strong>$2,000b</strong></span><br>
+            • <strong>Real GDP (2022):</strong> <span class="mono-num">(5 × 205) + (100 × 11) = 1,025 + 1,100 = <strong>$2,125b</strong></span><br>
+            • <strong>Real GDP Growth:</strong> <span class="mono-num">(2,125 − 2,000) / 2,000 × 100% = 6.25% ≈ <strong>6.3%</strong></span>`
+          },
+          {
+            title: `(ii) Better Measure of Economic Performance`,
+            badge: `Real GDP`,
+            body: `Real GDP growth is better because the goods and services people use depend on physical quantities rather than prices, and Real GDP strips out price changes.`
+          },
+          {
+            title: `(iii) Inflation Rate via GDP Deflator (2022)`,
+            badge: `12.2%`,
+            body: `• Deflator (2022) = <span class="mono-num">(2,385 / 2,125) × 100 = 112.235… ≈ 112.2</span><br>
+            • Inflation Rate (GDP Deflator) = <span class="mono-num"><strong>12.2%</strong></span>`
+          },
+          {
+            title: `(iv) CPI Index & CPI Inflation (2022 over 2021)`,
+            badge: `CPI 115.0 · Infl. 15.0%`,
+            body: `Half of food is exported, so the domestic CPI basket contains only <strong>50% of Food</strong> (<span class="mono-num">100</span> units in 2021) + <strong>100% of Imported Clothing</strong> (<span class="mono-num">50</span> units in 2021):<br>
+            • Basket Cost (2021) = <span class="mono-num">(5 × 100) + (10 × 50) = 500 + 500 = $1,000b</span><br>
+            • Basket Cost (2022) = <span class="mono-num">(6 × 100) + (11 × 50) = 600 + 550 = $1,150b</span><br>
+            • <strong>CPI (2021)</strong> = <span class="mono-num"><strong>100.0</strong></span>; &nbsp;<strong>CPI (2022)</strong> = <span class="mono-num">(1,150 / 1,000) × 100 = <strong>115.0</strong></span><br>
+            • <strong>CPI Inflation Rate</strong> = <span class="mono-num"><strong>15.0%</strong></span>`
+          },
+          {
+            title: `(v) Price Changes & Index Comparison`,
+            badge: `15.0% vs. 12.2%`,
+            body: `Food rose by <strong>20%</strong> (<span class="mono-num">$5 → $6</span>), imported clothing rose by <strong>10%</strong> (<span class="mono-num">$10 → $11</span>), and machines rose by <strong>5%</strong> (<span class="mono-num">$100 → $105</span>). Because imported clothing&rsquo;s 10% price increase lies between food (20%) and machines (5%), and food carries strong weight in both indices, CPI inflation (15.0%) and GDP deflator inflation (12.2%) are relatively close, with CPI slightly higher because machines (+5%) are excluded from CPI.`
+          },
+          {
+            title: `(vi) Expenditure Approach Components in 2022 & Verification Check`,
+            badge: `C + I + G + X − M = $2,385b`,
+            body: `Half of food goes to C, half to X; imported clothing enters C and is removed via M:`,
+            expTable: [
+              { comp: `C (Consumption)`, calc: `Domestic Food (50% × $6 × 205 = $615b) + Imported Clothing ($11 × 53 = $583b)`, val: `$1,198b` },
+              { comp: `I (Investment)`, calc: `All Machines ($105 × 11)`, val: `$1,155b` },
+              { comp: `G (Government)`, calc: `No government expenditure involved`, val: `$0b` },
+              { comp: `X (Exports)`, calc: `Exported Food (50% × $6 × 205)`, val: `$615b` },
+              { comp: `M (Imports)`, calc: `Imported Clothing ($11 × 53)`, val: `$583b` },
+              { comp: `GDP Verification`, calc: `C ($1,198b) + I ($1,155b) + G ($0b) + X ($615b) − M ($583b)`, val: `$2,385b`, isTotal: true }
+            ]
+          }
+        ]
+      },
+
+      '221': {
+        code: `221`,
+        label: `Exam 221 (2022/23 Semester 1)`,
+        summary: `Country W produces clothing and machines, imports food, and exports 50% of machines to Country Y.`,
+        prompt: `Country W produces clothing and machines and imports food. In both years, Country W exports half (50%) of the machines produced to Country Y. All clothing and food are for consumption by the buyers, while the machines are used as capital goods. (No government expenditure is involved.) Use 2020 as the base year. Express final answers to 1 decimal place.`,
+        tableRows: [
+          { cat: `Produced`, item: `Clothing`, p1: `5`, q1: `100`, p2: `5.2`, q2: `105` },
+          { cat: `Produced`, item: `Machines (50% Exported)`, p1: `10`, q1: `160`, p2: `10.6`, q2: `165` },
+          { cat: `Imported`, item: `Food`, p1: `20`, q1: `40`, p2: `22`, q2: `41` }
+        ],
+        years: [`2020`, `2021`],
+        practiceChecks: [
+          { id: `ngdp-g`, label: `Nominal GDP Growth (%)`, expected: 9.3, unit: `%` },
+          { id: `rgdp-g`, label: `Real GDP Growth (%)`, expected: 3.6, unit: `%` },
+          { id: `def-inf`, label: `Deflator Inflation (%)`, expected: 5.5, unit: `%` },
+          { id: `cpi-inf`, label: `CPI Inflation (%)`, expected: 7.7, unit: `%` },
+          { id: `exp-c`, label: `C 2021 ($b)`, expected: 1448, unit: `b` },
+          { id: `exp-i`, label: `I 2021 ($b)`, expected: 874.5, unit: `b` }
+        ],
+        steps: [
+          {
+            title: `(i) Nominal GDP & Real GDP Growth Rates (2021 over 2020)`,
+            badge: `Nom +9.3% · Real +3.6%`,
+            body: `• <strong>Nominal GDP (2020):</strong> <span class="mono-num">(5 × 100) + (10 × 160) = 500 + 1,600 = <strong>$2,100b</strong></span><br>
+            • <strong>Nominal GDP (2021):</strong> <span class="mono-num">(5.2 × 105) + (10.6 × 165) = 546 + 1,749 = <strong>$2,295b</strong></span><br>
+            • <strong>Nominal GDP Growth:</strong> <span class="mono-num">(2,295 − 2,100) / 2,100 × 100% = 9.285…% ≈ <strong>9.3%</strong></span><br><br>
+            • <strong>Real GDP (2020):</strong> <span class="mono-num"><strong>$2,100b</strong></span><br>
+            • <strong>Real GDP (2021):</strong> <span class="mono-num">(5 × 105) + (10 × 165) = 525 + 1,650 = <strong>$2,175b</strong></span><br>
+            • <strong>Real GDP Growth:</strong> <span class="mono-num">(2,175 − 2,100) / 2,100 × 100% = 3.571…% ≈ <strong>3.6%</strong></span>`
+          },
+          {
+            title: `(ii) Better Measure of Economic Performance`,
+            badge: `Real GDP`,
+            body: `Real GDP growth is better because what people can use depends on the quantity of goods and services produced rather than price fluctuations.`
+          },
+          {
+            title: `(iii) Inflation Rate via GDP Deflator (2021)`,
+            badge: `5.5%`,
+            body: `• Deflator (2021) = <span class="mono-num">(2,295 / 2,175) × 100 = 105.517… ≈ 105.5</span><br>
+            • Inflation Rate (GDP Deflator) = <span class="mono-num">(105.517… − 100) / 100 × 100% = 5.517…% ≈ <strong>5.5%</strong></span>`
+          },
+          {
+            title: `(iv) Expenditure Approach Components in 2021 & Verification Check`,
+            badge: `C + I + G + X − M = $2,295b`,
+            body: `Imported food enters C and is subtracted via M; machines are split 50/50 between domestic I and exports X:`,
+            expTable: [
+              { comp: `C (Consumption)`, calc: `Clothing ($5.2 × 105 = $546b) + Imported Food ($22 × 41 = $902b)`, val: `$1,448.0b` },
+              { comp: `I (Investment)`, calc: `Domestic Machines (50% × $10.6 × 165)`, val: `$874.5b` },
+              { comp: `G (Government)`, calc: `No government expenditure involved`, val: `$0.0b` },
+              { comp: `X (Exports)`, calc: `Exported Machines (50% × $10.6 × 165)`, val: `$874.5b` },
+              { comp: `M (Imports)`, calc: `Imported Food ($22 × 41)`, val: `$902.0b` },
+              { comp: `GDP Verification`, calc: `C ($1,448.0b) + I ($874.5b) + G ($0b) + X ($874.5b) − M ($902.0b)`, val: `$2,295.0b`, isTotal: true }
+            ]
+          },
+          {
+            title: `(v) CPI Index & CPI Inflation (2021 over 2020)`,
+            badge: `CPI 107.7 · Infl. 7.7%`,
+            body: `Basket uses 2020 quantities of Clothing (100) and Imported Food (40):<br>
+            • Basket Cost (2020) = <span class="mono-num">(5 × 100) + (20 × 40) = 500 + 800 = $1,300b</span><br>
+            • Basket Cost (2021) = <span class="mono-num">(5.2 × 100) + (22 × 40) = 520 + 880 = $1,400b</span><br>
+            • <strong>CPI (2020)</strong> = <span class="mono-num"><strong>100.0</strong></span>; &nbsp;<strong>CPI (2021)</strong> = <span class="mono-num">(1,400 / 1,300) × 100 = 107.692… ≈ <strong>107.7</strong></span><br>
+            • <strong>CPI Inflation Rate</strong> = <span class="mono-num"><strong>7.7%</strong></span>`
+          },
+          {
+            title: `(vi) Explaining CPI (7.7%) vs. GDP Deflator (5.5%)`,
+            badge: `Food +10% vs. Machines +6%`,
+            body: `Imported food prices rose by <strong>10%</strong> (<span class="mono-num">$20 → $22</span>), exceeding the <strong>6%</strong> price increase in exported/domestic machines (<span class="mono-num">$10 → $10.6</span>) and the 4% rise in clothing. Since imported food sits inside the CPI (and outside the GDP deflator), CPI inflation exceeds GDP deflator inflation.`
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // DATA: Question 5(b) Conceptual Reasoning Questions
+    // =========================================================================
+    const Q5B_DATA = [
+      {
+        id: `q5b-252-singer`,
+        cat: `gdp-gnp`,
+        catLabel: `GDP vs. GNP`,
+        source: `Exam 252 · Q5(b)(ii)`,
+        prompt: `When a singer, who is a resident of Hong Kong, performs a concert in Beijing, is the money he received for this concert part of GDP and GNP in Hong Kong? Explain.`,
+        answer: `<strong>GDP of Hong Kong: NO.</strong> The concert production takes place in Beijing, outside Hong Kong&rsquo;s geographical territory.<br><strong>GNP of Hong Kong: YES.</strong> The labor input is supplied by a Hong Kong resident (national), so factor income earned abroad counts toward Hong Kong&rsquo;s GNP.`
+      },
+      {
+        id: `q5b-242-football`,
+        cat: `gdp-gnp`,
+        catLabel: `GDP vs. GNP`,
+        source: `Exam 242 · Q5(b)(ii)`,
+        prompt: `A European football team is paid to have a commercial match in Hong Kong. Is the salary paid to the team members (residents of Europe) included in the GDP of Hong Kong? Is it included in the GNP of Hong Kong?`,
+        answer: `<strong>GDP of Hong Kong: YES.</strong> The match is produced within Hong Kong&rsquo;s domestic territory.<br><strong>GNP of Hong Kong: NO.</strong> The factor input (labor) is owned by foreign residents (Europeans), so their factor income is excluded from Hong Kong&rsquo;s GNP.`
+      },
+      {
+        id: `q5b-231-actor`,
+        cat: `gdp-gnp`,
+        catLabel: `GDP vs. GNP`,
+        source: `Exam 231 · Q5(b)(ii)`,
+        prompt: `A Japanese actor is employed by a Hong Kong filmmaker to act in a film made in Hong Kong. Is the salary paid to the Japanese actor included in the GDP and GNP of Hong Kong?`,
+        answer: `<strong>GDP of Hong Kong: YES.</strong> Filming/production takes place in Hong Kong.<br><strong>GNP of Hong Kong: NO.</strong> The labor input is supplied by a foreign national (Japanese resident).`
+      },
+      {
+        id: `q5b-221-prof`,
+        cat: `gdp-gnp`,
+        catLabel: `GDP vs. GNP`,
+        source: `Exam 221 · Q5(b)(iii)`,
+        prompt: `If a PolyU professor (a Hong Kong resident) teaches a summer course at a university in Mainland China (paid by that university), is the salary included in Hong Kong&rsquo;s GDP and GNI (GNP)?`,
+        answer: `<strong>GDP of Hong Kong: NO.</strong> Teaching production occurs outside Hong Kong.<br><strong>GNI (GNP) of Hong Kong: YES.</strong> The professor is a Hong Kong resident supplying labor abroad.`
+      },
+      {
+        id: `q5b-221-pop`,
+        cat: `per-capita`,
+        catLabel: `Per Capita Identity`,
+        source: `Exam 221 · Q5(b)(ii)`,
+        prompt: `If the growth rate of Real GDP is higher than the growth rate of Real GDP per capita for Country X, what does it imply about the change in population?`,
+        answer: `Using the identity <span class="mono-num">%Δ Real GDP per capita ≈ %Δ Real GDP − %Δ Population</span>, rearranging gives <span class="mono-num">%Δ Population ≈ %Δ Real GDP − %Δ Real GDP per capita</span>. Since Real GDP grew faster than Real GDP per capita, <strong>population must have increased</strong> (<span class="mono-num">%Δ Population &gt; 0</span>).`
+      },
+      {
+        id: `q5b-222-eval`,
+        cat: `per-capita`,
+        catLabel: `Per Capita Identity`,
+        source: `Exam 222 · Q5(b)(ii)`,
+        prompt: `Critically evaluate: "If both real GDP and population increase, real GDP per capita must also increase."`,
+        answer: `<strong>False / Incorrect.</strong> By <span class="mono-num">%Δ Real GDP per capita ≈ %Δ Real GDP − %Δ Population</span>, Real GDP per capita rises only when Real GDP grows <em>faster</em> than population. If population grows faster than Real GDP (<span class="mono-num">%Δ Population &gt; %Δ Real GDP</span>), Real GDP per capita actually decreases.`
+      },
+      {
+        id: `q5b-231-eval`,
+        cat: `per-capita`,
+        catLabel: `Per Capita Identity`,
+        source: `Exam 231 · Q5(b)(iii)`,
+        prompt: `Critically evaluate: "When there is an increase in real GDP per capita and an increase in population, real GDP can still decrease."`,
+        answer: `<strong>False / Impossible.</strong> Rearranging the identity yields <span class="mono-num">%Δ Real GDP ≈ %Δ Real GDP per capita + %Δ Population</span>. When both terms on the right-hand side are positive, their sum must be positive—Real GDP must increase.`
+      },
+      {
+        id: `q5b-252-retail`,
+        cat: `seasonal`,
+        catLabel: `Seasonal Adjustment`,
+        source: `Exam 252 · Q5(b)(iv)`,
+        prompt: `A junior analyst says: "Raw retail sales figures in Hong Kong dropped significantly in March compared to February! The retail sector is crashing!" Why is comparing raw March vs. February data misleading, and what statistical adjustment is needed?`,
+        answer: `<strong>Why misleading:</strong> Retail sales follow strong periodic seasonal patterns (such as Lunar New Year holiday spending spikes in Jan/Feb followed by quieter March activity). Comparing unadjusted consecutive months mistakes normal calendar seasonality for structural collapse.<br><strong>Required adjustment:</strong> Apply <strong>Seasonal Adjustment (SA)</strong> to strip out recurring seasonal patterns for a fair month-on-month comparison (or compare Year-on-Year against March of the prior year).`
+      },
+      {
+        id: `q5b-251-release`,
+        cat: `seasonal`,
+        catLabel: `Coverage & Comparison`,
+        source: `Exam 251 · Q5(b)(iii)`,
+        prompt: `Press release: "GDP increased by 3.8% in real terms in the third quarter of 2025 over a year earlier." Identify the data coverage period, comparison period, and type of change.`,
+        answer: `• <strong>Data coverage period:</strong> Third quarter of 2025 (2025 Q3)<br>• <strong>Comparison period:</strong> Third quarter of 2024 (2024 Q3, a year earlier)<br>• <strong>Type of change:</strong> Year-on-year (YoY) real growth rate`
+      },
+      {
+        id: `q5b-242-release`,
+        cat: `seasonal`,
+        catLabel: `Coverage & Comparison`,
+        source: `Exam 242 · Q5(b)(iii)`,
+        prompt: `Press release: "The value of total retail sales in January 2025, provisionally estimated at $35.3 billion, decreased by 3.2% compared with the same month in 2024." Identify the comparison and growth rate type.`,
+        answer: `• <strong>Period comparison:</strong> January 2025 (data coverage period) compared to January 2024 (comparison period)<br>• <strong>Type of change:</strong> Year-on-year (YoY) nominal percentage change (since "value" is measured at current prices)`
+      },
+      {
+        id: `q5b-231-yoyqoq`,
+        cat: `seasonal`,
+        catLabel: `YoY vs. SA QoQ`,
+        source: `Exam 231 · Q5(b)(i)`,
+        prompt: `For data referring to the same quarter, is it natural to have the year-on-year (YoY) growth rate higher than the seasonally adjusted quarter-to-quarter (QoQ) growth rate?`,
+        answer: `<strong>Yes</strong> (in a growing economy). YoY measures cumulative growth across an entire year (4 quarters), whereas QoQ measures growth over a single quarter—output naturally accumulates more growth over a longer time horizon.`
+      },
+      {
+        id: `q5b-221-yoycalc`,
+        cat: `seasonal`,
+        catLabel: `YoY Calculation`,
+        source: `Exam 221 · Q5(b)(i) & 222 · Q5(b)(i)`,
+        prompt: `In Exam 221, Real GDP for 2020 Q4 is $21.5b and 2021 Q4 is $21.9b: find YoY growth for 2021 Q4. In Exam 222, only 2022 Q1–Q4 are given: can we compute YoY growth for 2022 Q4?`,
+        answer: `• <strong>Exam 221 (2021 Q4 YoY):</strong> <span class="mono-num">(21.9 − 21.5) / 21.5 × 100% = 1.86% ≈ <strong>1.9%</strong></span>.<br>• <strong>Exam 222 (2022 Q4 YoY):</strong> <strong>Not enough information</strong>—computing YoY growth for 2022 Q4 requires the <strong>2021 Q4</strong> figure as the comparison period.`
+      },
+      {
+        id: `q5b-242-ai`,
+        cat: `labor`,
+        catLabel: `AI Structural Unemployment`,
+        source: `Exam 242 · Q5(b)(i)`,
+        prompt: `If artificial intelligence (AI) tools replace a large number of office jobs, what kind of unemployment does it create? Explain briefly.`,
+        answer: `<strong>Structural unemployment.</strong> AI alters production technology and shifts skill demand, creating a mismatch between displaced office workers&rsquo; existing skills and the new technical skills required by employers.`
+      },
+      {
+        id: `q5b-252-discouraged`,
+        cat: `labor`,
+        catLabel: `Discouraged Workers`,
+        source: `Exam 252 · Q5(b)(iii)`,
+        prompt: `If a substantial proportion of long-term unemployed workers become pessimistic and stop looking for a job, how does it affect the labor force participation rate and the unemployed population?`,
+        answer: `• <strong>Unemployed population decreases:</strong> Because they stop actively searching for work, they are no longer counted as officially unemployed.<br>• <strong>Labor force participation rate (LFPR) decreases:</strong> Leaving the labor force reduces the numerator of <span class="mono-num">Labor Force / Working-Age Population</span>.`
+      },
+      {
+        id: `q5b-251-shenzhen`,
+        cat: `trade-cpi`,
+        catLabel: `Shenzhen Hotel Substitution`,
+        source: `Exam 251 · Q5(b)(ii)`,
+        prompt: `If many tourists visiting Hong Kong choose to stay at hotels in Shenzhen instead of hotels in Hong Kong, how does it affect the expenditure-approach components and size of Hong Kong&rsquo;s GDP?`,
+        answer: `Tourists&rsquo; spending in a host city counts as <strong>Exports of services (X)</strong> for that host city. When visitors stay in Shenzhen instead of Hong Kong, Hong Kong loses inbound hotel spending: <strong>Exports (X) decrease</strong> (while C, I, G, and M are unchanged for those foreign tourists), causing <strong>Hong Kong&rsquo;s GDP (<span class="mono-num">C + I + G + X − M</span>) to decrease</strong>.`
+      },
+      {
+        id: `q5b-252-cpidiv`,
+        cat: `trade-cpi`,
+        catLabel: `CPI vs. Deflator Divergence`,
+        source: `Exam 252 · Q5(b)(i)`,
+        prompt: `If the prices of imported consumption goods increase substantially while the prices of exported goods decrease (all else constant), how does inflation measured by CPI compare to the GDP deflator?`,
+        answer: `<strong>CPI inflation will be higher than GDP deflator inflation.</strong> Imported consumption goods enter the CPI basket (pushing CPI up), whereas exported goods are excluded from CPI and included in the GDP deflator (pulling the GDP deflator down).`
+      },
+      {
+        id: `q5b-251-catchup`,
+        cat: `trade-cpi`,
+        catLabel: `Developing Economy Growth`,
+        source: `Exam 251 · Q5(b)(i)`,
+        prompt: `Briefly explain TWO reasons why developing economies can generally achieve a higher GDP growth rate than mature advanced economies.`,
+        answer: `1. <strong>Technology Adoption (Catch-Up Effect):</strong> Developing economies can directly adopt proven advanced technologies from frontier nations, raising productivity much faster than inventing from scratch.<br>2. <strong>Human Capital &amp; Capital Accumulation Room:</strong> Starting from lower levels of education and physical capital per worker leaves greater room for rapid marginal productivity gains as schooling and infrastructure expand.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (Persisted via notebookAppApi)
+    // =========================================================================
+    const appState = {
+      selectedYear: '252',
+      checkpoints: [],
+      q5bFilter: 'all',
+      q5bExpandedAll: false,
+      q5bOpenIds: []
+    };
+
+    const TOTAL_CHECKPOINTS = 12; // 5 theory pillars + 7 exam years
+
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState({
+            selectedYear: appState.selectedYear,
+            checkpoints: appState.checkpoints,
+            q5bFilter: appState.q5bFilter,
+            q5bExpandedAll: appState.q5bExpandedAll,
+            q5bOpenIds: appState.q5bOpenIds
+          });
+        }
+      } catch (e) {
+        // Silent fallback if outside host environment
+      }
+    }
+
+    function updateProgressUI() {
+      const count = appState.checkpoints.length;
+      const pct = Math.min(100, Math.round((count / TOTAL_CHECKPOINTS) * 100));
+      const countEl = document.getElementById('progress-count');
+      const fillEl = document.getElementById('progress-fill');
+      if (countEl) countEl.textContent = `${count} / ${TOTAL_CHECKPOINTS}`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      document.querySelectorAll('[data-checkpoint]').forEach(function (btn) {
+        const key = btn.getAttribute('data-checkpoint');
+        const done = appState.checkpoints.indexOf(key) !== -1;
+        if (done) {
+          btn.classList.add('btn-reviewed');
+          btn.textContent = btn.getAttribute('data-done-label') || `Reviewed`;
+        } else {
+          btn.classList.remove('btn-reviewed');
+          btn.textContent = btn.getAttribute('data-default-label') || `Check off`;
+        }
+      });
+    }
+
+    function toggleCheckpoint(key, btn) {
+      const idx = appState.checkpoints.indexOf(key);
+      if (idx === -1) {
+        appState.checkpoints.push(key);
+      } else {
+        appState.checkpoints.splice(idx, 1);
+      }
+      updateProgressUI();
+      saveState();
+    }
+
+    // =========================================================================
+    // INTERACTIVE EXPENDITURE TRACE
+    // =========================================================================
+    function showExpTrace(key, btnEl) {
+      const data = EXP_TRACES[key];
+      const out = document.getElementById('exp-trace-output');
+      if (!data || !out) return;
+
+      if (btnEl) {
+        document.querySelectorAll('#exp-trace-buttons .filter-pill').forEach(function (p) {
+          p.classList.remove('active');
+        });
+        btnEl.classList.add('active');
+      }
+
+      out.innerHTML = `
+        <div style="font-weight: 700; margin-bottom: var(--space-xs); color: var(--on-surface);">${data.title}</div>
+        <div style="margin-bottom: var(--space-xs);"><span class="slide-badge">${data.buckets}</span></div>
+        <div style="font-size: 0.92rem; color: var(--on-surface-variant);">${data.why}</div>
+      `;
+    }
+
+    // =========================================================================
+    // INTERACTIVE SLIDE 11 CLASSIFIER
+    // =========================================================================
+    function renderClassifier() {
+      const container = document.getElementById('classifier-list');
+      if (!container) return;
+      let html = '';
+      CLASSIFIER_ITEMS.forEach(function (item) {
+        html += `
+          <div class="interactive-row">
+            <div>
+              <strong>${item.item}</strong>
+              <div id="ans-${item.id}" class="reveal-box" style="display: none;">
+                <span class="slide-badge">In CPI: ${item.cpi}</span>
+                <span class="slide-badge">In GDP Deflator: ${item.deflator}</span>
+                <div style="margin-top: var(--space-xs); color: var(--on-surface-variant);">${item.reason}</div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleClassifierItem('${item.id}', this)">Reveal Classification</button>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function toggleClassifierItem(id, btn) {
+      const box = document.getElementById(`ans-${id}`);
+      if (!box) return;
+      const isHidden = box.style.display === 'none';
+      box.style.display = isHidden ? 'block' : 'none';
+      if (btn) btn.textContent = isHidden ? `Hide Classification` : `Reveal Classification`;
+    }
+
+    // =========================================================================
+    // QUESTION 5(a) MULTI-YEAR STUDIO RENDERING
+    // =========================================================================
+    function renderExpTableHTML(rows) {
+      let html = `<div class="table-wrap"><table class="dossier-table"><thead><tr><th>Component</th><th>Calculation &amp; Economic Scope</th><th class="num">Value</th></tr></thead><tbody>`;
+      rows.forEach(function (r) {
+        html += `<tr class="${r.isTotal ? 'total-row' : ''}"><td><strong>${r.comp}</strong></td><td>${r.calc}</td><td class="num">${r.val}</td></tr>`;
+      });
+      html += `</tbody></table></div>`;
+      return html;
+    }
+
+    function renderPracticeVerifier(checks, prefix) {
+      let html = `
+        <div class="aside-box" style="margin-bottom: var(--space-md);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+            <strong>Self-Test Verifier (Optional Practice Before Reading Walkthrough)</strong>
+            <button type="button" class="btn btn-primary btn-sm" onclick="verifyPracticeInputs('${prefix}')">Check My Numbers</button>
+          </div>
+          <div class="practice-grid">
+      `;
+      checks.forEach(function (chk) {
+        const inputId = `chk-${prefix}-${chk.id}`;
+        const fbId = `fb-${prefix}-${chk.id}`;
+        html += `
+          <div class="input-group">
+            <label class="input-label" for="${inputId}">${chk.label}</label>
+            <input type="number" step="0.1" id="${inputId}" class="text-input" data-expected="${chk.expected}" data-unit="${chk.unit}" placeholder="Enter value">
+            <span id="${fbId}" class="check-feedback" aria-live="polite"></span>
+          </div>
+        `;
+      });
+      html += `</div></div>`;
+      return html;
+    }
+
+    function verifyPracticeInputs(prefix) {
+      const inputs = document.querySelectorAll(`input[id^="chk-${prefix}-"]`);
+      inputs.forEach(function (inp) {
+        const raw = inp.value.trim();
+        const fbId = inp.id.replace('chk-', 'fb-');
+        const fb = document.getElementById(fbId);
+        if (!fb) return;
+        if (raw === '') {
+          fb.textContent = `Enter a number to check`;
+          fb.className = `check-feedback`;
+          return;
+        }
+        const val = parseFloat(raw);
+        const expected = parseFloat(inp.getAttribute('data-expected'));
+        const unit = inp.getAttribute('data-unit') || '';
+        if (isNaN(val)) {
+          fb.textContent = `Invalid number`;
+          fb.className = `check-feedback check-err`;
+        } else if (Math.abs(val - expected) <= 0.15) {
+          fb.textContent = `Exact match (${expected}${unit})`;
+          fb.className = `check-feedback check-ok`;
+        } else {
+          fb.textContent = `Recheck formula (target: ${expected}${unit})`;
+          fb.className = `check-feedback check-err`;
+        }
+      });
+    }
+
+    function renderStepsHTML(steps) {
+      let html = `<div class="step-list">`;
+      steps.forEach(function (st) {
+        html += `
+          <div class="step-card">
+            <div class="step-card-header">
+              <h4 class="step-title">${st.title}</h4>
+              <span class="result-badge">${st.badge}</span>
+            </div>
+            <div style="font-size: 0.94rem; line-height: 1.6;">${st.body}</div>
+            ${st.expTable ? renderExpTableHTML(st.expTable) : ''}
+          </div>
+        `;
+      });
+      html += `</div>`;
+      return html;
+    }
+
+    function renderExamYear(yearKey) {
+      const data = EXAM_DATA[yearKey];
+      const container = document.getElementById('q5a-container');
+      if (!data || !container) return;
+
+      const cpKey = `exam-${yearKey}`;
+      const isReviewed = appState.checkpoints.indexOf(cpKey) !== -1;
+
+      let html = `
+        <div class="figure-card">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); border-bottom: var(--section-rule); padding-bottom: var(--space-sm); margin-bottom: var(--space-md);">
+            <div>
+              <span class="dossier-pill">Guided Solution</span>
+              <h3 class="subhead" style="margin: var(--space-xs) 0 0;">${data.label}</h3>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm ${isReviewed ? 'btn-reviewed' : ''}"
+              data-checkpoint="${cpKey}"
+              data-default-label="Check off Exam ${yearKey}"
+              data-done-label="Exam ${yearKey} Reviewed"
+              onclick="toggleCheckpoint('${cpKey}', this)">
+              ${isReviewed ? `Exam ${yearKey} Reviewed` : `Check off Exam ${yearKey}`}
+            </button>
+          </div>
+          <p class="prose-muted" style="font-size: 0.94rem;">${data.summary}</p>
+      `;
+
+      if (data.hasTwoParts) {
+        // Exam 252 Part 1 + Part 2
+        html += `
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--outline-variant);">
+            <span class="index-num">PART 1</span>
+            <h4 class="subhead" style="margin-top: var(--space-xs);">${data.part1.title}</h4>
+            <p class="prose" style="font-size: 0.94rem;">${data.part1.prompt}</p>
+            <div class="table-wrap">
+              <table class="dossier-table">
+                <thead>
+                  <tr>
+                    <th>${data.part1.matrixHeaders[0]}</th>
+                    <th class="num">${data.part1.matrixHeaders[1]}</th>
+                    <th class="num">${data.part1.matrixHeaders[2]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${data.part1.matrixRows.map(function (r) {
+                    return `<tr><td><strong>${r[0]}</strong></td><td class="num">${r[1]}</td><td class="num">${r[2]}</td></tr>`;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+            ${renderPracticeVerifier(data.part1.practiceChecks, '252p1')}
+            ${renderStepsHTML(data.part1.steps)}
+          </div>
+
+          <div style="margin-top: var(--space-xl); padding-top: var(--space-lg); border-top: var(--section-rule);">
+            <span class="index-num">PART 2</span>
+            <h4 class="subhead" style="margin-top: var(--space-xs);">${data.part2.title}</h4>
+            <p class="prose" style="font-size: 0.94rem;">${data.part2.prompt}</p>
+            ${renderPracticeVerifier(data.part2.practiceChecks, '252p2')}
+            ${renderStepsHTML(data.part2.steps)}
+          </div>
+        `;
+      } else {
+        // Standard Country K / Country W schedule
+        html += `
+          <p class="prose" style="font-size: 0.94rem;">${data.prompt}</p>
+          <div class="table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>Origin</th>
+                  <th>Good / Input</th>
+                  <th class="num">${data.years[0]} Price ($/u)</th>
+                  <th class="num">${data.years[0]} Qty (b)</th>
+                  <th class="num">${data.years[1]} Price ($/u)</th>
+                  <th class="num">${data.years[1]} Qty (b)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.tableRows.map(function (r) {
+                  return `<tr><td><span class="tag-chip">${r.cat}</span></td><td><strong>${r.item}</strong></td><td class="num">${r.p1}</td><td class="num">${r.q1}</td><td class="num">${r.p2}</td><td class="num">${r.q2}</td></tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+          ${renderPracticeVerifier(data.practiceChecks, yearKey)}
+          ${renderStepsHTML(data.steps)}
+        `;
+      }
+
+      html += `</div>`;
+      container.innerHTML = html;
+    }
+
+    function selectExamYear(yearKey) {
+      appState.selectedYear = yearKey;
+      document.querySelectorAll('.year-btn').forEach(function (btn) {
+        if (btn.getAttribute('data-year') === yearKey) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      renderExamYear(yearKey);
+      saveState();
+    }
+
+    // =========================================================================
+    // QUESTION 5(b) CONCEPTUAL REASONING LAB
+    // =========================================================================
+    function renderQ5b() {
+      const list = document.getElementById('q5b-list');
+      if (!list) return;
+
+      const filtered = Q5B_DATA.filter(function (item) {
+        return appState.q5bFilter === 'all' || item.cat === appState.q5bFilter;
+      });
+
+      let html = '';
+      filtered.forEach(function (item) {
+        const isOpen = appState.q5bExpandedAll || appState.q5bOpenIds.indexOf(item.id) !== -1;
+        html += `
+          <div class="concept-card">
+            <div class="concept-meta">
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center;">
+                <span class="slide-badge">${item.source}</span>
+                <span class="tag-chip">${item.catLabel}</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleQ5bCard('${item.id}')">
+                ${isOpen ? `Hide Reasoning` : `Reveal Guided Reasoning`}
+              </button>
+            </div>
+            <div style="font-weight: 600; color: var(--on-surface); line-height: 1.5;">${item.prompt}</div>
+            <div class="concept-answer" style="display: ${isOpen ? 'block' : 'none'};">
+              <span class="index-num" style="margin-bottom: var(--space-xs);">Guided Reasoning</span>
+              <div style="font-size: 0.93rem; color: var(--on-surface-variant); line-height: 1.6;">${item.answer}</div>
+            </div>
+          </div>
+        `;
+      });
+      list.innerHTML = html;
+    }
+
+    function filterQ5b(cat, btnEl) {
+      appState.q5bFilter = cat;
+      if (btnEl) {
+        document.querySelectorAll('#q5b-filters .filter-pill').forEach(function (p) {
+          p.classList.remove('active');
+        });
+        btnEl.classList.add('active');
+      }
+      renderQ5b();
+      saveState();
+    }
+
+    function toggleQ5bCard(id) {
+      const idx = appState.q5bOpenIds.indexOf(id);
+      if (appState.q5bExpandedAll) {
+        appState.q5bExpandedAll = false;
+        appState.q5bOpenIds = Q5B_DATA.map(function (d) { return d.id; }).filter(function (k) { return k !== id; });
+      } else if (idx === -1) {
+        appState.q5bOpenIds.push(id);
+      } else {
+        appState.q5bOpenIds.splice(idx, 1);
+      }
+      renderQ5b();
+      saveState();
+    }
+
+    function toggleAllQ5b() {
+      appState.q5bExpandedAll = !appState.q5bExpandedAll;
+      appState.q5bOpenIds = appState.q5bExpandedAll ? Q5B_DATA.map(function (d) { return d.id; }) : [];
+      renderQ5b();
+      saveState();
+    }
+
+    // =========================================================================
+    // OFFLINE EXPORT & PRINT SHARING
+    // =========================================================================
+    function buildOfflineStudyText() {
+      const lines = [];
+      lines.push(`AF1605 INTRODUCTION TO ECONOMICS — TOPIC 10 COMPLETE REVIEW DOSSIER`);
+      lines.push(`====================================================================`);
+      lines.push(`Five Pillars: 1. GDP & Accounting | 2. Economic Growth | 3. Inflation (Deflator vs CPI) | 4. Unemployment | 5. Seasonal Adjustment`);
+      lines.push(``);
+      lines.push(`CORE FORMULAS`);
+      lines.push(`- Nominal GDP_t = Sum(P_t * Q_t)`);
+      lines.push(`- Real GDP_t = Sum(P_base * Q_t)`);
+      lines.push(`- Expenditure Approach: GDP = C + I + G + X - M = (C + I + G + X) - M`);
+      lines.push(`  (C, I, G, X embody imported content; M subtracts foreign value added collectively.)`);
+      lines.push(`- GDP Deflator_t = (Nominal GDP_t / Real GDP_t) * 100`);
+      lines.push(`- CPI_t = (Cost of Base-Year Consumption Basket at P_t / Cost at P_base) * 100`);
+      lines.push(`- GNP = GDP + Factor Income Earned Abroad by Nationals - Factor Income Paid to Foreigners Domestically`);
+      lines.push(`- %Delta Real GDP per capita ≈ %Delta Real GDP - %Delta Population`);
+      lines.push(``);
+      lines.push(`QUESTION 5(a) SUMMARY ACROSS EXAM SEMESTERS (221 - 252)`);
+      lines.push(`--------------------------------------------------------`);
+      lines.push(`- Exam 252 Part 1 (2x2 Matrix): Nominal +12.5%, Real +7.5%, Deflator Inflation +4.7%`);
+      lines.push(`- Exam 252 Part 2 (Country T): GDP=$100b; C=$80b, I=$25b, G=$0b, X=$20b, M=$25b`);
+      lines.push(`- Exam 251 (Cotton Input): Nominal +17.6% ($7,994.2b), Real +12.5% ($7,648b), Deflator +4.5%, CPI +10.3% (110.3); C=$2,712.8b, I=$5,304b, G=$0b, X=$1,768b, M=$1,790.6b`);
+      lines.push(`- Exam 242: Nominal +15.5% ($5,775b), Real +9.0% ($5,450b), Deflator +6.0%, CPI +9.0% (109.0); C=$2,316b, I=$3,465b, G=$0b, X=$1,155b, M=$1,161b`);
+      lines.push(`- Exam 232 (25% Food X): Nominal +8.1% ($3,244.4b), Real +4.7% ($3,140b), Deflator +3.3%, CPI +7.5% (107.5); C=$1,112.4b, I=$2,142b, G=$0b, X=$275.6b, M=$285.6b`);
+      lines.push(`- Exam 231 (2021 Exp): Nominal +14.4% ($5,720b), Real +7.6% ($5,380b), Deflator +6.3%, CPI +15.0% (115.0); 2021: C=$3,000b, I=$2,000b, G=$0b, X=$1,000b, M=$1,000b`);
+      lines.push(`- Exam 222 (50% Food X): Nominal +19.3% ($2,385b), Real +6.3% ($2,125b), Deflator +12.2%, CPI +15.0% (115.0); C=$1,198b, I=$1,155b, G=$0b, X=$615b, M=$583b`);
+      lines.push(`- Exam 221: Nominal +9.3% ($2,295b), Real +3.6% ($2,175b), Deflator +5.5%, CPI +7.7% (107.7); C=$1,448b, I=$874.5b, G=$0b, X=$874.5b, M=$902b`);
+      lines.push(``);
+      lines.push(`QUESTION 5(b) CONCEPTUAL SUMMARY`);
+      lines.push(`--------------------------------`);
+      Q5B_DATA.forEach(function (q) {
+        const cleanAns = q.answer.replace(/<[^>]+>/g, ' ').replace(/&rsquo;/g, "'").replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+        lines.push(`[${q.source}] ${q.prompt}`);
+        lines.push(`  -> ${cleanAns}`);
+      });
+      return lines.join('\n');
+    }
+
+    function exportStudyDossier() {
+      const content = buildOfflineStudyText();
+      const statusEl = document.getElementById('export-status');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'AF1605_Topic10_Study_Dossier.txt'
+        });
+        if (statusEl) statusEl.textContent = `Exported AF1605_Topic10_Study_Dossier.txt`;
+        return;
+      }
+
+      try {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'AF1605_Topic10_Study_Dossier.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = `Downloaded AF1605_Topic10_Study_Dossier.txt`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Use Print / Save as PDF to export offline.`;
+      }
+    }
+
+    function printStudyGuide() {
+      if (!appState.q5bExpandedAll) {
+        appState.q5bExpandedAll = true;
+        renderQ5b();
+      }
+      window.print();
+    }
+
+    // =========================================================================
+    // TOC SCROLL SPY
+    // =========================================================================
+    function initScrollSpy() {
+      const sections = document.querySelectorAll('section[id]');
+      const links = document.querySelectorAll('.toc-link');
+      if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            links.forEach(function (lnk) {
+              if (lnk.getAttribute('data-target') === id) {
+                lnk.classList.add('active');
+              } else {
+                lnk.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, { rootMargin: '-15% 0px -70% 0px', threshold: 0.05 });
+
+      sections.forEach(function (sec) {
+        observer.observe(sec);
+      });
+    }
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.selectedYear && EXAM_DATA[saved.selectedYear]) appState.selectedYear = saved.selectedYear;
+            if (Array.isArray(saved.checkpoints)) appState.checkpoints = saved.checkpoints;
+            if (saved.q5bFilter) appState.q5bFilter = saved.q5bFilter;
+            if (typeof saved.q5bExpandedAll === 'boolean') appState.q5bExpandedAll = saved.q5bExpandedAll;
+            if (Array.isArray(saved.q5bOpenIds)) appState.q5bOpenIds = saved.q5bOpenIds;
+          }
+        }
+      } catch (e) {
+        // Default state used if unavailable
+      }
+
+      // Store default labels for checkpoint buttons
+      document.querySelectorAll('[data-checkpoint]').forEach(function (btn) {
+        if (!btn.getAttribute('data-default-label')) {
+          btn.setAttribute('data-default-label', btn.textContent.trim());
+        }
+        if (!btn.getAttribute('data-done-label')) {
+          btn.setAttribute('data-done-label', `Reviewed`);
+        }
+      });
+
+      showExpTrace('home-home', null);
+      renderClassifier();
+      selectExamYear(appState.selectedYear);
+
+      // Restore Q5b filter button active state
+      document.querySelectorAll('#q5b-filters .filter-pill').forEach(function (pill) {
+        const attr = pill.getAttribute('onclick') || '';
+        if (attr.indexOf(`'${appState.q5bFilter}'`) !== -1) {
+          pill.classList.add('active');
+        } else {
+          pill.classList.remove('active');
+        }
+      });
+      renderQ5b();
+      updateProgressUI();
+      initScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

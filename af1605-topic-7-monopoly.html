@@ -1,0 +1,3287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>AF1605 Topic 7: Monopoly — Interactive Review &amp; Problem Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e9f1f4;
+      --tertiary: #785008;
+      --tag-warm-bg: #f5e6c4;
+      --error: #b42318;
+      --error-soft: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1f6b4a;
+      --positive-soft: #e6f4ed;
+      --warning: #8a5600;
+      --warning-soft: #fdf3dc;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --cs-fill: rgba(31, 78, 95, 0.14);
+      --ps-fill: rgba(217, 144, 0, 0.16);
+      --dwl-fill: rgba(184, 74, 57, 0.20);
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Geist Mono', ui-monospace, monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+      --focus: var(--secondary);
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.1rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; margin: 0; padding: 0; }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Layout shell: sticky left TOC + narrative column */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 260px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Left Sticky Sidebar */
+    .toc-sidebar {
+      position: sticky;
+      top: var(--space-lg);
+      align-self: start;
+      max-height: calc(100vh - 2 * var(--space-lg));
+      overflow-y: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .toc-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .toc-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .toc-progress-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      background: var(--surface-container);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .toc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.3;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      border-left: 3px solid transparent;
+    }
+
+    .toc-link:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .toc-link.active {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      border-left-color: var(--primary-container);
+    }
+
+    .toc-link-left {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .toc-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .toc-check {
+      width: 18px;
+      height: 18px;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--button-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: transparent;
+      background: var(--surface-container-low);
+    }
+
+    .toc-check.done {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    .toc-actions {
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* Mobile TOC Bar */
+    .mobile-toc-bar {
+      display: none;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .mobile-toc-toggle {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-container);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .mobile-toc-drawer {
+      display: none;
+      margin-top: var(--space-md);
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .mobile-toc-drawer.open { display: flex; }
+
+    /* Main Content Column */
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2xl);
+    }
+
+    /* Dossier Header */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .slide-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-sm);
+      margin-bottom: 0;
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .hero-toolbar {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: stretch;
+    }
+
+    .export-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .export-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .export-title {
+      font-family: var(--font-headline);
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .export-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .export-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.2em;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-border);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-gold {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+      font-weight: 700;
+    }
+    .btn-gold:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-size: 0.85rem;
+    }
+
+    .btn.active-tab {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      scroll-margin-top: var(--space-lg);
+    }
+
+    .section-heading-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lead {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Mastery toggle button per section */
+    .mastery-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mastery-btn[aria-pressed="true"] {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    /* Figure Cards & Grids */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      container-type: inline-size;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .two-col-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .two-col-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .callout-positive {
+      background: var(--positive-soft);
+      border-left: 4px solid var(--positive);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .callout-warning {
+      background: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+
+    .formula-badge {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+    }
+
+    table.econ-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    table.econ-table thead th {
+      background: var(--surface-container);
+      border-bottom: var(--section-rule);
+      padding: var(--space-sm) var(--space-md);
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    table.econ-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+
+    table.econ-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.econ-table th.num,
+    table.econ-table td.num {
+      text-align: right;
+      font-family: var(--font-label);
+    }
+
+    table.econ-table tr.row-optimal {
+      background: var(--warning-soft);
+      font-weight: 600;
+    }
+
+    table.econ-table tr.row-efficient {
+      background: var(--positive-soft);
+    }
+
+    /* Interactive Mind Map */
+    .mindmap-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .mindmap-canvas {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .mindmap-branches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mm-node-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .mm-node-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .mm-node-btn.active {
+      background: var(--secondary-soft);
+      border-color: var(--secondary);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+
+    .mm-detail-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Interactive Inputs & Sliders */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    input[type="number"],
+    input[type="text"].cell-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      width: 100%;
+    }
+
+    input[type="number"].cell-input {
+      max-width: 115px;
+      text-align: right;
+    }
+
+    input.cell-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+    }
+
+    input.cell-incorrect {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Collapsible / Accordion Walkthroughs */
+    details.walkthrough-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    details.walkthrough-box summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-family: var(--font-body);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      list-style: none;
+    }
+
+    details.walkthrough-box summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.walkthrough-box[open] summary {
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    /* Exam Selector Strip */
+    .exam-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .exam-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      line-height: 1.25;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .exam-tab-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .exam-tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .exam-tab-code {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.85;
+    }
+
+    /* SVG Chart Containers */
+    .chart-box {
+      width: 100%;
+      min-height: 290px;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Quiz options */
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--button-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.9375rem;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .quiz-opt-btn.selected-correct {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    .quiz-opt-btn.selected-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Container queries for dense inner grids */
+    @container (max-width: 520px) {
+      .inner-split {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .toc-sidebar {
+        display: none;
+      }
+      .mobile-toc-bar {
+        display: block;
+      }
+      .hero-toolbar,
+      .mindmap-shell,
+      .two-col-asymmetric,
+      .two-col-equal {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-sm);
+      }
+      aside {
+        display: none;
+      }
+      body {
+        padding: var(--space-xs);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    /* Print styling for student PDF export */
+    @media print {
+      .toc-sidebar, .mobile-toc-bar, .no-print {
+        display: none !important;
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        padding: 0;
+      }
+      .figure-card, details.walkthrough-box {
+        break-inside: avoid;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Persistent Left Sidebar Table of Contents -->
+    <aside class="toc-sidebar" aria-label="Course Guide Table of Contents">
+      <div class="toc-header">
+        <p class="toc-title">Topic 7 Contents</p>
+        <span class="toc-progress-badge" id="sidebar-progress">0 / 8</span>
+      </div>
+      <nav class="toc-nav" id="desktop-toc-nav">
+        <a href="#mind-map" class="toc-link active" data-section="mind-map">
+          <span class="toc-link-left"><span class="toc-num">00</span><span>Topic Mind Map</span></span>
+          <span class="toc-check" data-check="mind-map" aria-hidden="true">&#10003;</span>
+        </a>
+        <a href="#sec-foundations" class="toc-link" data-section="sec-foundations">
+          <span class="toc-link-left"><span class="toc-num">01</span><span>Foundations &amp; Power</span></span>
+          <span class="toc-check" data-check="sec-foundations" aria-hidden="true">&#10003;</span>
+        </a>
+        <a href="#sec-barriers" class="toc-link" data-section="sec-barriers">
+          <span class="toc-link-left"><span class="toc-num">02</span><span>Barriers &amp; Natural Monopoly</span></span>
+          <span class="toc-check" data-check="sec-barriers" aria-hidden="true">&#10003;</span>
+        </a>
+        <a href="#sec-single-price" class="toc-link" data-section="sec-single-price">
+          <span class="toc-link-left"><span class="toc-num">03</span><span>Single-Price Monopoly</span></span>
+          <span class="toc-check" data-check="sec-single-price" aria-hidden="true">&#10003;</span>
+        </a>
+        <a href="#sec-efficiency" class="toc-link" data-section="sec-efficiency">
+          <span class="toc-link-left"><span class="toc-num">04</span><span>Efficiency &amp; Regulation</span></span>
+          <span class="toc-check" data-check="sec-efficiency" aria-hidden="true">&#10003;</span>
+        </a>
+        <a href="#sec-price-disc" class="toc-link" data-section="sec-price-disc">
+          <span class="toc-link-left"><span class="toc-num">05</span><span>Price Discrimination</span></span>
+          <span class="toc-check" data-check="sec-price-disc" aria-hidden="true">&#10003;</span>
+        </a>
+        <a href="#sec-ps5" class="toc-link" data-section="sec-ps5">
+          <span class="toc-link-left"><span class="toc-num">06</span><span>Problem Set 5 (Q2 &amp; Q3)</span></span>
+          <span class="toc-check" data-check="sec-ps5" aria-hidden="true">&#10003;</span>
+        </a>
+        <a href="#sec-exams" class="toc-link" data-section="sec-exams">
+          <span class="toc-link-left"><span class="toc-num">07</span><span>Past Exam Explorer</span></span>
+          <span class="toc-check" data-check="sec-exams" aria-hidden="true">&#10003;</span>
+        </a>
+        <a href="#sec-quiz" class="toc-link" data-section="sec-quiz">
+          <span class="toc-link-left"><span class="toc-num">08</span><span>Mastery Check Quiz</span></span>
+          <span class="toc-check" data-check="sec-quiz" aria-hidden="true">&#10003;</span>
+        </a>
+      </nav>
+      <div class="toc-actions">
+        <button type="button" class="btn btn-gold btn-sm" onclick="exportHtmlForSharing()">
+          Save Offline HTML
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudySummaryTxt()">
+          Export Study Notes (.txt)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Narrative Column -->
+    <main class="main-column">
+      <!-- Mobile Navigation Drawer -->
+      <div class="mobile-toc-bar no-print">
+        <button type="button" class="mobile-toc-toggle" id="mobile-toc-btn" aria-expanded="false" onclick="toggleMobileToc()">
+          <span>Navigate Topic 7 Guide &amp; Export</span>
+          <span class="toc-num" id="mobile-progress">0 / 8</span>
+        </button>
+        <div class="mobile-toc-drawer" id="mobile-toc-drawer">
+          <a href="#mind-map" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">00</span><span>Topic Mind Map</span></span></a>
+          <a href="#sec-foundations" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">01</span><span>Foundations &amp; Market Power</span></span></a>
+          <a href="#sec-barriers" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">02</span><span>Barriers &amp; Natural Monopoly</span></span></a>
+          <a href="#sec-single-price" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">03</span><span>Single-Price Monopoly</span></span></a>
+          <a href="#sec-efficiency" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">04</span><span>Efficiency &amp; Regulation</span></span></a>
+          <a href="#sec-price-disc" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">05</span><span>Price Discrimination</span></span></a>
+          <a href="#sec-ps5" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">06</span><span>Problem Set 5 (Q2 &amp; Q3)</span></span></a>
+          <a href="#sec-exams" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">07</span><span>Past Exam Explorer (221–252)</span></span></a>
+          <a href="#sec-quiz" class="toc-link" onclick="closeMobileToc()"><span class="toc-link-left"><span class="toc-num">08</span><span>Self-Check Mastery Quiz</span></span></a>
+        </div>
+      </div>
+
+      <!-- Opening Header -->
+      <header>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">AF1605 · Topic 7</span>
+            <span class="dossier-meta">Market Structure Part 2 · Monopoly Review &amp; Problem Guide</span>
+          </div>
+          <span class="slide-pill">Handout Coverage: Slides 1–33</span>
+        </div>
+        <h1 class="title">Monopoly: Market Power, Pricing Strategy &amp; Welfare</h1>
+        <p class="standfirst">
+          Master how a single seller sets price and output, why uniform pricing creates deadweight loss, how price ceilings reverse underproduction, and how market segmentation reshapes surplus across Problem Set 5 and seven past final examinations.
+        </p>
+
+        <div class="hero-toolbar no-print">
+          <div class="export-card">
+            <div class="export-card-header">
+              <h2 class="export-title">Download / Export for Sharing</h2>
+              <span class="index-num">OFFLINE READY</span>
+            </div>
+            <p class="prose" style="font-size: 0.92rem; color: var(--on-surface-variant);">
+              Save this entire interactive review guide as a single self-contained HTML file to study offline or share with your tutorial subgroup, or export a concise formula &amp; solution summary.
+            </p>
+            <div class="export-btn-row">
+              <button type="button" class="btn btn-gold" onclick="exportHtmlForSharing()">Download Offline HTML</button>
+              <button type="button" class="btn btn-secondary" onclick="exportStudySummaryTxt()">Export Summary (.txt)</button>
+              <button type="button" class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+            </div>
+            <div class="export-status" id="export-status" aria-live="polite"></div>
+          </div>
+
+          <div class="figure-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-sm);">
+            <div class="export-card-header">
+              <span class="index-num">STUDY PROGRESS</span>
+              <span class="slide-pill" id="hero-quiz-badge">Quiz: 0 / 5</span>
+            </div>
+            <div class="kpi-value" id="hero-mastered-count">0 of 8 sections reviewed</div>
+            <p style="margin: 0; font-size: 0.875rem; color: var(--on-surface-variant);">
+              Check off sections as you complete each Concept Breakdown and Guided Walkthrough. Your progress saves automatically.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Opening Visual Mind Map (Before Section 1) -->
+      <section id="mind-map" class="section-block" aria-labelledby="mindmap-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Architecture</span>
+            <span class="dossier-meta">Visual Concept Map · Five Core Branches</span>
+          </div>
+          <span class="slide-pill">Slides 1–33 Overview</span>
+        </div>
+        <div class="section-heading-group">
+          <h2 id="mindmap-heading" class="section-heading">Topic 7 Interactive Mind Map</h2>
+          <p class="section-lead">Select any of the five branches below to inspect its core economic relationships, formula anchors, and lecture slide citations before diving into the detailed sections.</p>
+        </div>
+
+        <div class="mindmap-shell">
+          <div class="mindmap-canvas">
+            <div class="chart-box" style="min-height: 240px;">
+              <svg viewBox="0 0 680 260" role="img" aria-label="Interactive Mind Map of Topic 7 Monopoly showing five branches radiating from the central Monopoly hub" xmlns="http://www.w3.org/2000/svg">
+                <!-- Connector lines -->
+                <path id="mm-line-1" d="M 180 130 C 235 130, 235 38, 300 38" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+                <path id="mm-line-2" d="M 180 130 C 235 130, 235 84, 300 84" fill="none" stroke="var(--data-context)" stroke-width="2"/>
+                <path id="mm-line-3" d="M 180 130 L 300 130" fill="none" stroke="var(--data-context)" stroke-width="2"/>
+                <path id="mm-line-4" d="M 180 130 C 235 130, 235 176, 300 176" fill="none" stroke="var(--data-context)" stroke-width="2"/>
+                <path id="mm-line-5" d="M 180 130 C 235 130, 235 222, 300 222" fill="none" stroke="var(--data-context)" stroke-width="2"/>
+
+                <!-- Central Hub -->
+                <rect x="16" y="96" width="164" height="68" rx="6" fill="var(--primary)" />
+                <rect x="24" y="103" width="66" height="16" rx="2" fill="var(--primary-container)" />
+                <text x="57" y="114" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9" font-weight="700" fill="var(--on-primary-container)">TOPIC 07</text>
+                <text x="98" y="138" text-anchor="middle" font-family="Source Serif 4, serif" font-size="18" font-weight="700" fill="var(--on-primary)">MONOPOLY</text>
+                <text x="98" y="153" text-anchor="middle" font-family="Geist Mono, monospace" font-size="9.5" fill="var(--data-context)">Single Seller · Slides 1–33</text>
+
+                <!-- Branch 1 -->
+                <g style="cursor:pointer;" onclick="selectMindMapBranch(1)">
+                  <rect id="mm-box-1" x="300" y="18" width="364" height="40" rx="5" fill="var(--secondary-soft)" stroke="var(--secondary)" stroke-width="2"/>
+                  <text x="314" y="35" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">1. Foundations &amp; Market Power</text>
+                  <text x="314" y="50" font-family="Geist Mono, monospace" font-size="10" fill="var(--secondary)">Price-Maker · Markup = P − MC · Elasticity · Slides 1–5</text>
+                </g>
+
+                <!-- Branch 2 -->
+                <g style="cursor:pointer;" onclick="selectMindMapBranch(2)">
+                  <rect id="mm-box-2" x="300" y="64" width="364" height="40" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <text x="314" y="81" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">2. Barriers to Entry &amp; Natural Monopoly</text>
+                  <text x="314" y="96" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Inputs · Legal · Network · Economies of Scale · Slides 6–9</text>
+                </g>
+
+                <!-- Branch 3 -->
+                <g style="cursor:pointer;" onclick="selectMindMapBranch(3)">
+                  <rect id="mm-box-3" x="300" y="110" width="364" height="40" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <text x="314" y="127" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">3. Single-Price Monopoly</text>
+                  <text x="314" y="142" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">MR &lt; P · Output vs Price Effect · MR = MC · Slides 10–16</text>
+                </g>
+
+                <!-- Branch 4 -->
+                <g style="cursor:pointer;" onclick="selectMindMapBranch(4)">
+                  <rect id="mm-box-4" x="300" y="156" width="364" height="40" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <text x="314" y="173" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">4. Allocative Efficiency &amp; Price Regulation</text>
+                  <text x="314" y="188" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">DWL · Price Ceiling Expands Q · AC vs MC · Slides 17–22</text>
+                </g>
+
+                <!-- Branch 5 -->
+                <g style="cursor:pointer;" onclick="selectMindMapBranch(5)">
+                  <rect id="mm-box-5" x="300" y="202" width="364" height="40" rx="5" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                  <text x="314" y="219" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700" fill="var(--on-surface)">5. Price Discrimination</text>
+                  <text x="314" y="234" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">3 Conditions · MR₁ = MR₂ = MC · Resale · Slides 23–33</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="mindmap-branches-grid" role="tablist" aria-label="Mind map branch selector">
+              <button type="button" class="mm-node-btn active" id="mm-btn-1" onclick="selectMindMapBranch(1)">
+                <span class="index-num">BRANCH 01</span>
+                <strong>Foundations &amp; Power</strong>
+              </button>
+              <button type="button" class="mm-node-btn" id="mm-btn-2" onclick="selectMindMapBranch(2)">
+                <span class="index-num">BRANCH 02</span>
+                <strong>Barriers to Entry</strong>
+              </button>
+              <button type="button" class="mm-node-btn" id="mm-btn-3" onclick="selectMindMapBranch(3)">
+                <span class="index-num">BRANCH 03</span>
+                <strong>Single-Price Model</strong>
+              </button>
+              <button type="button" class="mm-node-btn" id="mm-btn-4" onclick="selectMindMapBranch(4)">
+                <span class="index-num">BRANCH 04</span>
+                <strong>Regulation &amp; DWL</strong>
+              </button>
+              <button type="button" class="mm-node-btn" id="mm-btn-5" onclick="selectMindMapBranch(5)">
+                <span class="index-num">BRANCH 05</span>
+                <strong>Price Discrimination</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="mm-detail-panel" id="mm-detail-panel">
+            <!-- Populated dynamically on load & click -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1: Foundations & Market Power -->
+      <section id="sec-foundations" class="section-block" aria-labelledby="sec1-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 01</span>
+            <span class="dossier-meta">Monopoly Foundations &amp; Market Power</span>
+          </div>
+          <span class="slide-pill">Slides 1–5</span>
+        </div>
+
+        <div class="section-title-row">
+          <div class="section-heading-group">
+            <h2 id="sec1-heading" class="section-heading">One Seller, Constrained by Market Demand</h2>
+            <p class="section-lead">Unlike a perfectly competitive firm that takes the market price as given, a pure monopoly is the entire industry supply—giving it price-setting power bounded by consumer willingness to pay.</p>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-sec-foundations" aria-pressed="false" onclick="toggleSectionMastered('sec-foundations')">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <div class="card-grid">
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">01 · DEFINITION</span>
+              <span class="slide-pill">Slides 1–3</span>
+            </div>
+            <h3 class="sub-heading">Pure Monopoly</h3>
+            <p style="margin-top:var(--space-sm); margin-bottom:0;">
+              A <strong>pure monopoly</strong> is the <strong>only seller</strong> of a product with <strong>no close substitutes</strong>. Because it is the sole market supplier, the firm faces the downward-sloping market demand curve directly.
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">02 · PRICE-SETTING TRADEOFF</span>
+              <span class="slide-pill">Slide 4</span>
+            </div>
+            <h3 class="sub-heading">Constrained by Demand</h3>
+            <p style="margin-top:var(--space-sm); margin-bottom:0;">
+              A monopolist has price-setting power, <em>not</em> unlimited power. It cannot choose price and quantity independently—every feasible <strong>(P, Q)</strong> combination must lie on the market demand curve. Raising price reduces quantity demanded.
+            </p>
+          </div>
+
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">03 · MARKET POWER</span>
+              <span class="slide-pill">Slide 5</span>
+            </div>
+            <h3 class="sub-heading">Elasticity &amp; Markup</h3>
+            <p style="margin-top:var(--space-sm); margin-bottom:var(--space-sm);">
+              Fewer close substitutes make demand <strong>less price elastic</strong>, strengthening market power and supporting a larger markup above marginal cost:
+            </p>
+            <div class="formula-badge">Markup = P − MC &gt; 0 &nbsp;(Slide 5)</div>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <strong>Economic Intuition: How Close Substitutes Limit Market Power</strong>
+            <span class="slide-pill">Slide 5</span>
+          </div>
+          <p class="prose">
+            Suppose a city has only one railway operator, or one patented drug. Because consumers have few alternatives, their quantity demanded responds weakly to a price hike (lower price elasticity). That inelastic demand allows the firm to sustain a high <strong>Markup = P − MC</strong>. Conversely, if close substitutes emerge, demand becomes more elastic and the firm's pricing power shrinks.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Barriers to Entry & Natural Monopoly -->
+      <section id="sec-barriers" class="section-block" aria-labelledby="sec2-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 02</span>
+            <span class="dossier-meta">Barriers to Entry &amp; Natural Monopoly</span>
+          </div>
+          <span class="slide-pill">Slides 6–9</span>
+        </div>
+
+        <div class="section-title-row">
+          <div class="section-heading-group">
+            <h2 id="sec2-heading" class="section-heading">Why Competitors Cannot Enter Freely</h2>
+            <p class="section-lead">In perfect competition, positive economic profit attracts entry until profit falls to zero. A monopoly persists in the long run only because structural or legal barriers block potential entrants.</p>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-sec-barriers" aria-pressed="false" onclick="toggleSectionMastered('sec-barriers')">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="index-num">BARRIER 01 · SLIDE 6</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Control Over Essential Inputs</h3>
+            <p style="margin-bottom:0;">Exclusive ownership or control of a key resource or proprietary technology prevents rivals from producing the good (e.g., diamonds, oil reserves, essential proprietary data).</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">BARRIER 02 · SLIDE 6</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Legal Barriers</h3>
+            <p style="margin-bottom:0;">Government-granted exclusivity via patents, copyrights, or operating licences protects incumbents from competition (e.g., patented pharmaceuticals, wireless spectrum, taxi licences).</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">BARRIER 03 · SLIDES 6–7</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Network Economies</h3>
+            <p style="margin-bottom:0;">The value of a product grows as participation grows. On digital platforms (social media, rideshare, payment systems), a large installed base creates a two-sided moat entrants struggle to overcome.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">BARRIER 04 · SLIDES 8–9</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Economies of Scale</h3>
+            <p style="margin-bottom:0;">When average total cost declines across the entire relevant range of market demand, one large firm can supply the whole market at a lower unit cost than two or more smaller firms (water, electricity, rail).</p>
+          </div>
+        </div>
+
+        <!-- Interactive Natural Monopoly Simulator (Slides 8-9) -->
+        <div class="figure-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <span class="index-num">INTERACTIVE CONCEPT BREAKDOWN</span>
+              <h3 class="sub-heading">Natural Monopoly: Why Splitting Output Raises Average Cost</h3>
+            </div>
+            <span class="slide-pill">Slides 8–9</span>
+          </div>
+
+          <div class="two-col-asymmetric">
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <p class="prose">
+                Consider a local electricity grid serving <strong>120,000 households</strong> with high fixed infrastructure cost (<strong>$12,000k</strong> per grid network) and low variable cost (<strong>$20</strong> per household). Select how many competing firms build duplicate networks to serve the same 120,000 households:
+              </p>
+              <div class="exam-selector-bar" role="group" aria-label="Number of firms serving market">
+                <button type="button" class="btn btn-secondary active-tab" id="nm-btn-1" onclick="setNaturalMonopolyFirms(1)">1 Firm (Natural Monopoly)</button>
+                <button type="button" class="btn btn-secondary" id="nm-btn-2" onclick="setNaturalMonopolyFirms(2)">2 Firms (Duopoly)</button>
+                <button type="button" class="btn btn-secondary" id="nm-btn-4" onclick="setNaturalMonopolyFirms(4)">4 Firms (Fragmented)</button>
+              </div>
+              <div id="nm-explanation" class="aside-box" style="margin-top:var(--space-xs);">
+                <!-- Dynamic explanation -->
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="econ-table" aria-label="Natural Monopoly Cost Comparison">
+                <thead>
+                  <tr>
+                    <th>Metric</th>
+                    <th class="num">Value</th>
+                  </tr>
+                </thead>
+                <tbody id="nm-table-body">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Single-Price Monopoly -->
+      <section id="sec-single-price" class="section-block" aria-labelledby="sec3-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 03</span>
+            <span class="dossier-meta">Single-Price Monopoly &amp; Profit Maximization</span>
+          </div>
+          <span class="slide-pill">Slides 10–16</span>
+        </div>
+
+        <div class="section-title-row">
+          <div class="section-heading-group">
+            <h2 id="sec3-heading" class="section-heading">Why Marginal Revenue Lies Below Demand</h2>
+            <p class="section-lead">When a monopolist charges the same price to all buyers, expanding output requires cutting the price not just on the extra unit, but on every earlier unit sold.</p>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-sec-single-price" aria-pressed="false" onclick="toggleSectionMastered('sec-single-price')">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <!-- Two Pricing Strategies + Output vs Price Effect -->
+        <div class="two-col-asymmetric">
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">LECTURE EXAMPLE · SLIDE 11</span>
+              <span class="slide-pill">Slides 10–11</span>
+            </div>
+            <h3 class="sub-heading">Output Gain vs. Price Loss</h3>
+            <p style="margin-top:var(--space-sm);">
+              Suppose a single-price firm sells <strong>4 units at $30</strong> (TR = $120). To sell a <strong>5th unit</strong>, it must lower its price to <strong>$26</strong> for all 5 units (TR = $130).
+            </p>
+            <div class="card-grid" style="margin-top:var(--space-md);">
+              <div class="callout-positive">
+                <div class="index-num">OUTPUT EFFECT (GAIN)</div>
+                <div class="kpi-value" style="margin-top:var(--space-xs);">+$26</div>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">Revenue earned from selling the 5th unit at $26.</p>
+              </div>
+              <div class="callout-warning">
+                <div class="index-num">PRICE EFFECT (LOSS)</div>
+                <div class="kpi-value" style="margin-top:var(--space-xs);">−$16</div>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">$4 price cut × 4 previous units = −$16 lost revenue.</p>
+              </div>
+            </div>
+            <div class="formula-badge" style="margin-top:var(--space-md); width:100%;">
+              MR of 5th unit = $26 − $16 = $10 &lt; Price ($26) &nbsp;·&nbsp; Thus MR &lt; P for all Q &gt; 0
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">CONTINUOUS RULE · SLIDES 12–13</span>
+              <span class="slide-pill">Slides 12–13</span>
+            </div>
+            <h3 class="sub-heading">Two-Step Profit Maximization</h3>
+            <ol style="padding-left:1.2rem; margin-top:var(--space-sm); display:flex; flex-direction:column; gap:var(--space-sm);">
+              <li><strong>Step 1 (Choose Quantity):</strong> Produce up to <strong>Q*</strong> where <strong>MR(Q*) = MC(Q*)</strong> (or in discrete schedules, expand while <strong>MR ≥ MC</strong>).</li>
+              <li><strong>Step 2 (Read Price from Demand):</strong> Set <strong>P*</strong> from the market demand curve at Q*. Never set price from the MR curve!</li>
+            </ol>
+            <div class="aside-box" style="margin-top:var(--space-md);">
+              <span class="index-num">LINEAR DEMAND SHORTCUT (SLIDE 12)</span>
+              <p style="margin:var(--space-xs) 0 0; font-family:var(--font-label); font-size:0.9rem;">
+                If Demand is <strong>P = a − bQ</strong>, then Marginal Revenue has the same vertical intercept and twice the slope: <strong>MR = a − 2bQ</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Continuous Demand & MR Lab (Slides 12-13) -->
+        <div class="figure-card">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <span class="index-num">INTERACTIVE MODEL · P = 20 − 2Q, MR = 20 − 4Q</span>
+              <h3 class="sub-heading">Explore How Marginal Cost Shapes Monopoly Price, Quantity &amp; Deadweight Loss</h3>
+            </div>
+            <span class="slide-pill">Slides 12–13 &amp; 17</span>
+          </div>
+
+          <div class="two-col-asymmetric">
+            <div class="chart-box" style="min-height: 310px;">
+              <svg id="continuous-monopoly-svg" viewBox="0 0 560 320" role="img" aria-label="Interactive Single-Price Monopoly Demand, Marginal Revenue, and Marginal Cost diagram" xmlns="http://www.w3.org/2000/svg">
+                <!-- Rendered by JS -->
+              </svg>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+              <div class="control-group">
+                <label class="control-label" for="slider-mc-demo">Constant Marginal Cost (MC = $ per unit)</label>
+                <div class="slider-row">
+                  <input type="range" id="slider-mc-demo" min="2" max="14" step="1" value="4" oninput="syncMcFromSlider(this.value)">
+                  <input type="number" id="number-mc-demo" min="2" max="14" step="1" value="4" aria-label="Marginal cost numeric input" style="max-width:84px;" oninput="syncMcFromNumber(this.value)">
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table class="econ-table" aria-label="Continuous monopoly calculated outcomes">
+                  <thead>
+                    <tr>
+                      <th>Outcome Metric</th>
+                      <th class="num">Value</th>
+                    </tr>
+                  </thead>
+                  <tbody id="continuous-stats-body">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="prose" style="font-size:0.875rem; color:var(--on-surface-variant);" id="continuous-intuition-note">
+                <!-- Populated by JS -->
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Discrete Example & Implications (Slides 14-16) -->
+        <div class="two-col-asymmetric">
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">DISCRETE SCHEDULE · SLIDES 14–15</span>
+              <span class="slide-pill">Slides 14–15</span>
+            </div>
+            <h3 class="sub-heading">Discrete Profit Maximization (MC = $4)</h3>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+              Expand output as long as <strong>MR ≥ MC ($4)</strong>. Notice at Q = 3, MR = $5 ≥ $4 (produce); at Q = 4, MR = $3 &lt; $4 (stop). Optimal: <strong>Q* = 3, P* = $7</strong>.
+            </p>
+            <div class="table-wrap" style="margin-top:var(--space-sm);">
+              <table class="econ-table" aria-label="Lecture discrete monopoly revenue schedule">
+                <thead>
+                  <tr>
+                    <th class="num">Q</th>
+                    <th class="num">P ($)</th>
+                    <th class="num">TR ($)</th>
+                    <th class="num">MR ($/unit)</th>
+                    <th>Decision (MC=4)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class="num">0</td><td class="num">10</td><td class="num">0</td><td class="num">—</td><td>Baseline</td></tr>
+                  <tr><td class="num">1</td><td class="num">9</td><td class="num">9</td><td class="num">9</td><td>MR &ge; 4 (Expand)</td></tr>
+                  <tr><td class="num">2</td><td class="num">8</td><td class="num">16</td><td class="num">7</td><td>MR &ge; 4 (Expand)</td></tr>
+                  <tr class="row-optimal"><td class="num">3</td><td class="num">7</td><td class="num">21</td><td class="num">5</td><td>MR &ge; 4 (Optimal Q*, P*)</td></tr>
+                  <tr><td class="num">4</td><td class="num">6</td><td class="num">24</td><td class="num">3</td><td>MR &lt; 4 (Stop)</td></tr>
+                  <tr><td class="num">5</td><td class="num">5</td><td class="num">25</td><td class="num">1</td><td>MR &lt; 4</td></tr>
+                  <tr class="row-efficient"><td class="num">6</td><td class="num">4</td><td class="num">24</td><td class="num">-1</td><td>P = MC (Efficient Q)</td></tr>
+                  <tr><td class="num">7</td><td class="num">3</td><td class="num">21</td><td class="num">-3</td><td>P &lt; MC</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="figure-card" style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="index-num">IMPLICATIONS · SLIDE 16</span>
+              <span class="slide-pill">Slide 16</span>
+            </div>
+            <h3 class="sub-heading">Two Key Structural Implications</h3>
+            <div class="aside-box">
+              <strong>1. A Monopoly Has No Supply Curve</strong>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                A competitive firm's supply curve links each price uniquely to quantity (P = MC). A monopolist's output depends on the <em>shape of demand</em> (via MR), not an independent cost rule—two different demand curves with the same MC can produce the same Q* at completely different prices.
+              </p>
+            </div>
+            <div class="aside-box">
+              <strong>2. Positive Long-Run Economic Profit</strong>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                Because barriers to entry block new rivals from entering the market, monopoly profit is not competed away in the long run.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Allocative Efficiency & Price Regulation -->
+      <section id="sec-efficiency" class="section-block" aria-labelledby="sec4-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 04</span>
+            <span class="dossier-meta">Allocative Efficiency &amp; Price Regulation</span>
+          </div>
+          <span class="slide-pill">Slides 17–22</span>
+        </div>
+
+        <div class="section-title-row">
+          <div class="section-heading-group">
+            <h2 id="sec4-heading" class="section-heading">Why Monopoly Underproduces—and How Ceilings Reverse It</h2>
+            <p class="section-lead">Between Q_M and Q_C, consumers' marginal benefit (demand) exceeds marginal cost, creating deadweight loss. A well-targeted price ceiling removes the incentive to restrict output.</p>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-sec-efficiency" aria-pressed="false" onclick="toggleSectionMastered('sec-efficiency')">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <div class="two-col-equal">
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">MARKET COMPARISON · SLIDES 17–19</span>
+              <span class="slide-pill">Slides 17–19</span>
+            </div>
+            <h3 class="sub-heading">Perfect Competition vs. Monopoly</h3>
+            <div class="table-wrap" style="margin-top:var(--space-md);">
+              <table class="econ-table" aria-label="Comparison of market outcomes between Perfect Competition and Monopoly">
+                <thead>
+                  <tr>
+                    <th>Market Outcome</th>
+                    <th>Perfect Competition</th>
+                    <th>Single-Price Monopoly</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Equilibrium Rule</strong></td><td>P = MR = MC</td><td>P &gt; MR = MC</td></tr>
+                  <tr><td><strong>Price</strong></td><td>Lower (P_C)</td><td>Higher (P_M &gt; P_C)</td></tr>
+                  <tr><td><strong>Quantity</strong></td><td>Higher (Q_C)</td><td>Lower (Q_M &lt; Q_C)</td></tr>
+                  <tr><td><strong>Consumer Surplus</strong></td><td>Higher</td><td>Lower</td></tr>
+                  <tr><td><strong>Producer Surplus</strong></td><td>Lower</td><td>Higher</td></tr>
+                  <tr><td><strong>Social Surplus</strong></td><td>Maximized</td><td>Lower (Underproduction)</td></tr>
+                  <tr><td><strong>Deadweight Loss</strong></td><td>None ($0)</td><td>Positive (DWL &gt; 0)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Interactive Price Ceiling Regulator (Slides 20-22) -->
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">PRICE REGULATION SIMULATOR · SLIDES 20–21</span>
+              <span class="slide-pill">Slides 20–22</span>
+            </div>
+            <h3 class="sub-heading">Discrete Price Ceiling Test (MC = $4)</h3>
+            <p style="font-size:0.9rem; color:var(--on-surface-variant); margin-top:var(--space-xs);">
+              Compare the unregulated outcome on the lecture discrete schedule against a government price ceiling at <strong>$5</strong> (Slide 21) or <strong>$4</strong> (allocative efficiency).
+            </p>
+            <div class="exam-selector-bar" style="margin-top:var(--space-sm); margin-bottom:var(--space-md);">
+              <button type="button" class="btn btn-secondary active-tab" id="ceil-btn-none" onclick="setCeilingDemo('none')">Unregulated</button>
+              <button type="button" class="btn btn-secondary" id="ceil-btn-5" onclick="setCeilingDemo('5')">Ceiling at $5</button>
+              <button type="button" class="btn btn-secondary" id="ceil-btn-4" onclick="setCeilingDemo('4')">Ceiling at $4 (MC)</button>
+            </div>
+            <div id="ceiling-demo-output">
+              <!-- Populated by JS -->
+            </div>
+            <div class="aside-box" style="margin-top:var(--space-md);">
+              <span class="index-num">NATURAL MONOPOLY DILEMMA · SLIDE 22</span>
+              <p style="margin:var(--space-xs) 0 0; font-size:0.875rem;">
+                For a natural monopoly, ATC is declining so <strong>MC &lt; ATC</strong>. Setting a ceiling at <strong>P = MC</strong> causes economic losses (requiring a government subsidy), so regulators often compromise at <strong>Average Cost Pricing (P = ATC)</strong> where the firm breaks even.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Price Discrimination -->
+      <section id="sec-price-disc" class="section-block" aria-labelledby="sec5-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Section 05</span>
+            <span class="dossier-meta">Price Discrimination &amp; Market Segmentation</span>
+          </div>
+          <span class="slide-pill">Slides 23–33</span>
+        </div>
+
+        <div class="section-title-row">
+          <div class="section-heading-group">
+            <h2 id="sec5-heading" class="section-heading">Charging Different Prices Not Explained by Cost</h2>
+            <p class="section-lead">By segmenting buyers with different willingness to pay, a monopolist captures more consumer surplus and often expands output—provided low-price buyers cannot resell to high-price buyers.</p>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-sec-price-disc" aria-pressed="false" onclick="toggleSectionMastered('sec-price-disc')">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <div class="card-grid">
+          <div class="figure-card">
+            <span class="index-num">CONDITION 01 · SLIDE 24</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Market Power</h3>
+            <p style="margin-bottom:0;">The firm must have the ability to influence price rather than acting as a price taker.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">CONDITION 02 · SLIDE 24</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Different Demand / WTP</h3>
+            <p style="margin-bottom:0;">Identifiable buyer groups must differ in willingness to pay or price elasticity of demand.</p>
+          </div>
+          <div class="figure-card">
+            <span class="index-num">CONDITION 03 · SLIDES 24 &amp; 31</span>
+            <h3 class="sub-heading" style="margin-top:var(--space-xs);">Prevent Resale (Arbitrage)</h3>
+            <p style="margin-bottom:0;">Low-price buyers must be prevented from reselling the product to high-price buyers, which would collapse the high-price segment.</p>
+          </div>
+        </div>
+
+        <div class="two-col-asymmetric">
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">THIRD-DEGREE OPTIMIZATION · SLIDES 25–30</span>
+              <span class="slide-pill">Slides 25–30</span>
+            </div>
+            <h3 class="sub-heading">Segment Rule: MR₁ = MR₂ = MC</h3>
+            <p style="margin-top:var(--space-sm);">
+              The firm treats each identifiable group as a separate market, finding profit-maximizing quantity where marginal revenue equals marginal cost in each group, then setting each group's price from its own demand schedule:
+            </p>
+            <ul style="margin:var(--space-sm) 0; padding-left:1.25rem; display:flex; flex-direction:column; gap:var(--space-xs);">
+              <li><strong>Less elastic demand / Higher WTP:</strong> Charged a <strong>higher price</strong> (captures consumer surplus).</li>
+              <li><strong>More elastic demand / Lower WTP:</strong> Charged a <strong>lower price</strong> (above MC, expanding sales).</li>
+            </ul>
+            <div class="formula-badge">Lecture Case (Slide 27, MC=$4, TFC=$5): Single Price Profit = $4 &rarr; PD Profit = $7</div>
+          </div>
+
+          <div class="figure-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="index-num">RESALE PREVENTION · SLIDES 31–33</span>
+              <span class="slide-pill">Slides 31–33</span>
+            </div>
+            <h3 class="sub-heading">Why Services Segment Better Than Goods</h3>
+            <div class="table-wrap" style="margin-top:var(--space-sm);">
+              <table class="econ-table" aria-label="Services vs physical goods resale comparison">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Services</th>
+                    <th>Physical Products</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Identity Check</strong></td><td>Verified at entry or use</td><td>Easily transferred after purchase</td></tr>
+                  <tr><td><strong>Examples</strong></td><td>Airlines, cinema, transit, concerts</td><td>Phones, groceries, textbooks</td></tr>
+                  <tr><td><strong>Resale Risk</strong></td><td>Low when tickets are named</td><td>High without restrictions</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="font-size:0.875rem; color:var(--on-surface-variant); margin-top:var(--space-sm); margin-bottom:0;">
+              <strong>Airline example (Slide 32):</strong> Last-minute business travelers (inelastic, high WTP) pay high fares; leisure travelers booking months ahead (elastic, lower WTP) pay discounted fares. Named tickets prevent arbitrage.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: Problem Set 5 Guided Walkthroughs -->
+      <section id="sec-ps5" class="section-block" aria-labelledby="sec6-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Problem Set 5</span>
+            <span class="dossier-meta">The BlueGrey Concert · Questions 2 &amp; 3</span>
+          </div>
+          <span class="slide-pill">Guided Walkthrough &amp; Labs</span>
+        </div>
+
+        <div class="section-title-row">
+          <div class="section-heading-group">
+            <h2 id="sec6-heading" class="section-heading">Problem Set 5: Guided Walkthroughs &amp; Interactive Schedule Lab</h2>
+            <p class="section-lead">Work through Questions 2 and 3 interactively. Test your own Revenue &amp; Marginal Revenue numbers before revealing the complete Step-by-Step Solution.</p>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-sec-ps5" aria-pressed="false" onclick="toggleSectionMastered('sec-ps5')">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <!-- PS5 Question 2 -->
+        <div class="figure-card" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-md);">
+            <div>
+              <span class="index-num">QUESTION 2 · SINGLE-PRICE MONOPOLY &amp; REGULATION</span>
+              <h3 class="sub-heading">The BlueGrey Concert at City Coliseum</h3>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="slide-pill">Capacity: 6,000 seats</span>
+              <span class="slide-pill">Fixed Cost: $1.5m</span>
+              <span class="slide-pill">MC = $0 (&infin; &gt; 6k)</span>
+            </div>
+          </div>
+
+          <div class="two-col-asymmetric">
+            <div>
+              <p class="prose" style="margin-bottom:var(--space-sm);">
+                The organizer sells in discrete groups of 1,000 viewers (all or none). Reservation prices:
+                <strong>A ($900)</strong>, <strong>B ($800)</strong>, <strong>C ($700)</strong>, <strong>D ($600)</strong>, <strong>E ($500)</strong>, <strong>F ($400)</strong>.
+              </p>
+              <div class="aside-box">
+                <span class="index-num">VERIFICATION CHECK · PART (A)</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  Enter <strong>Price ($)</strong>, <strong>Total Revenue ($k)</strong>, and <strong>Marginal Revenue ($/ticket)</strong> in the table, then click <em>Verify My Numbers</em>—or click <em>Fill Solution</em> to inspect the complete derivation.
+                </p>
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-sm); align-items:end; justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" onclick="verifyPs5Q2Table()">Verify My Numbers</button>
+              <button type="button" class="btn btn-secondary" onclick="fillPs5Q2Table()">Fill Solution</button>
+              <button type="button" class="btn btn-secondary" onclick="clearPs5Q2Table()">Clear</button>
+            </div>
+          </div>
+
+          <div id="ps5-q2-feedback" class="export-status" aria-live="polite" style="min-height:1.4em;"></div>
+
+          <div class="table-wrap">
+            <table class="econ-table" aria-label="Problem Set 5 Question 2 interactive single-price table">
+              <thead>
+                <tr>
+                  <th class="num">Quantity (tickets)</th>
+                  <th class="num">Price ($)</th>
+                  <th class="num">Total Revenue ($k)</th>
+                  <th class="num">Marginal Revenue ($/ticket)</th>
+                  <th>Marginal Check (MC = $0)</th>
+                </tr>
+              </thead>
+              <tbody id="ps5-q2-tbody">
+                <!-- Interactive rows rendered by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- PS5 Q2 Parts (b)-(f) Interactive Ceiling Toggle + Walkthroughs -->
+          <div class="figure-card" style="background:var(--surface-container);">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-md);">
+              <div>
+                <span class="index-num">PARTS (E) &amp; (F) INTERACTIVE COMPARISON</span>
+                <h4 style="margin:0; font-family:var(--font-headline); font-size:1.15rem;">Unregulated Single Price vs. $350 Price Ceiling</h4>
+              </div>
+              <div class="exam-selector-bar">
+                <button type="button" class="btn btn-secondary active-tab" id="ps5-ceil-off" onclick="togglePs5Ceiling(false)">Unregulated ($500)</button>
+                <button type="button" class="btn btn-secondary" id="ps5-ceil-on" onclick="togglePs5Ceiling(true)">$350 Price Ceiling</button>
+              </div>
+            </div>
+            <div id="ps5-ceiling-panel">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <details class="walkthrough-box" open>
+            <summary>
+              <span>Step-by-Step Solution: Problem Set 5 Question 2 (Parts a–f)</span>
+              <span class="index-num">EXPAND / COLLAPSE</span>
+            </summary>
+            <div class="card-grid">
+              <div class="aside-box">
+                <span class="index-num">PART (A) · REVENUE SCHEDULE</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  To sell <em>Q</em> tickets at one price, charge the lowest-valuing included group's WTP. E.g., for Q = 2,000 (Groups A &amp; B), P = $800, TR = $1,600k, and MR = ($1,600k − $900k)/1,000 = <strong>$700/ticket</strong>.
+                </p>
+              </div>
+              <div class="aside-box">
+                <span class="index-num">PART (B) · PROFIT MAXIMIZATION</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  Expand while <strong>MR &ge; MC ($0)</strong>. At Q = 5,000, MR = $100 &ge; $0 (sell). At Q = 6,000, MR = −$100 &lt; $0 (do not sell). Optimal: <strong>Q* = 5,000 tickets</strong> at <strong>P* = $500</strong> (Profit = $2.5m − $1.5m = $1.0m).
+                </p>
+              </div>
+              <div class="aside-box">
+                <span class="index-num">PART (C) · ALLOCATIVE EFFICIENCY</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  Social surplus is maximized where <strong>MSB &ge; MSC</strong>. Up to 6,000 seats, MSC = $0 and Group F's MSB = $400 &gt; $0. Beyond 6,000, MSC = &infin;. Efficient level: <strong>6,000 tickets (full capacity)</strong>. Organizer underproduces by 1,000 seats.
+                </p>
+              </div>
+              <div class="aside-box">
+                <span class="index-num">PART (D) · ECONOMIC INTUITION</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  Selling to Group F yields an <strong>Output Gain</strong> of +1,000 &times; $400 = +$400k, but forces a <strong>Price Loss</strong> of 5,000 &times; (−$100) = −$500k on earlier buyers. Net &Delta;TR = −$100k (MR = −$100 &lt; MC = $0), so the monopolist leaves 1,000 seats empty.
+                </p>
+              </div>
+              <div class="aside-box">
+                <span class="index-num">PART (E) · $350 PRICE CEILING</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  P = min{demand P, $350} = $350 for all Q up to 6,000. Thus TR rises by $350k per 1,000 tickets, giving <strong>MR = $350/ticket &ge; MC ($0)</strong> across all units. Organizer expands to full capacity: <strong>Q* = 6,000</strong> at <strong>P* = $350</strong> (Profit = $2.1m − $1.5m = $600k).
+                </p>
+              </div>
+              <div class="aside-box">
+                <span class="index-num">PART (F) · VS. PERFECT COMPETITION</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  <strong>Opposite direction!</strong> Under perfect competition, firms are price takers (P = MC), so a binding ceiling pushes P below MC and <em>reduces</em> Q supplied. Under monopoly, the ceiling eliminates the ability to raise price by cutting output, so Q <em>expands</em> from 5k to 6k and eliminates DWL.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- PS5 Question 3 -->
+        <div class="figure-card" style="display:flex; flex-direction:column; gap:var(--space-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-md);">
+            <div>
+              <span class="index-num">QUESTION 3 · THIRD-DEGREE PRICE DISCRIMINATION</span>
+              <h3 class="sub-heading">BlueGrey Concert: Elderly vs. Working-Age Adult Segments</h3>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">
+              <span class="slide-pill">Elderly: C ($700), D ($600), F ($400)</span>
+              <span class="slide-pill">Adults: A ($900), B ($800), E ($500)</span>
+            </div>
+          </div>
+
+          <div class="two-col-equal">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+                <h4 style="margin:0; font-family:var(--font-headline);">Elderly Market (Age &gt; 65)</h4>
+                <span class="index-num">GROUPS C, D, F</span>
+              </div>
+              <div class="table-wrap">
+                <table class="econ-table" aria-label="Problem Set 5 Question 3 Elderly Market Schedule">
+                  <thead>
+                    <tr>
+                      <th class="num">Q</th>
+                      <th class="num">P ($)</th>
+                      <th class="num">TR ($k)</th>
+                      <th class="num">MR ($/tkt)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="num">1,000</td><td class="num">700</td><td class="num">700k</td><td class="num">700</td></tr>
+                    <tr><td class="num">2,000</td><td class="num">600</td><td class="num">1,200k</td><td class="num">500</td></tr>
+                    <tr class="row-optimal"><td class="num">3,000</td><td class="num">400</td><td class="num">1,200k</td><td class="num">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.875rem; margin-top:var(--space-sm); margin-bottom:0;">
+                <strong>Segment Optimum:</strong> At Q = 3,000, MR = $0 = MC. Since the organizer sells when MR = MC, <strong>Q_E* = 3,000</strong> at <strong>P_E* = $400</strong>.
+              </p>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+                <h4 style="margin:0; font-family:var(--font-headline);">Working-Age Adult Market</h4>
+                <span class="index-num">GROUPS A, B, E</span>
+              </div>
+              <div class="table-wrap">
+                <table class="econ-table" aria-label="Problem Set 5 Question 3 Adult Market Schedule">
+                  <thead>
+                    <tr>
+                      <th class="num">Q</th>
+                      <th class="num">P ($)</th>
+                      <th class="num">TR ($k)</th>
+                      <th class="num">MR ($/tkt)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="num">1,000</td><td class="num">900</td><td class="num">900k</td><td class="num">900</td></tr>
+                    <tr class="row-optimal"><td class="num">2,000</td><td class="num">800</td><td class="num">1,600k</td><td class="num">700</td></tr>
+                    <tr><td class="num">3,000</td><td class="num">500</td><td class="num">1,500k</td><td class="num">-100</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.875rem; margin-top:var(--space-sm); margin-bottom:0;">
+                <strong>Segment Optimum:</strong> At Q = 2,000, MR = $700 &ge; $0; at Q = 3,000, MR = −$100 &lt; $0. Thus <strong>Q_A* = 2,000</strong> at <strong>P_A* = $800</strong>.
+              </p>
+            </div>
+          </div>
+
+          <!-- Counterintuitive Welfare Comparison -->
+          <div class="callout-warning">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-xs);">
+              <strong>Economic Intuition Spotlight: Why Deadweight Loss Rises Under Price Discrimination</strong>
+              <span class="index-num">PART (E) INSIGHT</span>
+            </div>
+            <p class="prose" style="max-width:none; font-size:0.9375rem;">
+              Total tickets sold stays at <strong>5,000</strong> (3,000 elderly + 2,000 adults), while profit jumps by <strong>+$300,000</strong> (from $1.0m to $1.3m). Yet notice <em>who</em> is left unserved: Single-price monopoly excludes <strong>Group F (WTP = $400)</strong>, creating DWL = $400 &times; 1,000 = <strong>$400,000</strong>. Price discrimination excludes <strong>Group E (WTP = $500)</strong>, creating DWL = $500 &times; 1,000 = <strong>$500,000</strong>. Because 1,000 tickets are misallocated from higher-valuing Group E to lower-valuing Group F, <strong>deadweight loss increases by $100,000!</strong>
+            </p>
+          </div>
+
+          <details class="walkthrough-box">
+            <summary>
+              <span>Step-by-Step Solution: Problem Set 5 Question 3 (Parts c, d, e &amp; f)</span>
+              <span class="index-num">EXPAND / COLLAPSE</span>
+            </summary>
+            <div class="card-grid">
+              <div class="aside-box">
+                <span class="index-num">PART (C) · PRICE &amp; QUANTITY COMPARISON</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  Adult price (<strong>$800</strong>) is higher than the single price ($500); Elderly price (<strong>$400</strong>) is lower. Total quantity is unchanged at <strong>5,000</strong> (3k + 2k). Consistent with theory: higher price to high-WTP buyers, lower price to lower-WTP buyers.
+                </p>
+              </div>
+              <div class="aside-box">
+                <span class="index-num">PART (D) · PROFIT COMPARISON</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  Single-Price Profit = $2,500k − $1,500k = <strong>$1.0m</strong>.<br>
+                  Price Discrimination Profit = ($1,200k + $1,600k) − $1,500k = <strong>$1.3m</strong>.<br>
+                  Gain: <strong>+$300,000</strong> by capturing more consumer surplus.
+                </p>
+              </div>
+              <div class="aside-box">
+                <span class="index-num">PART (F) · UNEXPLORED CONDITION &amp; REMEDY</span>
+                <p style="margin:var(--space-xs) 0 0; font-size:0.9rem;">
+                  <strong>Prevention of Resale (Arbitrage):</strong> Elderly buyers paying $400 must be stopped from reselling to adults charged $800. <strong>Resolutions:</strong> (1) Verify age/ID (Senior Citizen Card or HKID) at venue gates; (2) Issue named, non-transferable digital tickets.
+                </p>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- SECTION 7: Past Final Exam Explorer -->
+      <section id="sec-exams" class="section-block" aria-labelledby="sec7-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Past Final Exams</span>
+            <span class="dossier-meta">Seven Semesters · Question 3 Interactive Explorer</span>
+          </div>
+          <span class="slide-pill">221 · 222 · 231 · 232 · 242 · 251 · 252</span>
+        </div>
+
+        <div class="section-title-row">
+          <div class="section-heading-group">
+            <h2 id="sec7-heading" class="section-heading">Past Final Exam Monopoly Explorer</h2>
+            <p class="section-lead">Switch between all seven past AF1605 final exam monopoly questions (2022/23 through 2025/26). Every paper includes full schedules, highlighted optimal choices, and step-by-step explanations.</p>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-sec-exams" aria-pressed="false" onclick="toggleSectionMastered('sec-exams')">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <div class="exam-selector-bar" id="exam-selector-bar" role="tablist" aria-label="Select past examination paper">
+          <button type="button" class="exam-tab-btn active" id="exam-btn-252" onclick="selectExam('252')">
+            <span class="exam-tab-code">252 (2025/26 S2)</span>
+            <span>Ms. Lam Yoga</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="exam-btn-251" onclick="selectExam('251')">
+            <span class="exam-tab-code">251 (2025/26 S1)</span>
+            <span>Mr. Chau Textbook</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="exam-btn-242" onclick="selectExam('242')">
+            <span class="exam-tab-code">242 (2024/25 S2)</span>
+            <span>Wong's Furniture</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="exam-btn-232" onclick="selectExam('232')">
+            <span class="exam-tab-code">232 (2023/24 S2)</span>
+            <span>Miami Football</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="exam-btn-231" onclick="selectExam('231')">
+            <span class="exam-tab-code">231 (2023/24 S1)</span>
+            <span>Ms. Wong Fitness</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="exam-btn-222" onclick="selectExam('222')">
+            <span class="exam-tab-code">222 (2022/23 S2)</span>
+            <span>Chan's Baker</span>
+          </button>
+          <button type="button" class="exam-tab-btn" id="exam-btn-221" onclick="selectExam('221')">
+            <span class="exam-tab-code">221 (2022/23 S1)</span>
+            <span>Coliseum Singer</span>
+          </button>
+        </div>
+
+        <div class="figure-card" id="exam-detail-container" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- SECTION 8: Self-Check Mastery Quiz -->
+      <section id="sec-quiz" class="section-block" aria-labelledby="sec8-heading">
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">Verification Check</span>
+            <span class="dossier-meta">Five Diagnostic Concept Checks</span>
+          </div>
+          <span class="slide-pill" id="quiz-score-pill">0 / 5 Correct</span>
+        </div>
+
+        <div class="section-title-row">
+          <div class="section-heading-group">
+            <h2 id="sec8-heading" class="section-heading">Self-Check Mastery Quiz</h2>
+            <p class="section-lead">Test your mastery of common Topic 7 pitfalls before wrapping up your review.</p>
+          </div>
+          <button type="button" class="mastery-btn" id="mastery-sec-quiz" aria-pressed="false" onclick="toggleSectionMastered('sec-quiz')">
+            Mark Reviewed
+          </button>
+        </div>
+
+        <div id="quiz-container" style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </section>
+
+      <!-- Source Attribution Footer -->
+      <footer style="border-top: var(--section-rule); padding-top: var(--space-md); color: var(--on-surface-variant); font-size: 0.875rem;">
+        <p style="margin:0;">
+          <strong>Sources:</strong> AF1605 Introduction to Economics — Topic 7 Monopoly Handout (Slides 1–33), Problem Set 5 &amp; Solutions, and Past Final Examination Papers (Sessions 2022/23 S1, 2022/23 S2, 2023/24 S1, 2023/24 S2, 2024/25 S2, 2025/26 S1, and 2025/26 S2).
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* =========================================================================
+       1. STATE & PERSISTENCE (via notebookAppApi)
+       ========================================================================= */
+    const SECTION_IDS = [
+      'mind-map',
+      'sec-foundations',
+      'sec-barriers',
+      'sec-single-price',
+      'sec-efficiency',
+      'sec-price-disc',
+      'sec-ps5',
+      'sec-exams',
+      'sec-quiz'
+    ];
+
+    const TRACKED_SECTIONS = [
+      'sec-foundations',
+      'sec-barriers',
+      'sec-single-price',
+      'sec-efficiency',
+      'sec-price-disc',
+      'sec-ps5',
+      'sec-exams',
+      'sec-quiz'
+    ];
+
+    let appState = {
+      masteredSections: [],
+      activeMindMapBranch: 1,
+      activeExam: '252',
+      mcDemo: 4,
+      nmFirms: 1,
+      ceilDemo: 'none',
+      ps5CeilOn: false,
+      quizAnswers: {}
+    };
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Safe fallback when viewed offline outside host
+      }
+    }
+
+    /* =========================================================================
+       2. MIND MAP DATA & INTERACTION
+       ========================================================================= */
+    const MINDMAP_BRANCHES = {
+      1: {
+        num: `BRANCH 01`,
+        title: `Monopoly Foundations & Market Power`,
+        slides: `Slides 1–5`,
+        target: `#sec-foundations`,
+        summary: `A pure monopoly is the sole seller of a good with no close substitutes. Facing the downward-sloping market demand curve, it acts as a price-maker—though every feasible (P, Q) pair must stay on demand.`,
+        formulas: [`Markup = P − MC > 0`, `Fewer substitutes → Less elastic demand → Higher markup`],
+        bullets: [
+          `Only seller; firm supply IS market supply.`,
+          `Cannot pick P and Q independently (constrained by demand).`,
+          `Ability of consumers to switch limits monopoly markup.`
+        ]
+      },
+      2: {
+        num: `BRANCH 02`,
+        title: `Barriers to Entry & Natural Monopoly`,
+        slides: `Slides 6–9`,
+        target: `#sec-barriers`,
+        summary: `Positive long-run economic profit persists only because barriers block entry. When economies of scale span the whole relevant market demand, a single natural monopoly produces at lower ATC than multiple firms.`,
+        formulas: [`ATC(1 firm) < ATC(2+ firms) across market demand`],
+        bullets: [
+          `Four barriers: Essential inputs, Legal barriers (patents/licences), Network economies, Economies of scale.`,
+          `Network economies create two-sided platform moats.`,
+          `Natural monopolies (water, electricity, rail) minimize duplicate fixed infrastructure.`
+        ]
+      },
+      3: {
+        num: `BRANCH 03`,
+        title: `Single-Price Monopoly`,
+        slides: `Slides 10–16`,
+        target: `#sec-single-price`,
+        summary: `To sell an extra unit under uniform pricing, the monopolist must cut price on all units. Because the Price Loss offsets part of the Output Gain, MR lies strictly below Demand.`,
+        formulas: [`MR(Q*) = MC(Q*) (Discrete: MR ≥ MC)`, `P = a − bQ ⇒ MR = a − 2bQ`],
+        bullets: [
+          `Output Effect (+) minus Price Effect (−) = Marginal Revenue.`,
+          `Step 1: Find Q* where MR = MC; Step 2: Read P* from Demand.`,
+          `No supply curve exists; positive long-run profit persists.`
+        ]
+      },
+      4: {
+        num: `BRANCH 04`,
+        title: `Allocative Efficiency & Price Regulation`,
+        slides: `Slides 17–22`,
+        target: `#sec-efficiency`,
+        summary: `Because P > MR = MC at Q_M, the monopolist leaves mutually beneficial units (where MB > MC) unproduced, creating Deadweight Loss. A price ceiling below P_M removes price-raising power and expands output.`,
+        formulas: [`Underproduction: Q_M < Q_C`, `Ceiling Rule: P = min{Demand P, Ceiling}`],
+        bullets: [
+          `DWL measures forgone social surplus between Q_M and Q_C.`,
+          `Price ceiling raises MR to the capped price, expanding Q toward Q_C.`,
+          `Natural monopoly dilemma: P = MC requires subsidy; P = AC breaks even.`
+        ]
+      },
+      5: {
+        num: `BRANCH 05`,
+        title: `Price Discrimination`,
+        slides: `Slides 23–33`,
+        target: `#sec-price-disc`,
+        summary: `Charging different prices to different buyer groups without cost differences lets the firm capture more consumer surplus and boost profit—provided resale between groups is blocked.`,
+        formulas: [`MR₁ = MR₂ = MC`, `3 Conditions: Market Power + Different WTP + No Resale`],
+        bullets: [
+          `Higher price to less elastic / high-WTP buyers; lower price to elastic / low-WTP buyers.`,
+          `Often expands output and reduces DWL, though discrete misallocation can raise DWL (PS5 Q3!).`,
+          `Services (ID checks, named tickets) prevent resale better than physical goods.`
+        ]
+      }
+    };
+
+    function selectMindMapBranch(branchId) {
+      appState.activeMindMapBranch = branchId;
+      for (let i = 1; i <= 5; i++) {
+        const box = document.getElementById(`mm-box-${i}`);
+        const line = document.getElementById(`mm-line-${i}`);
+        const btn = document.getElementById(`mm-btn-${i}`);
+        const isActive = i === branchId;
+        if (box) {
+          box.setAttribute(`fill`, isActive ? `var(--secondary-soft)` : `var(--surface-container-low)`);
+          box.setAttribute(`stroke`, isActive ? `var(--secondary)` : `var(--outline-variant)`);
+          box.setAttribute(`stroke-width`, isActive ? `2` : `1.5`);
+        }
+        if (line) {
+          line.setAttribute(`stroke`, isActive ? `var(--data-1)` : `var(--data-context)`);
+          line.setAttribute(`stroke-width`, isActive ? `2.5` : `2`);
+        }
+        if (btn) {
+          btn.classList.toggle(`active`, isActive);
+        }
+      }
+
+      const data = MINDMAP_BRANCHES[branchId];
+      const panel = document.getElementById(`mm-detail-panel`);
+      if (!panel || !data) return;
+
+      const formulasHtml = data.formulas.map(f => `<div class="formula-badge">${f}</div>`).join(``);
+      const bulletsHtml = data.bullets.map(b => `<li>${b}</li>`).join(``);
+
+      panel.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+            <span class="index-num">${data.num}</span>
+            <span class="slide-pill">${data.slides}</span>
+          </div>
+          <h3 class="sub-heading">${data.title}</h3>
+          <p style="margin:0; font-size:0.9375rem;">${data.summary}</p>
+          <div style="display:flex; flex-direction:column; gap:var(--space-xs); margin-top:var(--space-xs);">
+            ${formulasHtml}
+          </div>
+          <ul style="margin:var(--space-xs) 0 0; padding-left:1.2rem; font-size:0.9rem; color:var(--on-surface-variant); display:flex; flex-direction:column; gap:var(--space-xs);">
+            ${bulletsHtml}
+          </ul>
+        </div>
+        <div>
+          <a href="${data.target}" class="btn btn-primary" style="width:100%;">Jump to Section</a>
+        </div>
+      `;
+      saveAppState();
+    }
+
+    /* =========================================================================
+       3. NATURAL MONOPOLY SIMULATOR (Section 2)
+       ========================================================================= */
+    function setNaturalMonopolyFirms(n) {
+      appState.nmFirms = n;
+      [1, 2, 4].forEach(k => {
+        const b = document.getElementById(`nm-btn-${k}`);
+        if (b) b.classList.toggle(`active-tab`, k === n);
+      });
+
+      const totalMarketQ = 120000;
+      const fixedCostPerFirm = 12000000; // $12m
+      const vcPerUnit = 20;
+      const qPerFirm = totalMarketQ / n;
+      const afc = fixedCostPerFirm / qPerFirm;
+      const atc = afc + vcPerUnit;
+      const industryCost = n * fixedCostPerFirm + totalMarketQ * vcPerUnit;
+
+      const tbody = document.getElementById(`nm-table-body`);
+      if (tbody) {
+        tbody.innerHTML = `
+          <tr><td>Firms in Market</td><td class="num">${n}</td></tr>
+          <tr><td>Households Served per Firm</td><td class="num">${qPerFirm.toLocaleString()}</td></tr>
+          <tr><td>Fixed Grid Cost per Firm</td><td class="num">$12,000,000</td></tr>
+          <tr><td>Average Fixed Cost (AFC)</td><td class="num">$${afc.toFixed(0)} / household</td></tr>
+          <tr><td>Variable Cost (MC)</td><td class="num">$${vcPerUnit} / household</td></tr>
+          <tr class="row-optimal"><td><strong>Average Total Cost (ATC)</strong></td><td class="num"><strong>$${atc.toFixed(0)} / household</strong></td></tr>
+          <tr><td>Total Industry Cost</td><td class="num">$${(industryCost / 1000000).toFixed(1)} million</td></tr>
+        `;
+      }
+
+      const exp = document.getElementById(`nm-explanation`);
+      if (exp) {
+        if (n === 1) {
+          exp.innerHTML = `<strong>Natural Monopoly Outcome:</strong> One provider spreads the $12m infrastructure cost across all 120,000 households, minimizing ATC to <strong>$${atc}/household</strong> ($14.4m total cost).`;
+        } else {
+          exp.innerHTML = `<strong>Duplicate Infrastructure Penalty:</strong> Splitting the market among ${n} firms forces ${n} separate grid builds. Each firm serves only ${qPerFirm.toLocaleString()} households, driving ATC up to <strong>$${atc}/household</strong> and wasting $${(n - 1) * 12}m in duplicate fixed costs.`;
+        }
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       4. CONTINUOUS MONOPOLY INTERACTIVE SVG (Section 3)
+       ========================================================================= */
+    function syncMcFromSlider(val) {
+      const numEl = document.getElementById(`number-mc-demo`);
+      if (numEl) numEl.value = val;
+      updateContinuousMonopolyChart(Number(val));
+    }
+
+    function syncMcFromNumber(val) {
+      let v = Number(val);
+      if (Number.isNaN(v)) return;
+      if (v < 2) v = 2;
+      if (v > 14) v = 14;
+      const sliderEl = document.getElementById(`slider-mc-demo`);
+      if (sliderEl) sliderEl.value = v;
+      updateContinuousMonopolyChart(v);
+    }
+
+    function updateContinuousMonopolyChart(mc) {
+      appState.mcDemo = mc;
+      // Demand: P = 20 - 2Q; MR: 20 - 4Q
+      const qM = (20 - mc) / 4;
+      const pM = 20 - 2 * qM;
+      const qC = (20 - mc) / 2;
+      const pC = mc;
+      const markup = pM - mc;
+      const cs = 0.5 * (20 - pM) * qM;
+      const ps = (pM - mc) * qM;
+      const dwl = 0.5 * (pM - mc) * (qC - qM);
+
+      const tbody = document.getElementById(`continuous-stats-body`);
+      if (tbody) {
+        tbody.innerHTML = `
+          <tr class="row-optimal"><td>Monopoly Quantity (Q*)</td><td class="num">${qM.toFixed(2)} units</td></tr>
+          <tr class="row-optimal"><td>Monopoly Price (P*)</td><td class="num">$${pM.toFixed(2)}</td></tr>
+          <tr><td>Markup (P* − MC)</td><td class="num">$${markup.toFixed(2)}</td></tr>
+          <tr class="row-efficient"><td>Allocative Efficient Q (P = MC)</td><td class="num">${qC.toFixed(2)} units</td></tr>
+          <tr><td>Consumer Surplus (CS)</td><td class="num">$${cs.toFixed(2)}</td></tr>
+          <tr><td>Producer Surplus (PS)</td><td class="num">$${ps.toFixed(2)}</td></tr>
+          <tr><td>Deadweight Loss (DWL)</td><td class="num">$${dwl.toFixed(2)}</td></tr>
+        `;
+      }
+
+      const note = document.getElementById(`continuous-intuition-note`);
+      if (note) {
+        note.innerHTML = `At <strong>MC = $${mc}</strong>, MR = MC gives <strong>Q* = ${qM.toFixed(2)}</strong>. Reading up to Demand sets <strong>P* = $${pM.toFixed(2)}</strong>. Underproduction of ${(qC - qM).toFixed(2)} units leaves <strong>DWL = $${dwl.toFixed(2)}</strong> unrealized.`;
+      }
+
+      // Render SVG coordinates: Q in [0, 11], P in [0, 22]
+      const svg = document.getElementById(`continuous-monopoly-svg`);
+      if (svg) {
+        const padL = 48, padR = 24, padT = 20, padB = 38;
+        const w = 560 - padL - padR;
+        const h = 320 - padT - padB;
+        const sx = q => padL + (q / 10.5) * w;
+        const sy = p => padT + ((21 - p) / 21) * h;
+
+        const x0 = sx(0), y0 = sy(0), x10 = sx(10), x5 = sx(5), y20 = sy(20);
+        const xQm = sx(qM), yPm = sy(pM), yMc = sy(mc), xQc = sx(qC);
+
+        svg.innerHTML = `
+          <!-- Gridlines -->
+          <line x1="${padL}" y1="${sy(5)}" x2="${sx(10.2)}" y2="${sy(5)}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+          <line x1="${padL}" y1="${sy(10)}" x2="${sx(10.2)}" y2="${sy(10)}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+          <line x1="${padL}" y1="${sy(15)}" x2="${sx(10.2)}" y2="${sy(15)}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+          <line x1="${padL}" y1="${sy(20)}" x2="${sx(10.2)}" y2="${sy(20)}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+
+          <!-- Welfare Shaded Areas -->
+          <polygon points="${x0},${y20} ${xQm},${yPm} ${x0},${yPm}" fill="var(--cs-fill)" />
+          <polygon points="${x0},${yPm} ${xQm},${yPm} ${xQm},${yMc} ${x0},${yMc}" fill="var(--ps-fill)" />
+          <polygon points="${xQm},${yPm} ${xQc},${yMc} ${xQm},${yMc}" fill="var(--dwl-fill)" />
+
+          <!-- Area Labels -->
+          <text x="${x0 + (xQm - x0) * 0.32}" y="${yPm - (yPm - y20) * 0.28}" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-1)">CS</text>
+          <text x="${x0 + (xQm - x0) * 0.45}" y="${(yPm + yMc) / 2 + 4}" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--tertiary)">PS</text>
+          <text x="${xQm + (xQc - xQm) * 0.28}" y="${yMc - (yMc - yPm) * 0.25}" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-4)">DWL</text>
+
+          <!-- Axes -->
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${y0}" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <line x1="${padL}" y1="${y0}" x2="${sx(10.3)}" y2="${y0}" stroke="var(--on-surface)" stroke-width="1.5"/>
+
+          <!-- Curves: Demand, MR, MC -->
+          <line x1="${x0}" y1="${y20}" x2="${x10}" y2="${y0}" stroke="var(--data-1)" stroke-width="2.5"/>
+          <line x1="${x0}" y1="${y20}" x2="${x5}" y2="${y0}" stroke="var(--data-2)" stroke-width="2.2" stroke-dasharray="6 4"/>
+          <line x1="${x0}" y1="${yMc}" x2="${sx(10)}" y2="${yMc}" stroke="var(--data-3)" stroke-width="2.5"/>
+
+          <!-- Dashed guide lines for Qm, Pm, Qc -->
+          <line x1="${xQm}" y1="${yPm}" x2="${xQm}" y2="${y0}" stroke="var(--on-surface-variant)" stroke-dasharray="3 3" stroke-width="1.2"/>
+          <line x1="${x0}" y1="${yPm}" x2="${xQm}" y2="${yPm}" stroke="var(--on-surface-variant)" stroke-dasharray="3 3" stroke-width="1.2"/>
+          <line x1="${xQc}" y1="${yMc}" x2="${xQc}" y2="${y0}" stroke="var(--data-3)" stroke-dasharray="3 3" stroke-width="1.2"/>
+
+          <!-- Equilibrium Points -->
+          <circle cx="${xQm}" cy="${yMc}" r="4.5" fill="var(--data-2)" stroke="var(--surface-container-low)" stroke-width="1.5"/>
+          <circle cx="${xQm}" cy="${yPm}" r="5" fill="var(--data-1)" stroke="var(--surface-container-low)" stroke-width="1.5"/>
+          <circle cx="${xQc}" cy="${yMc}" r="4.5" fill="var(--data-3)" stroke="var(--surface-container-low)" stroke-width="1.5"/>
+
+          <!-- Direct Curve Labels -->
+          <text x="${x10 - 18}" y="${y0 - 8}" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-1)">Demand</text>
+          <text x="${x5 + 6}" y="${y0 - 8}" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-2)">MR</text>
+          <text x="${sx(10) - 46}" y="${yMc - 7}" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-3)">MC=$${mc}</text>
+
+          <!-- Tick Annotations -->
+          <text x="${padL - 8}" y="${yPm + 4}" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-1)">$${pM.toFixed(1)}</text>
+          <text x="${padL - 8}" y="${yMc + 4}" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-3)">$${mc}</text>
+          <text x="${padL - 8}" y="${y20 + 4}" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">$20</text>
+          <text x="${xQm}" y="${y0 + 16}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-1)">Q*=${qM.toFixed(1)}</text>
+          <text x="${xQc}" y="${y0 + 16}" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-3)">Qc=${qC.toFixed(1)}</text>
+
+          <!-- Axis Titles -->
+          <text x="${padL}" y="13" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Price / Cost ($)</text>
+          <text x="${sx(10.2)}" y="${y0 + 30}" text-anchor="end" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">Quantity (Q)</text>
+        `;
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       5. SECTION 4 PRICE CEILING REGULATOR (Slide 21 Discrete Case)
+       ========================================================================= */
+    function setCeilingDemo(mode) {
+      appState.ceilDemo = mode;
+      [`none`, `5`, `4`].forEach(m => {
+        const b = document.getElementById(`ceil-btn-${m}`);
+        if (b) b.classList.toggle(`active-tab`, m === mode);
+      });
+
+      const base = [
+        { q: 1, pd: 9 }, { q: 2, pd: 8 }, { q: 3, pd: 7 },
+        { q: 4, pd: 6 }, { q: 5, pd: 5 }, { q: 6, pd: 4 }
+      ];
+      const cap = mode === `none` ? 999 : Number(mode);
+      let prevTr = 0;
+      let optRow = null;
+      const rowsHtml = base.map(r => {
+        const pReg = Math.min(r.pd, cap);
+        const tr = r.q * pReg;
+        const mr = tr - prevTr;
+        prevTr = tr;
+        if (mr >= 4) optRow = { q: r.q, p: pReg, tr };
+        const cls = (mode === `none` && r.q === 3) || (mode === `5` && r.q === 5) || (mode === `4` && r.q === 6) ? `row-optimal` : ``;
+        return `<tr class="${cls}"><td class="num">${r.q}</td><td class="num">$${r.pd}</td><td class="num">$${pReg}</td><td class="num">$${tr}</td><td class="num">$${mr}</td></tr>`;
+      }).join(``);
+
+      const summaryText = mode === `none`
+        ? `Unregulated outcome: <strong>Q* = 3</strong>, <strong>P* = $7</strong> (underproduction by 3 units vs. efficient Q = 6).`
+        : mode === `5`
+        ? `Ceiling at $5 forces MR = $5 &ge; MC ($4) up to <strong>Q* = 5</strong> at <strong>P* = $5</strong>, cutting underproduction from 3 units down to 1!`
+        : `Ceiling at $4 (= MC) drives MR = $4 &ge; MC ($4) all the way to <strong>Q* = 6</strong> at <strong>P* = $4</strong>, achieving full allocative efficiency!`;
+
+      const out = document.getElementById(`ceiling-demo-output`);
+      if (out) {
+        out.innerHTML = `
+          <div class="table-wrap">
+            <table class="econ-table" aria-label="Discrete price ceiling regulation table">
+              <thead>
+                <tr>
+                  <th class="num">Q</th>
+                  <th class="num">Demand P</th>
+                  <th class="num">Regulated P</th>
+                  <th class="num">TR ($)</th>
+                  <th class="num">MR ($)</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          <p style="margin:var(--space-sm) 0 0; font-size:0.9rem;">${summaryText}</p>
+        `;
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       6. PROBLEM SET 5 QUESTION 2 INTERACTIVE LAB
+       ========================================================================= */
+    const PS5_Q2_DATA = [
+      { q: 1000, p: 900, tr: 900, mr: 900, note: `MR ($900) ≥ MC ($0) → Expand` },
+      { q: 2000, p: 800, tr: 1600, mr: 700, note: `MR ($700) ≥ MC ($0) → Expand` },
+      { q: 3000, p: 700, tr: 2100, mr: 500, note: `MR ($500) ≥ MC ($0) → Expand` },
+      { q: 4000, p: 600, tr: 2400, mr: 300, note: `MR ($300) ≥ MC ($0) → Expand` },
+      { q: 5000, p: 500, tr: 2500, mr: 100, note: `MR ($100) ≥ MC ($0) → Optimal Q*, P*`, optimal: true },
+      { q: 6000, p: 400, tr: 2400, mr: -100, note: `MR (-$100) < MC ($0) → Stop (Efficient Q)`, efficient: true }
+    ];
+
+    function renderPs5Q2Table() {
+      const tbody = document.getElementById(`ps5-q2-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = PS5_Q2_DATA.map((row, idx) => `
+        <tr id="ps5-row-${idx}">
+          <td class="num"><strong>${row.q.toLocaleString()}</strong></td>
+          <td class="num"><input type="number" class="cell-input" id="ps5-p-${idx}" aria-label="Price for ${row.q} tickets" placeholder="e.g. 900"></td>
+          <td class="num"><input type="number" class="cell-input" id="ps5-tr-${idx}" aria-label="Total revenue in thousands for ${row.q} tickets" placeholder="in $k"></td>
+          <td class="num"><input type="number" class="cell-input" id="ps5-mr-${idx}" aria-label="Marginal revenue per ticket for ${row.q} tickets" placeholder="$/tkt"></td>
+          <td id="ps5-note-${idx}" style="font-size:0.85rem; color:var(--on-surface-variant);">Pending check</td>
+        </tr>
+      `).join(``);
+    }
+
+    function verifyPs5Q2Table() {
+      let correctCount = 0;
+      const totalFields = PS5_Q2_DATA.length * 3;
+      PS5_Q2_DATA.forEach((row, idx) => {
+        const pIn = document.getElementById(`ps5-p-${idx}`);
+        const trIn = document.getElementById(`ps5-tr-${idx}`);
+        const mrIn = document.getElementById(`ps5-mr-${idx}`);
+        const noteCell = document.getElementById(`ps5-note-${idx}`);
+        const trRow = document.getElementById(`ps5-row-${idx}`);
+
+        const checks = [
+          { el: pIn, target: row.p },
+          { el: trIn, target: row.tr },
+          { el: mrIn, target: row.mr }
+        ];
+        let rowOk = true;
+        checks.forEach(c => {
+          if (!c.el) return;
+          c.el.classList.remove(`cell-correct`, `cell-incorrect`);
+          const val = c.el.value.trim();
+          if (val !== `` && Number(val) === c.target) {
+            c.el.classList.add(`cell-correct`);
+            correctCount++;
+          } else {
+            c.el.classList.add(`cell-incorrect`);
+            rowOk = false;
+          }
+        });
+        if (noteCell) {
+          noteCell.textContent = rowOk ? row.note : `Hint: P = lowest included WTP; TR = P×Q (in k); MR = ΔTR/1,000`;
+          noteCell.style.color = rowOk ? `var(--positive)` : `var(--error)`;
+        }
+        if (trRow && rowOk) {
+          trRow.classList.toggle(`row-optimal`, Boolean(row.optimal));
+        }
+      });
+
+      const fb = document.getElementById(`ps5-q2-feedback`);
+      if (fb) {
+        fb.textContent = `${correctCount} of ${totalFields} entries verified. Remember: TR is entered in thousands ($k), so $900 × 1,000 = 900.`;
+        fb.style.color = correctCount === totalFields ? `var(--positive)` : `var(--warning)`;
+      }
+    }
+
+    function fillPs5Q2Table() {
+      PS5_Q2_DATA.forEach((row, idx) => {
+        const pIn = document.getElementById(`ps5-p-${idx}`);
+        const trIn = document.getElementById(`ps5-tr-${idx}`);
+        const mrIn = document.getElementById(`ps5-mr-${idx}`);
+        const noteCell = document.getElementById(`ps5-note-${idx}`);
+        const trRow = document.getElementById(`ps5-row-${idx}`);
+        if (pIn) { pIn.value = row.p; pIn.classList.remove(`cell-incorrect`); pIn.classList.add(`cell-correct`); }
+        if (trIn) { trIn.value = row.tr; trIn.classList.remove(`cell-incorrect`); trIn.classList.add(`cell-correct`); }
+        if (mrIn) { mrIn.value = row.mr; mrIn.classList.remove(`cell-incorrect`); mrIn.classList.add(`cell-correct`); }
+        if (noteCell) { noteCell.textContent = row.note; noteCell.style.color = `var(--on-surface)`; }
+        if (trRow) {
+          trRow.classList.toggle(`row-optimal`, Boolean(row.optimal));
+          trRow.classList.toggle(`row-efficient`, Boolean(row.efficient));
+        }
+      });
+      const fb = document.getElementById(`ps5-q2-feedback`);
+      if (fb) {
+        fb.textContent = `Complete solution loaded: Q* = 5,000 tickets at P* = $500 (TR = $2,500k, MR = $100 ≥ MC = $0).`;
+        fb.style.color = `var(--positive)`;
+      }
+    }
+
+    function clearPs5Q2Table() {
+      PS5_Q2_DATA.forEach((row, idx) => {
+        [`p`, `tr`, `mr`].forEach(col => {
+          const el = document.getElementById(`ps5-${col}-${idx}`);
+          if (el) { el.value = ``; el.classList.remove(`cell-correct`, `cell-incorrect`); }
+        });
+        const noteCell = document.getElementById(`ps5-note-${idx}`);
+        if (noteCell) { noteCell.textContent = `Pending check`; noteCell.style.color = `var(--on-surface-variant)`; }
+        const trRow = document.getElementById(`ps5-row-${idx}`);
+        if (trRow) { trRow.classList.remove(`row-optimal`, `row-efficient`); }
+      });
+      const fb = document.getElementById(`ps5-q2-feedback`);
+      if (fb) fb.textContent = ``;
+    }
+
+    function togglePs5Ceiling(isCeiling) {
+      appState.ps5CeilOn = isCeiling;
+      const offBtn = document.getElementById(`ps5-ceil-off`);
+      const onBtn = document.getElementById(`ps5-ceil-on`);
+      if (offBtn) offBtn.classList.toggle(`active-tab`, !isCeiling);
+      if (onBtn) onBtn.classList.toggle(`active-tab`, isCeiling);
+
+      const panel = document.getElementById(`ps5-ceiling-panel`);
+      if (!panel) return;
+
+      if (!isCeiling) {
+        panel.innerHTML = `
+          <div class="card-grid">
+            <div class="figure-card"><span class="index-num">QUANTITY SOLD</span><div class="kpi-value">5,000 seats</div><p style="margin:var(--space-xs) 0 0; font-size:0.85rem;">Group F (1,000 viewers) left out</p></div>
+            <div class="figure-card"><span class="index-num">TICKET PRICE</span><div class="kpi-value">$500</div><p style="margin:var(--space-xs) 0 0; font-size:0.85rem;">Set by Group E's reservation price</p></div>
+            <div class="figure-card"><span class="index-num">PROFIT / DWL</span><div class="kpi-value">$1.0m profit · $400k DWL</div><p style="margin:var(--space-xs) 0 0; font-size:0.85rem;">TR $2.5m − FC $1.5m</p></div>
+          </div>
+        `;
+      } else {
+        panel.innerHTML = `
+          <div class="card-grid" style="margin-bottom:var(--space-md);">
+            <div class="figure-card"><span class="index-num">QUANTITY SOLD</span><div class="kpi-value" style="color:var(--positive);">6,000 seats (Full!)</div><p style="margin:var(--space-xs) 0 0; font-size:0.85rem;">Expands by +1,000 tickets</p></div>
+            <div class="figure-card"><span class="index-num">REGULATED PRICE</span><div class="kpi-value">$350</div><p style="margin:var(--space-xs) 0 0; font-size:0.85rem;">MR = $350 ≥ MC = $0 for all 6,000</p></div>
+            <div class="figure-card"><span class="index-num">PROFIT / DWL</span><div class="kpi-value" style="color:var(--positive);">$600k profit · $0 DWL</div><p style="margin:var(--space-xs) 0 0; font-size:0.85rem;">TR $2.1m − FC $1.5m; DWL eliminated</p></div>
+          </div>
+          <div class="table-wrap">
+            <table class="econ-table" aria-label="BlueGrey Concert schedule under $350 price ceiling">
+              <thead>
+                <tr>
+                  <th class="num">Q</th>
+                  <th class="num">Demand P ($)</th>
+                  <th class="num">Ceiling P ($)</th>
+                  <th class="num">TR ($)</th>
+                  <th class="num">MR ($/ticket)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="num">1,000</td><td class="num">900</td><td class="num">350</td><td class="num">350k</td><td class="num">350</td></tr>
+                <tr><td class="num">2,000</td><td class="num">800</td><td class="num">350</td><td class="num">700k</td><td class="num">350</td></tr>
+                <tr><td class="num">3,000</td><td class="num">700</td><td class="num">350</td><td class="num">1,050k</td><td class="num">350</td></tr>
+                <tr><td class="num">4,000</td><td class="num">600</td><td class="num">350</td><td class="num">1,400k</td><td class="num">350</td></tr>
+                <tr><td class="num">5,000</td><td class="num">500</td><td class="num">350</td><td class="num">1,750k</td><td class="num">350</td></tr>
+                <tr class="row-optimal"><td class="num">6,000</td><td class="num">400</td><td class="num">350</td><td class="num">2,100k</td><td class="num">350</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      saveAppState();
+    }
+
+    /* =========================================================================
+       7. PAST EXAM EXPLORER DATA & RENDERER (221 - 252)
+       ========================================================================= */
+    const EXAMS_DATA = {
+      '252': {
+        code: `Exam 252 · 2025/26 Semester 2 (Q3)`,
+        title: `Ms. Lam's Yoga Studio — Location-Based Price Discrimination`,
+        context: `Ms. Lam teaches unique 1-hour yoga classes (capacity 10 students/class). For every class, she pays $500 studio rent and gives up $600 from a part-time job ($1,100 per class). Four groups of 50 students each: A ($200), B ($160), C ($120), D ($80). To serve one group of 50, she runs 5 classes.`,
+        pills: [`Capacity: 10/class`, `Class Cost: $500 + $600 = $1,100`, `MC = $110 / student`, `4 Groups × 50`],
+        singleTable: {
+          headers: [`Quantity (students)`, `Price ($)`, `TR ($)`, `MR ($/student)`, `Decision (MC = $110)`],
+          rows: [
+            [`50`, `$200`, `$10,000`, `$200`, `MR ≥ 110 (Expand)`, ``],
+            [`100`, `$160`, `$16,000`, `$120`, `MR ≥ 110 → Optimal Q*, P*`, `row-optimal`],
+            [`150`, `$120`, `$18,000`, `$40`, `MR < 110 (Stop; Efficient Q)`, `row-efficient`],
+            [`200`, `$80`, `$16,000`, `-$40`, `WTP < MC`, ``]
+          ]
+        },
+        pdTables: [
+          {
+            label: `Hong Kong Island Market (Groups A $200, B $160)`,
+            headers: [`Q`, `Price ($)`, `TR ($)`, `MR ($/student)`],
+            rows: [
+              [`50`, `$200`, `$10,000`, `$200`, ``],
+              [`100`, `$160`, `$16,000`, `$120`, `row-optimal`]
+            ]
+          },
+          {
+            label: `Sha Tin Market (Groups C $120, D $80)`,
+            headers: [`Q`, `Price ($)`, `TR ($)`, `MR ($/student)`],
+            rows: [
+              [`50`, `$120`, `$6,000`, `$120`, `row-optimal`],
+              [`100`, `$80`, `$8,000`, `$40`, ``]
+            ]
+          }
+        ],
+        steps: [
+          { part: `(a) Marginal Cost`, text: `Each class of 10 students costs $500 (studio rent) + $600 (forgone part-time wage) = $1,100. Dividing by 10 students gives <strong>MC = $110 per student</strong> (equivalently, 5 classes × $1,100 = $5,500 per 50 students = $110/student).` },
+          { part: `(b)–(c) Single-Price Profit Max`, text: `Expand while MR ≥ $110. At Q = 100, MR = $120 ≥ $110; at Q = 150, MR = $40 < $110. Thus <strong>Q* = 100 students</strong> and <strong>P* = $160</strong> (Profit = $16,000 − 100×$110 = $5,000).` },
+          { part: `(d) Allocative Efficiency`, text: `Groups A ($200), B ($160), and C ($120) all have willingness to pay ≥ MC ($110), while Group D ($80) is below MC. Allocative efficient level: <strong>150 students</strong>.` },
+          { part: `(e)–(f) Geographic Price Discrimination`, text: `With separate prices for HK Island and Sha Tin (assuming students attend the closer studio): HK Island sets <strong>Q_HK* = 100, P_HK* = $160</strong> (MR = $120 ≥ $110); Sha Tin sets <strong>Q_ST* = 50, P_ST* = $120</strong> (MR = $120 ≥ $110, whereas Q=100 has MR=$40 < $110). Total output expands to <strong>150 students</strong>, eliminating deadweight loss and raising profit to $5,500.` }
+        ]
+      },
+      '251': {
+        code: `Exam 251 · 2025/26 Semester 1 (Q3)`,
+        title: `Mr. Chau's Economics Textbook — Campus Price Ceiling`,
+        context: `The publisher is a monopolist for Mr. Chau's core economics textbook. Fixed cost = $40,000 regardless of copies sold; marginal cost = $60/copy. Four student groups of 150 each: A ($300), B ($250), C ($200), D ($150).`,
+        pills: [`Fixed Cost: $40,000`, `MC = $60 / copy`, `4 Groups × 150`, `Ceiling: $150`],
+        singleTable: {
+          headers: [`Quantity (copies)`, `Price ($)`, `TR ($)`, `MR ($/copy)`, `Decision (MC = $60)`],
+          rows: [
+            [`150`, `$300`, `$45,000`, `$300`, `MR ≥ 60 (Expand)`, ``],
+            [`300`, `$250`, `$75,000`, `$200`, `MR ≥ 60 (Expand)`, ``],
+            [`450`, `$200`, `$90,000`, `$100`, `MR ≥ 60 → Optimal Q*, P*`, `row-optimal`],
+            [`600`, `$150`, `$90,000`, `$0`, `MR < 60 (Stop; Efficient Q)`, `row-efficient`]
+          ]
+        },
+        pdTables: [
+          {
+            label: `Under University Price Ceiling ($150 maximum on campus)`,
+            headers: [`Quantity (copies)`, `Regulated P ($)`, `TR ($)`, `MR ($/copy)`],
+            rows: [
+              [`150`, `$150`, `$22,500`, `$150`, ``],
+              [`300`, `$150`, `$45,000`, `$150`, ``],
+              [`450`, `$150`, `$67,500`, `$150`, ``],
+              [`600`, `$150`, `$90,000`, `$150`, `row-optimal`]
+            ]
+          }
+        ],
+        steps: [
+          { part: `(a)–(b) Unregulated Single-Price Optimum`, text: `Comparing MR against MC = $60: at Q = 450, MR = $100 ≥ $60; at Q = 600, MR = $0 < $60. The publisher sells <strong>Q* = 450 copies</strong> at <strong>P* = $200</strong> (Profit = $90,000 − $40,000 − 450×$60 = $23,000).` },
+          { part: `(c) Allocative Efficient Quantity`, text: `Every group A–D has a reservation price ($300 down to $150) strictly above MC ($60). Thus all <strong>600 copies</strong> should be produced for allocative efficiency.` },
+          { part: `(d)–(e) Effect of $150 Price Ceiling`, text: `Since every group's WTP ≥ $150, the price is capped at <strong>$150</strong> for all quantities. Consequently, <strong>MR = $150/copy ≥ MC ($60)</strong> all the way to Q = 600. The publisher expands output to <strong>Q* = 600 copies</strong> at <strong>P* = $150</strong> (Profit = $90,000 − $40,000 − $36,000 = $14,000 > 0), achieving full allocative efficiency!` }
+        ]
+      },
+      '242': {
+        code: `Exam 242 · 2024/25 Semester 2 (Q3)`,
+        title: `Wong's Furniture — Increasing Marginal Cost Schedule`,
+        context: `Wong's Furniture is the monopoly seller of uniquely designed dining tables. Five individual weekly customers: A ($20,000), B ($18,000), C ($16,000), D ($14,000), E ($12,000). Total cost rises nonlinearly: TC(0)=$6,000, TC(1)=$14,500, TC(2)=$24,500, TC(3)=$36,000, TC(4)=$49,000, TC(5)=$63,500.`,
+        pills: [`Fixed Cost: $6,000`, `Increasing MC`, `5 Individual Buyers`],
+        singleTable: {
+          headers: [`Quantity (tables)`, `Price ($)`, `TR ($)`, `MR ($/table)`, `MC ($/table)`],
+          rows: [
+            [`1`, `$20,000`, `$20,000`, `$20,000`, `$8,500`, ``],
+            [`2`, `$18,000`, `$36,000`, `$16,000`, `$10,000`, ``],
+            [`3`, `$16,000`, `$48,000`, `$12,000`, `$11,500`, `row-optimal`],
+            [`4`, `$14,000`, `$56,000`, `$8,000`, `$13,000`, `row-efficient`],
+            [`5`, `$12,000`, `$60,000`, `$4,000`, `$14,500`, ``]
+          ]
+        },
+        pdTables: [],
+        steps: [
+          { part: `(a) Deriving MR & MC`, text: `Calculate MC = TC(Q) − TC(Q−1) alongside MR = TR(Q) − TR(Q−1). Notice MC rises from $8,500 on the 1st table to $14,500 on the 5th table.` },
+          { part: `(b) Profit-Maximizing Q* & P*`, text: `At Q = 3, MR ($12,000) ≥ MC ($11,500); at Q = 4, MR ($8,000) < MC ($13,000). Therefore, Wong's sells <strong>Q* = 3 tables</strong> at <strong>P* = $16,000</strong> (Profit = $48,000 − $36,000 = $12,000).` },
+          { part: `(c) Allocative Efficient Quantity`, text: `Compare each customer's Marginal Benefit (WTP) with Marginal Cost: Table 1 ($20k ≥ $8.5k), Table 2 ($18k ≥ $10k), Table 3 ($16k ≥ $11.5k), Table 4 ($14k ≥ $13k), Table 5 ($12k < $14.5k). Efficient output is <strong>Q_eff = 4 tables</strong>.` },
+          { part: `(d) Output Comparison & Intuition`, text: `Wong's output (3 tables) is below the efficient level (4 tables). Because selling the 4th table requires lowering price from $16,000 to $14,000 on the first 3 tables too (−$6,000 price effect), MR falls to $8,000 < MC ($13,000), creating a $1,000 deadweight loss.` }
+        ]
+      },
+      '232': {
+        code: `Exam 232 · 2023/24 Semester 2 (Q3)`,
+        title: `Miami Football Match — Continuous Linear Demand & Stadium Capacity`,
+        context: `The Football Association is the monopolist for a match in City Stadium (capacity 25,000 seats). Market demand is P = 4000 − 0.1Q and MR = 4000 − 0.2Q. The only cost is a $20 million fixed honorarium paid to the Miami team.`,
+        pills: [`Continuous Model`, `P = 4000 − 0.1Q`, `MR = 4000 − 0.2Q`, `Capacity: 25,000`, `MC = $0`],
+        continuousSvg: true,
+        singleTable: null,
+        pdTables: [],
+        steps: [
+          { part: `(a) Marginal Cost Below Capacity`, text: `Because the $20 million honorarium does not depend on Q, <strong>MC = $0 per ticket</strong> up to 25,000 seats (and becomes vertical / infinite beyond 25,000).` },
+          { part: `(b) Profit-Maximizing Quantity & Price`, text: `Set MR = MC: 4000 − 0.2Q = 0 &rArr; <strong>Q_M = 20,000 tickets</strong>. Substitute into demand: P_M = 4000 − 0.1(20,000) = <strong>$2,000/ticket</strong> (TR = $40m, Profit = $20m).` },
+          { part: `(c) Welfare Areas (See Diagram)`, text: `CS = &frac12; &times; (4000 − 2000) &times; 20,000 = <strong>$20m</strong>. PS (variable revenue above MC=0) = $2,000 &times; 20,000 = <strong>$40m</strong>. At Q = 25,000, Demand P = $1,500 > MC ($0), so DWL between 20k and 25k is a trapezoid: &frac12; &times; ($2,000 + $1,500) &times; 5,000 = <strong>$8.75m</strong>.` },
+          { part: `(d)–(e) Allocative Efficiency`, text: `Even at the 25,000th seat, WTP ($1,500) > MC ($0), while seats beyond 25,000 are impossible (MC = &infin;). Thus <strong>Q_eff = 25,000 (full capacity)</strong>. The Association stops at 20,000 because lowering price to fill the last 5,000 seats reduces revenue on the first 20,000 seats (MR < P).` },
+          { part: `(f)–(g) Price Discrimination & Feasibility`, text: `Charge <strong>other adults a higher price</strong> (higher WTP, lower elasticity) and students/elderly a lower price. Beyond profit, feasibility requires <strong>preventing ticket resale</strong> (checking student/senior ID at the gate, issuing named non-transferable tickets).` }
+        ]
+      },
+      '231': {
+        code: `Exam 231 · 2023/24 Semester 1 (Q3)`,
+        title: `Ms. Wong Personal Fitness — Opportunity Cost & Two Centres`,
+        context: `Ms. Wong provides 1-hour weekly training at Causeway Bay (CWB) and Tai Po (TP). Each hour taught costs $300 forgone lifeguard earnings + $100 room rent (MC = $400/hr). Ten customers (1 hr each): A(CWB $800), B(CWB $750), C(CWB $700), D(TP $650), E(TP $600), F(CWB $550), G(TP $500), H(CWB $450), I(TP $400), J(TP $350).`,
+        pills: [`MC = $300 + $100 = $400/hr`, `10 Individual Buyers`, `CWB vs. TP`],
+        singleTable: {
+          headers: [`Quantity (hours)`, `Price ($)`, `TR ($)`, `MR ($/hr)`, `Decision (MC = $400)`],
+          rows: [
+            [`1`, `$800`, `$800`, `$800`, `MR ≥ 400`, ``],
+            [`2`, `$750`, `$1,500`, `$700`, `MR ≥ 400`, ``],
+            [`3`, `$700`, `$2,100`, `$600`, `MR ≥ 400`, ``],
+            [`4`, `$650`, `$2,600`, `$500`, `MR ≥ 400`, ``],
+            [`5`, `$600`, `$3,000`, `$400`, `MR = MC → Optimal Q*, P*`, `row-optimal`],
+            [`6`, `$550`, `$3,300`, `$300`, `MR < 400 (Stop)`, ``],
+            [`7`, `$500`, `$3,500`, `$200`, `MR < 400`, ``],
+            [`8`, `$450`, `$3,600`, `$100`, `MR < 400`, ``],
+            [`9`, `$400`, `$3,600`, `$0`, `P = MC (Efficient Q)`, `row-efficient`],
+            [`10`, `$350`, `$3,500`, `-$100`, `P < MC`, ``]
+          ]
+        },
+        pdTables: [],
+        steps: [
+          { part: `(a)–(b) Profit-Maximizing Hours & Price`, text: `Economic MC = $300 (opportunity cost) + $100 (rent) = <strong>$400/hr</strong>. Since the firm still sells when indifferent at MR = MC, at Q = 5 we have MR = $400 = MC. Thus <strong>Q* = 5 hours</strong> at <strong>P* = $600/hr</strong>.` },
+          { part: `(c) Socially Efficient Quantity`, text: `Customers A through I (9 customers) have reservation prices ≥ MC ($400), whereas Customer J ($350) is below MC. Thus <strong>Q_eff = 9 hours</strong>.` },
+          { part: `(d) Location Pricing Intuition`, text: `Ms. Wong should charge a <strong>higher price at Causeway Bay (CWB)</strong> because CWB clients on average have higher reservation prices (A $800, B $750, C $700 vs. Tai Po's lower range down to $350).` },
+          { part: `(e) Arbitrage Risk`, text: `High-WTP CWB customers may travel to Tai Po to pay the lower rate. If many switch locations, the high-price CWB market shrinks and price discrimination becomes unprofitable.` }
+        ]
+      },
+      '222': {
+        code: `Exam 222 · 2022/23 Semester 2 (Q3)`,
+        title: `Chan's Baker — Special Cakes (Students vs. Adults)`,
+        context: `Chan's Baker sells a unique cake with Fixed Cost = $150/day and constant MC = $30/cake. Eight groups of 10 people each: A($60), B($55), C($50), D($45), E($40), F($35), G($30), H($25). Groups D, E, G, H are students; A, B, C, F are adults.`,
+        pills: [`Fixed Cost: $150/day`, `MC = $30 / cake`, `8 Groups × 10`],
+        singleTable: {
+          headers: [`Quantity (cakes)`, `Price ($)`, `TR ($)`, `MR ($/cake)`, `Decision (MC = $30)`],
+          rows: [
+            [`10`, `$60`, `$600`, `$60`, `MR ≥ 30`, ``],
+            [`20`, `$55`, `$1,100`, `$50`, `MR ≥ 30`, ``],
+            [`30`, `$50`, `$1,500`, `$40`, `MR ≥ 30`, ``],
+            [`40`, `$45`, `$1,800`, `$30`, `MR = MC → Optimal Q*, P*`, `row-optimal`],
+            [`50`, `$40`, `$2,000`, `$20`, `MR < 30 (Stop)`, ``],
+            [`60`, `$35`, `$2,100`, `$10`, `MR < 30`, ``],
+            [`70`, `$30`, `$2,100`, `$0`, `P = MC (Efficient Q)`, `row-efficient`],
+            [`80`, `$25`, `$2,000`, `-$10`, `P < MC`, ``]
+          ]
+        },
+        pdTables: [
+          {
+            label: `Student Market (Groups D $45, E $40, G $30, H $25)`,
+            headers: [`Q`, `Price ($)`, `TR ($)`, `MR ($/cake)`],
+            rows: [
+              [`10`, `$45`, `$450`, `$45`, ``],
+              [`20`, `$40`, `$800`, `$35`, `row-optimal`],
+              [`30`, `$30`, `$900`, `$10`, ``],
+              [`40`, `$25`, `$1,000`, `$10`, ``]
+            ]
+          },
+          {
+            label: `Adult Market (Groups A $60, B $55, C $50, F $35)`,
+            headers: [`Q`, `Price ($)`, `TR ($)`, `MR ($/cake)`],
+            rows: [
+              [`10`, `$60`, `$600`, `$60`, ``],
+              [`20`, `$55`, `$1,100`, `$50`, ``],
+              [`30`, `$50`, `$1,500`, `$40`, `row-optimal`],
+              [`40`, `$35`, `$1,400`, `-$10`, ``]
+            ]
+          }
+        ],
+        steps: [
+          { part: `(a)–(b) Single-Price Optimum`, text: `With MC = $30 and selling when indifferent (MR = MC), MR = $30 occurs at <strong>Q* = 40 cakes</strong> and <strong>P* = $45</strong> (Profit = $1,800 − $150 − $1,200 = $450/day).` },
+          { part: `(c)–(d) Segment Optima (MC = $30)`, text: `Students: MR = $35 ≥ $30 at Q = 20 (next step MR = $10 < $30) &rArr; <strong>Q_S* = 20, P_S* = $40</strong>. Adults: MR = $40 ≥ $30 at Q = 30 (next step MR = −$10) &rArr; <strong>Q_A* = 30, P_A* = $50</strong>.` },
+          { part: `(e) How Profit Increases`, text: `Total quantity expands from 40 to <strong>50 cakes</strong> (capturing deadweight loss) while adults pay a higher price ($50 vs. $45, capturing more consumer surplus). Profit rises from $450 to <strong>$650/day (+$200)</strong>.` },
+          { part: `(f) Resale Concern`, text: `Because cakes are physical goods, students buying at $40 could resell them to adults charged $50 unless the bakery prevents transfer or verifies identity at consumption.` }
+        ]
+      },
+      '221': {
+        code: `Exam 221 · 2022/23 Semester 1 (Q3)`,
+        title: `Pop Singer Coliseum Concert — Full Capacity Under Segmentation`,
+        context: `A concert in a 7,000-seat coliseum has Fixed Cost = $1.5m and MC = $0 up to 7,000 seats (∞ beyond 7,000). Eight groups of 1,000 viewers: A($1000), B($900), C($800), D($700), E($600), F($500), G($400), H($300). Groups C, D, F, G are elderly.`,
+        pills: [`Capacity: 7,000 seats`, `Fixed Cost: $1.5m`, `MC = $0`, `8 Groups × 1,000`],
+        singleTable: {
+          headers: [`Quantity (tickets)`, `Price ($)`, `TR ($k)`, `MR ($/ticket)`, `Decision (MC = $0)`],
+          rows: [
+            [`1,000`, `$1,000`, `1,000k`, `$1,000`, `MR ≥ 0`, ``],
+            [`2,000`, `$900`, `1,800k`, `$800`, `MR ≥ 0`, ``],
+            [`3,000`, `$800`, `2,400k`, `$600`, `MR ≥ 0`, ``],
+            [`4,000`, `$700`, `2,800k`, `$400`, `MR ≥ 0`, ``],
+            [`5,000`, `$600`, `3,000k`, `$200`, `MR ≥ 0`, ``],
+            [`6,000`, `$500`, `3,000k`, `$0`, `MR = MC → Optimal Q*, P*`, `row-optimal`],
+            [`7,000`, `$400`, `2,800k`, `-$200`, `MR < 0 (Capacity & Efficient Q)`, `row-efficient`],
+            [`8,000`, `$300`, `2,400k`, `-$400`, `Exceeds 7k capacity`, ``]
+          ]
+        },
+        pdTables: [
+          {
+            label: `Elderly Market (Groups C $800, D $700, F $500, G $400)`,
+            headers: [`Q`, `Price ($)`, `TR ($k)`, `MR ($/tkt)`],
+            rows: [
+              [`1,000`, `$800`, `800k`, `$800`, ``],
+              [`2,000`, `$700`, `1,400k`, `$600`, ``],
+              [`3,000`, `$500`, `1,500k`, `$100`, ``],
+              [`4,000`, `$400`, `1,600k`, `$100`, `row-optimal`]
+            ]
+          },
+          {
+            label: `Other Adults Market (Groups A $1000, B $900, E $600, H $300)`,
+            headers: [`Q`, `Price ($)`, `TR ($k)`, `MR ($/tkt)`],
+            rows: [
+              [`1,000`, `$1,000`, `1,000k`, `$1,000`, ``],
+              [`2,000`, `$900`, `1,800k`, `$800`, ``],
+              [`3,000`, `$600`, `1,800k`, `$0`, `row-optimal`],
+              [`4,000`, `$300`, `1,200k`, `-$600`, ``]
+            ]
+          }
+        ],
+        steps: [
+          { part: `(a)–(b) Single-Price Optimum`, text: `With MC = $0 and selling when MR = MC, at Q = 6,000 we get MR = $0. Thus <strong>Q* = 6,000 tickets</strong> at <strong>P* = $500</strong> (Profit = $3.0m − $1.5m = $1.5m).` },
+          { part: `(c) Allocative Efficient Level`, text: `Up to 7,000 capacity, Group G's WTP ($400) exceeds MC ($0). Beyond 7,000, MC = &infin;. Efficient level: <strong>7,000 tickets (full capacity)</strong>. Single-price monopoly underproduces.` },
+          { part: `(d)–(e) Price Discrimination Optima`, text: `Elderly: MR = $100 ≥ $0 at Q = 4,000 &rArr; <strong>Q_E* = 4,000, P_E* = $400</strong>. Other Adults: MR = $0 = MC at Q = 3,000 &rArr; <strong>Q_A* = 3,000, P_A* = $600</strong>.` },
+          { part: `(f) Dual Profit Driver`, text: `Total sales reach <strong>7,000 (full capacity)</strong>! Profit increases from $1.5m to $1.9m (+$400k) through two channels: (1) charging adults a higher price ($600 vs. $500) captures more consumer surplus; (2) selling 1,000 more tickets to elderly buyers eliminates the deadweight loss.` }
+        ]
+      }
+    };
+
+    function selectExam(examId) {
+      appState.activeExam = examId;
+      Object.keys(EXAMS_DATA).forEach(id => {
+        const b = document.getElementById(`exam-btn-${id}`);
+        if (b) b.classList.toggle(`active`, id === examId);
+      });
+
+      const ex = EXAMS_DATA[examId];
+      const container = document.getElementById(`exam-detail-container`);
+      if (!container || !ex) return;
+
+      const pillsHtml = ex.pills.map(p => `<span class="slide-pill">${p}</span>`).join(``);
+
+      let singleSectionHtml = ``;
+      if (ex.singleTable) {
+        const ths = ex.singleTable.headers.map((h, i) => `<th class="${i > 0 && i < 4 ? 'num' : ''}">${h}</th>`).join(``);
+        const trs = ex.singleTable.rows.map(r => {
+          const rowCls = r[r.length - 1] || ``;
+          const cells = r.slice(0, r.length - 1).map((c, i) => `<td class="${i < 4 ? 'num' : ''}">${c}</td>`).join(``);
+          return `<tr class="${rowCls}">${cells}</tr>`;
+        }).join(``);
+        singleSectionHtml = `
+          <div>
+            <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline);">Single-Price Revenue Schedule</h4>
+            <div class="table-wrap">
+              <table class="econ-table" aria-label="${ex.title} Single-Price Schedule">
+                <thead><tr>${ths}</tr></thead>
+                <tbody>${trs}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      let continuousHtml = ``;
+      if (ex.continuousSvg) {
+        continuousHtml = `
+          <div class="figure-card" style="background:var(--surface-container);">
+            <span class="index-num">EXAM 232 DIAGRAM · P = 4000 − 0.1Q</span>
+            <h4 style="margin:var(--space-xs) 0 var(--space-sm); font-family:var(--font-headline);">Miami Football Match: Monopoly vs. Full Capacity (25,000)</h4>
+            <div class="chart-box" style="min-height:280px;">
+              <svg viewBox="0 0 580 300" role="img" aria-label="Exam 232 Miami Football Match Monopoly Diagram showing CS $20m, PS $40m, and trapezoidal DWL $8.75m" xmlns="http://www.w3.org/2000/svg">
+                <!-- Axes -->
+                <line x1="65" y1="20" x2="65" y2="255" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <line x1="65" y1="255" x2="545" y2="255" stroke="var(--on-surface)" stroke-width="1.5"/>
+                <!-- Shaded areas: Q=0->65, Q=20k->285, Q=25k->340, Q=40k->505; P=0->255, P=1500->172.5, P=2000->145, P=4000->35 -->
+                <polygon points="65,35 285,145 65,145" fill="var(--cs-fill)"/>
+                <polygon points="65,145 285,145 285,255 65,255" fill="var(--ps-fill)"/>
+                <polygon points="285,145 340,172.5 340,255 285,255" fill="var(--dwl-fill)"/>
+                <!-- Area labels -->
+                <text x="125" y="115" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" fill="var(--data-1)">CS = $20m</text>
+                <text x="145" y="205" font-family="Geist Mono, monospace" font-size="11.5" font-weight="700" fill="var(--tertiary)">PS = $40m</text>
+                <text x="348" y="218" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-4)">DWL = $8.75m</text>
+                <!-- Curves -->
+                <line x1="65" y1="35" x2="505" y2="255" stroke="var(--data-1)" stroke-width="2.5"/>
+                <line x1="65" y1="35" x2="285" y2="255" stroke="var(--data-2)" stroke-width="2.2" stroke-dasharray="6 4"/>
+                <!-- MC = 0 up to 25k, vertical at 25k -->
+                <line x1="65" y1="255" x2="340" y2="255" stroke="var(--data-3)" stroke-width="3.5"/>
+                <line x1="340" y1="255" x2="340" y2="35" stroke="var(--data-3)" stroke-width="2.5"/>
+                <!-- Dashed guide lines -->
+                <line x1="65" y1="145" x2="285" y2="145" stroke="var(--on-surface-variant)" stroke-dasharray="3 3"/>
+                <line x1="285" y1="145" x2="285" y2="255" stroke="var(--on-surface-variant)" stroke-dasharray="3 3"/>
+                <line x1="65" y1="172.5" x2="340" y2="172.5" stroke="var(--on-surface-variant)" stroke-dasharray="3 3"/>
+                <!-- Points -->
+                <circle cx="285" cy="145" r="5" fill="var(--data-1)"/>
+                <circle cx="285" cy="255" r="4.5" fill="var(--data-2)"/>
+                <circle cx="340" cy="172.5" r="4.5" fill="var(--data-3)"/>
+                <!-- Labels -->
+                <text x="58" y="39" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--on-surface)">$4,000</text>
+                <text x="58" y="149" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-1)">$2,000</text>
+                <text x="58" y="176" text-anchor="end" font-family="Geist Mono, monospace" font-size="10.5" fill="var(--on-surface-variant)">$1,500</text>
+                <text x="285" y="272" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-1)">Q_M=20k</text>
+                <text x="348" y="272" text-anchor="start" font-family="Geist Mono, monospace" font-size="10.5" font-weight="700" fill="var(--data-3)">Cap=25k</text>
+                <text x="505" y="272" text-anchor="middle" font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">40k</text>
+                <text x="480" y="232" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-1)">Demand</text>
+                <text x="236" y="238" font-family="Geist Mono, monospace" font-size="11" font-weight="600" fill="var(--data-2)">MR</text>
+                <text x="346" y="50" font-family="Geist Mono, monospace" font-size="10.5" font-weight="600" fill="var(--data-3)">Capacity (MC = ∞)</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      let pdHtml = ``;
+      if (ex.pdTables && ex.pdTables.length > 0) {
+        const blocks = ex.pdTables.map(tbl => {
+          const ths = tbl.headers.map((h, i) => `<th class="${i > 0 ? 'num' : ''}">${h}</th>`).join(``);
+          const trs = tbl.rows.map(r => {
+            const cls = r[r.length - 1] || ``;
+            const cells = r.slice(0, r.length - 1).map((c, i) => `<td class="${i >= 0 ? 'num' : ''}">${c}</td>`).join(``);
+            return `<tr class="${cls}">${cells}</tr>`;
+          }).join(``);
+          return `
+            <div>
+              <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline); font-size:1.05rem;">${tbl.label}</h4>
+              <div class="table-wrap">
+                <table class="econ-table" aria-label="${tbl.label}">
+                  <thead><tr>${ths}</tr></thead>
+                  <tbody>${trs}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }).join(``);
+        pdHtml = `<div class="${ex.pdTables.length === 2 ? 'two-col-equal' : ''}">${blocks}</div>`;
+      }
+
+      const stepsHtml = ex.steps.map(s => `
+        <div class="aside-box">
+          <span class="index-num">${s.part}</span>
+          <p style="margin:var(--space-xs) 0 0; font-size:0.92rem;">${s.text}</p>
+        </div>
+      `).join(``);
+
+      container.innerHTML = `
+        <div style="display:flex; flex-direction:column; gap:var(--space-lg);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); border-bottom:1px solid var(--outline-variant); padding-bottom:var(--space-md);">
+            <div>
+              <span class="index-num">${ex.code}</span>
+              <h3 class="sub-heading" style="margin-top:var(--space-xs);">${ex.title}</h3>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-xs);">${pillsHtml}</div>
+          </div>
+          <p class="prose" style="max-width:none;">${ex.context}</p>
+          ${singleSectionHtml}
+          ${continuousHtml}
+          ${pdHtml}
+          <div>
+            <h4 style="margin:0 0 var(--space-sm); font-family:var(--font-headline);">Step-by-Step Solution</h4>
+            <div class="card-grid">${stepsHtml}</div>
+          </div>
+        </div>
+      `;
+      saveAppState();
+    }
+
+    /* =========================================================================
+       8. SELF-CHECK MASTERY QUIZ
+       ========================================================================= */
+    const QUIZ_ITEMS = [
+      {
+        id: `q1`,
+        prompt: `1. Why does a single-price monopolist's Marginal Revenue (MR) lie strictly below its demand price P for all positive quantities?`,
+        options: [
+          `Because marginal cost always rises faster than average total cost.`,
+          `Because selling an extra unit requires lowering the price on all previous units as well (Price Effect < 0).`,
+          `Because consumers' reservation prices increase as quantity expands.`
+        ],
+        correct: 1,
+        explanation: `MR = Output Gain from the extra unit minus Price Loss on previous units. Since the price cut applies to all inframarginal units, MR < P for all Q > 0 (Slides 11–12).`
+      },
+      {
+        id: `q2`,
+        prompt: `2. In a discrete revenue schedule, if MR = MC for the marginal group (as in BlueGrey Elderly Group F at Q = 3,000 where MR = $0 = MC), what does the AF1605 course convention assume?`,
+        options: [
+          `The firm stops just before that group so MR stays strictly above MC.`,
+          `The firm will still sell to that group when indifferent at the margin.`,
+          `The firm charges two different prices within the same group.`
+        ],
+        correct: 1,
+        explanation: `Both Problem Set 5 and past exam solutions state explicitly: when MR = MC for a group, the monopolist still sells to this group (e.g., PS5 Q3 Elderly Q_E* = 3,000, Exam 231 Q* = 5, Exam 222 Q* = 40, Exam 221 Q* = 6,000).`
+      },
+      {
+        id: `q3`,
+        prompt: `3. Why does a binding price ceiling below the monopoly price expand quantity sold, unlike in perfect competition?`,
+        options: [
+          `It shifts the monopolist's marginal cost curve downward to zero.`,
+          `It fixes the price up to the demand quantity, eliminating the monopolist's ability to raise price by cutting output (MR becomes equal to the ceiling price).`,
+          `It forces new competitors to enter the market immediately.`
+        ],
+        correct: 1,
+        explanation: `Under a price ceiling, P = min{demand P, ceiling}. Because cutting output can no longer raise price above the ceiling, MR rises to the ceiling price across all units up to demand, eliminating underproduction (Slide 21, PS5 Q2(f)).`
+      },
+      {
+        id: `q4`,
+        prompt: `4. In Problem Set 5 Question 3 (The BlueGrey Concert), why is deadweight loss HIGHER under price discrimination ($500k) than under single-price monopoly ($400k)?`,
+        options: [
+          `Total ticket quantity fell from 5,000 to 4,000.`,
+          `Price discrimination excluded Group E (WTP $500) instead of Group F (WTP $400), misallocating 1,000 seats from higher-valuing buyers to lower-valuing buyers.`,
+          `The fixed cost of $1.5m doubled under price discrimination.`
+        ],
+        correct: 1,
+        explanation: `Total quantity stayed at 5,000, but segmenting shifted who was excluded: Group E ($500 WTP) was priced out of the $800 adult tier while Group F ($400 WTP) bought into the $400 elderly tier—raising DWL by $100,000.`
+      },
+      {
+        id: `q5`,
+        prompt: `5. Which condition is essential for successful third-degree price discrimination—and why are services like concerts or airline seats easier to segment than physical goods?`,
+        options: [
+          `Constant marginal cost; services never have fixed costs.`,
+          `Prevention of resale (arbitrage); services allow identity/age verification and named non-transferable tickets.`,
+          `Zero price elasticity of demand in every market segment.`
+        ],
+        correct: 1,
+        explanation: `Without resale prevention, low-price buyers resell to high-price buyers and destroy the high-price segment. Services enable ID checks and named tickets (Slides 31–32, PS5 Q3(f)).`
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = QUIZ_ITEMS.map(item => {
+        const chosen = appState.quizAnswers[item.id];
+        const hasAnswered = chosen !== undefined;
+        const optsHtml = item.options.map((opt, idx) => {
+          let cls = ``;
+          if (hasAnswered) {
+            if (idx === item.correct) cls = `selected-correct`;
+            else if (idx === chosen) cls = `selected-wrong`;
+          }
+          return `
+            <button type="button" class="quiz-opt-btn ${cls}" onclick="answerQuiz('${item.id}', ${idx})">
+              <span class="index-num" style="margin-top:2px;">${String.fromCharCode(65 + idx)}.</span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="${chosen === item.correct ? 'callout-positive' : 'callout-warning'}" style="margin-top:var(--space-sm); font-size:0.9rem;">
+              <strong>${chosen === item.correct ? 'Verified Correct:' : 'Review Intuition:'}</strong> ${item.explanation}
+            </div>`
+          : ``;
+
+        return `
+          <div class="figure-card">
+            <h3 class="sub-heading" style="font-size:1.05rem;">${item.prompt}</h3>
+            <div class="quiz-options">${optsHtml}</div>
+            ${feedbackHtml}
+          </div>
+        `;
+      }).join(``);
+      updateQuizCounters();
+    }
+
+    function answerQuiz(qId, optIdx) {
+      appState.quizAnswers[qId] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function updateQuizCounters() {
+      let score = 0;
+      QUIZ_ITEMS.forEach(item => {
+        if (appState.quizAnswers[item.id] === item.correct) score++;
+      });
+      const pill = document.getElementById(`quiz-score-pill`);
+      const heroBadge = document.getElementById(`hero-quiz-badge`);
+      if (pill) pill.textContent = `${score} / ${QUIZ_ITEMS.length} Correct`;
+      if (heroBadge) heroBadge.textContent = `Quiz: ${score} / ${QUIZ_ITEMS.length}`;
+    }
+
+    /* =========================================================================
+       9. PROGRESS TRACKING & SIDEBAR NAVIGATION
+       ========================================================================= */
+    function toggleSectionMastered(secId) {
+      const idx = appState.masteredSections.indexOf(secId);
+      if (idx === -1) appState.masteredSections.push(secId);
+      else appState.masteredSections.splice(idx, 1);
+      syncProgressUI();
+      saveAppState();
+    }
+
+    function syncProgressUI() {
+      const count = appState.masteredSections.length;
+      const total = TRACKED_SECTIONS.length;
+
+      TRACKED_SECTIONS.forEach(secId => {
+        const done = appState.masteredSections.includes(secId);
+        const btn = document.getElementById(`mastery-${secId}`);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, done ? `true` : `false`);
+          btn.textContent = done ? `Reviewed ✓` : `Mark Reviewed`;
+        }
+        const chk = document.querySelector(`.toc-check[data-check="${secId}"]`);
+        if (chk) chk.classList.toggle(`done`, done);
+      });
+
+      const sb = document.getElementById(`sidebar-progress`);
+      const mp = document.getElementById(`mobile-progress`);
+      const hm = document.getElementById(`hero-mastered-count`);
+      if (sb) sb.textContent = `${count} / ${total}`;
+      if (mp) mp.textContent = `${count} / ${total}`;
+      if (hm) hm.textContent = `${count} of ${total} sections reviewed`;
+    }
+
+    function toggleMobileToc() {
+      const drawer = document.getElementById(`mobile-toc-drawer`);
+      const btn = document.getElementById(`mobile-toc-btn`);
+      if (!drawer || !btn) return;
+      const open = drawer.classList.toggle(`open`);
+      btn.setAttribute(`aria-expanded`, open ? `true` : `false`);
+    }
+
+    function closeMobileToc() {
+      const drawer = document.getElementById(`mobile-toc-drawer`);
+      const btn = document.getElementById(`mobile-toc-btn`);
+      if (drawer) drawer.classList.remove(`open`);
+      if (btn) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function setupScrollSpy() {
+      if (!(`IntersectionObserver` in window)) return;
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute(`id`);
+            document.querySelectorAll(`#desktop-toc-nav .toc-link`).forEach(link => {
+              link.classList.toggle(`active`, link.getAttribute(`data-section`) === id);
+            });
+          }
+        });
+      }, { rootMargin: `-20% 0px -65% 0px` });
+
+      SECTION_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) observer.observe(el);
+      });
+    }
+
+    /* =========================================================================
+       10. DOWNLOAD / EXPORT FOR SHARING
+       ========================================================================= */
+    function exportHtmlForSharing() {
+      const statusEl = document.getElementById(`export-status`);
+      try {
+        const htmlContent = `<!DOCTYPE html>\n` + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: `text/html;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `AF1605_Topic7_Monopoly_Review.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (statusEl) {
+          statusEl.textContent = `Downloaded AF1605_Topic7_Monopoly_Review.html — ready for offline study and sharing.`;
+          statusEl.style.color = `var(--positive)`;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = `Could not generate HTML download; try Print / Save PDF or Export Summary (.txt).`;
+          statusEl.style.color = `var(--error)`;
+        }
+      }
+    }
+
+    function exportStudySummaryTxt() {
+      const statusEl = document.getElementById(`export-status`);
+      const summaryText = [
+        `AF1605 INTRODUCTION TO ECONOMICS — TOPIC 7: MONOPOLY REVIEW SUMMARY`,
+        `===================================================================`,
+        ``,
+        `1. CORE FORMULAS & SLIDE CITATIONS`,
+        `- Pure Monopoly: Only seller, no close substitutes (Slides 1–3).`,
+        `- Markup = P - MC > 0 (fewer substitutes -> less elastic -> larger markup, Slide 5).`,
+        `- 4 Barriers to Entry: Control of inputs, Legal barriers, Network economies, Economies of scale / Natural monopoly (Slides 6–9).`,
+        `- Why MR < P: MR = Output Gain (extra unit) - Price Loss (price cut on previous units) (Slides 11–12).`,
+        `- Linear Demand P = a - bQ => MR = a - 2bQ (Slide 12).`,
+        `- Profit Maximization: Choose Q* where MR(Q*) = MC(Q*) (or MR >= MC in discrete cases), then read P* from Demand (Slides 13–15).`,
+        `- Allocative Efficiency: Produce where MSB >= MSC (P = MC). Single-price monopoly underproduces (Q_M < Q_C), creating Deadweight Loss (Slides 17–19).`,
+        `- Price Ceiling: P = min{Demand P, Ceiling}. Removes price-raising incentive and expands monopoly output toward efficiency (Slides 20–22).`,
+        `- Third-Degree Price Discrimination: Requires Market Power + Different WTP/Elasticity + Resale Prevention; MR1 = MR2 = MC (Slides 23–33).`,
+        ``,
+        `2. PROBLEM SET 5 QUICK KEY`,
+        `- Q2 BlueGrey Concert (Cap 6,000, FC $1.5m, MC $0):`,
+        `  Single Price: Q* = 5,000, P* = $500, Profit = $1.0m, Efficient Q = 6,000, DWL = $400k.`,
+        `  $350 Price Ceiling: MR = $350 >= MC = $0 => Q* = 6,000 (Full capacity), Profit = $600k, DWL = $0.`,
+        `- Q3 BlueGrey Price Discrimination:`,
+        `  Elderly (C,D,F): Q_E* = 3,000, P_E* = $400 (MR = $0 = MC).`,
+        `  Adults (A,B,E): Q_A* = 2,000, P_A* = $800.`,
+        `  Profit = $1.3m (+$300k). DWL rises to $500k because Group E ($500 WTP) is excluded instead of Group F ($400 WTP).`,
+        `  Resale Prevention: Age/HKID verification at venue, named non-transferable tickets.`,
+        ``,
+        `3. PAST EXAM QUESTION 3 SNAPSHOTS`,
+        `- 252 (Ms. Lam Yoga, MC=$110): Single Q*=100, P*=$160; Efficient Q=150; PD HK Q*=100 (P=$160), ST Q*=50 (P=$120).`,
+        `- 251 (Textbook, MC=$60): Single Q*=450, P*=$200; Efficient Q=600; $150 Ceiling Q*=600, P*=$150.`,
+        `- 242 (Wong Furniture, increasing MC): Q*=3, P*=$16,000; Efficient Q=4.`,
+        `- 232 (Miami Football, P=4000-0.1Q, Cap=25k, MC=$0): Q_M=20,000, P_M=$2,000; Efficient Q=25,000; DWL=$8.75m.`,
+        `- 231 (Ms. Wong Fitness, MC=$400): Single Q*=5, P*=$600; Efficient Q=9; Charge CWB higher than TP.`,
+        `- 222 (Chan Baker, MC=$30): Single Q*=40, P*=$45; PD Students Q*=20 ($40), Adults Q*=30 ($50).`,
+        `- 221 (Coliseum Singer, Cap 7k, MC=$0): Single Q*=6,000, P*=$500; PD Elderly Q*=4,000 ($400), Adults Q*=3,000 ($600).`
+      ].join(`\n`);
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: summaryText,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `AF1605_Topic7_Monopoly_Notes.txt`
+          });
+        } else {
+          const blob = new Blob([summaryText], { type: `text/plain;charset=utf-8` });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement(`a`);
+          link.href = url;
+          link.download = `AF1605_Topic7_Monopoly_Notes.txt`;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+        if (statusEl) {
+          statusEl.textContent = `Exported AF1605_Topic7_Monopoly_Notes.txt.`;
+          statusEl.style.color = `var(--positive)`;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = `Export failed in this preview context.`;
+          statusEl.style.color = `var(--error)`;
+        }
+      }
+    }
+
+    /* =========================================================================
+       11. INITIALIZATION
+       ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults when offline
+      }
+
+      renderPs5Q2Table();
+      selectMindMapBranch(appState.activeMindMapBranch || 1);
+      setNaturalMonopolyFirms(appState.nmFirms || 1);
+
+      const mcVal = appState.mcDemo || 4;
+      const sliderEl = document.getElementById(`slider-mc-demo`);
+      const numEl = document.getElementById(`number-mc-demo`);
+      if (sliderEl) sliderEl.value = mcVal;
+      if (numEl) numEl.value = mcVal;
+      updateContinuousMonopolyChart(mcVal);
+
+      setCeilingDemo(appState.ceilDemo || `none`);
+      togglePs5Ceiling(Boolean(appState.ps5CeilOn));
+      selectExam(appState.activeExam || `252`);
+      renderQuiz();
+      syncProgressUI();
+      setupScrollSpy();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
